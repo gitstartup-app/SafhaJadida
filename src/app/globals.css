@@ -1,0 +1,324 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-elevated: var(--color-paper-elevated);
+  --color-paper-recessed: var(--color-paper-recessed);
+  --color-ink: var(--color-ink);
+  --color-teal: var(--color-teal);
+  --color-teal-dark: var(--color-teal-dark);
+  --color-mint: var(--color-mint);
+  --color-gold: var(--color-gold);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-accent);
+}
+
+/* Base Canvas & Smooth Navigation */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle Archival Paper Grain Overlay (Zero External Images) */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+.paper-grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Folio Spine Layout Offset on Desktop (>= 1024px) */
+.folio-canvas {
+  padding-inline-start: 0;
+}
+
+@media (min-width: 1024px) {
+  .folio-canvas {
+    padding-inline-start: var(--folio-spine-width);
+  }
+}
+
+/* Container System */
+.folio-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-gutter);
+}
+
+/* Typography Semantic Classes */
+.type-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--type-display-xl);
+  line-height: var(--leading-display-xl);
+  letter-spacing: var(--tracking-display);
+  font-weight: 400;
+}
+
+.type-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--type-display-lg);
+  line-height: var(--leading-display-lg);
+  letter-spacing: var(--tracking-display);
+  font-weight: 400;
+}
+
+.type-heading-md {
+  font-family: var(--font-display);
+  font-size: var(--type-heading-md);
+  line-height: var(--leading-heading-md);
+  letter-spacing: var(--tracking-heading);
+  font-weight: 500;
+}
+
+.type-lead {
+  font-family: var(--font-body);
+  font-size: var(--type-lead);
+  line-height: var(--leading-lead);
+}
+
+.type-micro {
+  font-family: var(--font-body);
+  font-size: var(--type-micro);
+  letter-spacing: var(--tracking-micro);
+  font-weight: 600;
+}
+
+[dir="ltr"] .type-micro {
+  text-transform: uppercase;
+}
+
+.type-metric {
+  font-family: var(--font-en-sans);
+  font-size: var(--type-metric);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.tabular-nums-strict {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Strictly prevent artificial letter-spacing on Arabic cursive script */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] p,
+[dir="rtl"] span,
+[dir="rtl"] a,
+[dir="rtl"] button,
+[dir="rtl"] label,
+[dir="rtl"] dt,
+[dir="rtl"] dd,
+[dir="rtl"] li,
+[lang="ar"] {
+  letter-spacing: 0 !important;
+}
+
+/* Re-allow crisp optical tracking strictly on isolated LTR Latin/numeric fragments */
+[dir="rtl"] [dir="ltr"] {
+  letter-spacing: normal !important;
+}
+
+/* Editorial Italic Emphasis (EN: Newsreader Italic / AR: Amiri Bold — NEVER faux italic in Arabic) */
+.editorial-emphasis {
+  font-family: var(--font-en-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.06em;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .editorial-emphasis {
+  font-family: var(--font-ar-display);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.02em;
+  letter-spacing: 0 !important;
+}
+
+/* Editorial Link Underline Draw */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -2px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--duration-base) var(--ease-tactile);
+}
+
+[dir="rtl"] .editorial-link::after {
+  transform-origin: right;
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Accessible Focus Ring */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Section Scroll Margin for Sticky Masthead */
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+
+/* Scanning Filament Animation */
+@keyframes scan-filament {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-scan-filament {
+  animation: scan-filament 1.35s var(--ease-folio) infinite;
+}
+
+@keyframes folio-unfold {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-folio-unfold {
+  animation: folio-unfold var(--duration-editorial) var(--ease-folio) forwards;
+}
+
+@keyframes folio-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.folio-rise {
+  animation: folio-rise 720ms var(--ease-folio) both;
+}
+
+.folio-rise-late {
+  animation: folio-rise 760ms var(--ease-folio) 140ms both;
+}
+
+.score-arc,
+.score-bar {
+  transition: stroke-dashoffset 980ms var(--ease-folio),
+    width 980ms var(--ease-folio);
+}
+
+.comparison-glide {
+  transition: clip-path 520ms var(--ease-folio), left 520ms var(--ease-folio);
+}
+
+/* Smooth Accessible Accordion Panel */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-base) var(--ease-folio);
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-grid > div {
+  overflow: hidden;
+}
+
+/* Accessible Range Input Overlay for Scored Reveal Slider */
+.scored-range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.scored-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}
+
+.scored-range-input::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  cursor: ew-resize;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}

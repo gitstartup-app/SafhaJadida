@@ -1,0 +1,126 @@
+"use client";
+
+import { useLocale } from "@/context/LocaleContext";
+import { BrandMark } from "@/components/ui/BrandMark";
+import { ArrowUp } from "@/components/ui/Icons";
+
+export function Footer() {
+  const { locale, setLocale, dict } = useLocale();
+
+  return (
+    <footer
+      data-folio={dict.footer.folio}
+      data-surface="dark"
+      className="border-t border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] text-[var(--color-paper)]"
+    >
+      <div className="folio-container py-14 sm:py-16">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          {/* Colophon & Bilingual Mark (5 Cols) */}
+          <div className="md:col-span-5">
+            <BrandMark variant="dark" />
+            <p className="mt-5 max-w-[44ch] text-[0.9rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
+              {dict.footer.colophon}
+            </p>
+            <div className="mt-6 flex items-center gap-3">
+              <div
+                dir="ltr"
+                role="group"
+                aria-label={dict.nav.languageSwitchLabel}
+                className="inline-flex h-9 items-center rounded-[var(--radius-arch)] border border-[var(--color-rule-dark-strong)] p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => setLocale("en")}
+                  aria-pressed={locale === "en"}
+                  className={`h-full px-3 text-[0.78rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                    locale === "en"
+                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
+                      : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                  }`}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLocale("ar")}
+                  aria-pressed={locale === "ar"}
+                  lang="ar"
+                  className={`h-full px-3 text-[0.84rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                    locale === "ar"
+                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
+                      : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                  }`}
+                >
+                  عربي
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation Anchors (3 Cols) */}
+          <div className="md:col-span-3">
+            <p className="type-micro text-[var(--color-gold)]">
+              {dict.footer.navigationHeading}
+            </p>
+            <ul className="mt-4 flex flex-col gap-2.5 text-[0.9rem]">
+              {dict.nav.items.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#${item.id}`}
+                    className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                  >
+                    <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
+                      {item.folio}
+                    </span>
+                    <span>{item.label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Presence & Standards (4 Cols) */}
+          <div className="md:col-span-4 flex flex-col gap-6">
+            <div>
+              <p className="type-micro text-[var(--color-gold)]">
+                {dict.footer.presenceHeading}
+              </p>
+              <p className="mt-2.5 text-[0.9375rem] text-[var(--color-paper)]">
+                {dict.footer.cities}
+              </p>
+            </div>
+
+            <div>
+              <p className="type-micro text-[var(--color-gold)]">
+                {dict.footer.standardsHeading}
+              </p>
+              <ul className="mt-2.5 flex flex-col gap-1.5 text-[0.84rem] text-[var(--color-paper-on-dark-muted)]">
+                {dict.footer.standards.map((std) => (
+                  <li key={std} className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className="h-1 w-1 bg-[var(--color-mint)]"
+                    />
+                    <span>{std}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright & Return Rule */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-6 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
+          <p>{dict.footer.copyright}</p>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-2 font-medium text-[var(--color-mint)] hover:text-[var(--color-paper)] transition-colors"
+          >
+            <span>{dict.footer.backToTop}</span>
+            <ArrowUp size={14} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  );
+}

@@ -1,0 +1,125 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/context/LocaleContext";
+import type { PlanId } from "@/lib/submitLead";
+import { FolioSpine } from "@/components/ui/FolioSpine";
+import { Header } from "@/components/sections/Header";
+import {
+  HeroAuditSection,
+  type AuditPhase,
+} from "@/components/sections/HeroAuditSection";
+import { AuditResultsSection } from "@/components/sections/AuditResultsSection";
+import { TransformationPreviewSection } from "@/components/sections/TransformationPreviewSection";
+import { ProofImpactSection } from "@/components/sections/ProofImpactSection";
+import { PricingSection } from "@/components/sections/PricingSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { Footer } from "@/components/sections/Footer";
+
+export function SafhaJadidaPage() {
+  const { dict } = useLocale();
+  const auditInputRef = useRef<HTMLInputElement | null>(null);
+  const scanTimerRef = useRef<number | null>(null);
+
+  const [auditPhase, setAuditPhase] = useState<AuditPhase>("idle");
+  const [submittedHostname, setSubmittedHostname] = useState<string>("");
+  const [selectedPlan, setSelectedPlan] = useState<PlanId>("homepage-preview");
+  const [prefilledContactUrl, setPrefilledContactUrl] = useState<string>("");
+
+  useEffect(() => {
+    return () => {
+      if (scanTimerRef.current !== null) {
+        window.clearTimeout(scanTimerRef.current);
+      }
+    };
+  }, []);
+
+  const handleFocusAudit = () => {
+    const heroEl = document.getElementById("top");
+    heroEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.setTimeout(() => {
+      auditInputRef.current?.focus();
+    }, 350);
+  };
+
+  const handleStartAudit = (_normalizedUrl: string, hostname: string) => {
+    if (scanTimerRef.current !== null) {
+      window.clearTimeout(scanTimerRef.current);
+    }
+
+    setSubmittedHostname(hostname);
+    setPrefilledContactUrl(hostname);
+    setAuditPhase("scanning");
+
+    // ~3 seconds scanning sequence across the 4 diagnostic checkpoints
+    scanTimerRef.current = window.setTimeout(() => {
+      setAuditPhase("complete");
+      window.requestAnimationFrame(() => {
+        const resultsEl = document.getElementById("audit-results");
+        resultsEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }, 3050);
+  };
+
+  const handleSelectPlan = (plan: PlanId, presetUrl?: string) => {
+    setSelectedPlan(plan);
+    if (presetUrl) {
+      setPrefilledContactUrl(presetUrl);
+    }
+    const contactEl = document.getElementById("contact");
+    contactEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-[2px] focus:bg-[var(--color-teal)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--color-paper)]"
+      >
+        {dict.meta.skipToContent}
+      </a>
+
+      {/* Persistent Architectural Folio Spine (Desktop Left in EN / Right in AR) */}
+      <FolioSpine />
+
+      <div className="folio-canvas min-h-screen flex flex-col">
+        <Header onFocusAudit={handleFocusAudit} />
+
+        <main id="main-content" className="flex-1">
+          <HeroAuditSection
+            inputRef={auditInputRef}
+            auditPhase={auditPhase}
+            onStartAudit={handleStartAudit}
+          />
+
+          <AuditResultsSection
+            visible={auditPhase === "complete"}
+            submittedHostname={submittedHostname}
+            onRerunAudit={handleFocusAudit}
+            onRequestPlan={handleSelectPlan}
+          />
+
+          <TransformationPreviewSection />
+
+          <ProofImpactSection />
+
+          <PricingSection onSelectPlan={handleSelectPlan} />
+
+          <ProcessSection />
+
+          <FaqSection />
+
+          <ContactSection
+            selectedPlan={selectedPlan}
+            onPlanChange={setSelectedPlan}
+            prefilledUrl={prefilledContactUrl}
+          />
+        </main>
+
+        <Footer />
+      </div>
+    </>
+  );
+}

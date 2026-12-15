@@ -1,0 +1,348 @@
+import type { PlanId } from "@/lib/submitLead";
+
+export type Locale = "en" | "ar";
+
+export interface NavItem {
+  id: string;
+  label: string;
+  folio: string;
+}
+
+export interface AuditMetricItem {
+  id: string;
+  label: string;
+  score: number;
+  status: "critical" | "warning" | "good";
+  benchmark: string;
+}
+
+export interface AuditIssueItem {
+  id: string;
+  index: string;
+  category: string;
+  title: string;
+  impact: string;
+  severity: "critical" | "high" | "medium";
+}
+
+export interface SpecimenCopy {
+  langLabel: string;
+  before: {
+    badge: string;
+    institutionName: string;
+    topUtility: string[];
+    navRow1: string[];
+    navRow2: string[];
+    tickerLabel: string;
+    tickerText: string;
+    headline: string;
+    subtext: string;
+    sidebarTitle: string;
+    sidebarLinks: string[];
+    announcementTitle: string;
+    announcementBody: string;
+    buriedCta: string;
+    footerNote: string;
+  };
+  after: {
+    badge: string;
+    institutionName: string;
+    navLinks: string[];
+    navCta: string;
+    eyebrow: string;
+    headlineStart: string;
+    headlineAccent: string;
+    subtext: string;
+    primaryCta: string;
+    secondaryCta: string;
+    deadlineLabel: string;
+    deadlineValue: string;
+    deadlineSub: string;
+    scholarshipLabel: string;
+    scholarshipValue: string;
+    scholarshipSub: string;
+    programmesLabel: string;
+    programmes: Array<{
+      code: string;
+      title: string;
+      degree: string;
+    }>;
+  };
+}
+
+export interface ImpactMetric {
+  before: string;
+  after: string;
+  label: string;
+  detail: string;
+}
+
+export interface InstitutionalDossier {
+  folio: string;
+  archetype: string;
+  region: string;
+  headline: string;
+  summary: string;
+  outcomes: Array<{
+    value: string;
+    label: string;
+  }>;
+}
+
+export interface PricingTier {
+  id: PlanId;
+  folio: string;
+  name: string;
+  price: string;
+  cadence?: string;
+  recommended?: boolean;
+  recommendedBadge?: string;
+  summary: string;
+  features: string[];
+  ctaLabel: string;
+  turnaround: string;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  duration: string;
+  summary: string;
+  deliverable: string;
+  itLoad: string;
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface Dictionary {
+  meta: {
+    title: string;
+    description: string;
+    editionLabel: string;
+    skipToContent: string;
+  };
+  brand: {
+    nameEn: string;
+    nameAr: string;
+    tagline: string;
+  };
+  nav: {
+    items: NavItem[];
+    cta: string;
+    primaryNavLabel: string;
+    mobileNavLabel: string;
+    menuOpenLabel: string;
+    menuCloseLabel: string;
+    languageSwitchLabel: string;
+  };
+  spine: {
+    edition: string;
+    chapterPrefix: string;
+    totalChapters: string;
+  };
+  hero: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    secondaryCta: string;
+    exploreCta: string;
+    benchmarkStrip: Array<{
+      value: string;
+      label: string;
+    }>;
+    auditSlip: {
+      formCode: string;
+      statusReady: string;
+      statusScanning: string;
+      statusComplete: string;
+      title: string;
+      subtitle: string;
+      inputLabel: string;
+      inputPlaceholder: string;
+      ctaLabel: string;
+      ctaScanning: string;
+      sampleTriggerLabel: string;
+      sampleDomain: string;
+      checksNote: string;
+      errorEmpty: string;
+      errorInvalid: string;
+      progressSteps: string[];
+    };
+  };
+  auditReport: {
+    folio: string;
+    sampleTag: string;
+    sampleBannerTitle: string;
+    sampleBannerBody: string;
+    auditedReferenceLabel: string;
+    defaultReferenceUrl: string;
+    overallLabel: string;
+    overallOutOf: string;
+    overallGradeNote: string;
+    metricsHeading: string;
+    metrics: AuditMetricItem[];
+    issuesHeading: string;
+    issuesSubheading: string;
+    issuesCountLabel: string;
+    issues: AuditIssueItem[];
+    gate: {
+      eyebrow: string;
+      heading: string;
+      description: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      ctaLabel: string;
+      ctaSubmitting: string;
+      errorInvalidEmail: string;
+      successTitle: string;
+      successBody: string;
+      referencePrefix: string;
+      bookCustomAuditCta: string;
+    };
+    rerunPrompt: string;
+    rerunCta: string;
+  };
+  transformation: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    beforeLabel: string;
+    afterLabel: string;
+    dragHint: string;
+    sliderAriaLabel: string;
+    presets: {
+      before: string;
+      split: string;
+      after: string;
+    };
+    specimenToggleLabel: string;
+    telemetry: Array<{
+      label: string;
+      before: string;
+      after: string;
+    }>;
+    specimens: {
+      en: SpecimenCopy;
+      ar: SpecimenCopy;
+    };
+  };
+  proof: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    diagramTitle: string;
+    diagramLegacyLabel: string;
+    diagramLegacySteps: string[];
+    diagramRenewedLabel: string;
+    diagramRenewedSteps: string[];
+    diagramAiBadge: string;
+    metrics: ImpactMetric[];
+    dossiersHeading: string;
+    dossiers: InstitutionalDossier[];
+  };
+  pricing: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    currencyNote: string;
+    tiers: [PricingTier, PricingTier, PricingTier];
+    carePlan: PricingTier;
+  };
+  process: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    deliverableLabel: string;
+    itLoadLabel: string;
+    steps: ProcessStep[];
+  };
+  faq: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    reassuranceTitle: string;
+    reassuranceBody: string;
+    reassuranceCta: string;
+    items: FaqItem[];
+  };
+  contact: {
+    folio: string;
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    description: string;
+    regionsLabel: string;
+    regions: string;
+    slaLabel: string;
+    slaValue: string;
+    governanceLabel: string;
+    governanceValue: string;
+    form: {
+      headerCode: string;
+      headerTitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      institutionLabel: string;
+      institutionPlaceholder: string;
+      emailLabel: string;
+      emailPlaceholder: string;
+      urlLabel: string;
+      urlPlaceholder: string;
+      planLabel: string;
+      planOptions: Record<PlanId, string>;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitLabel: string;
+      submittingLabel: string;
+      privacyNote: string;
+      errors: {
+        nameRequired: string;
+        institutionRequired: string;
+        emailInvalid: string;
+        urlInvalid: string;
+        messageTooShort: string;
+      };
+      success: {
+        title: string;
+        body: string;
+        referenceLabel: string;
+        planLabel: string;
+        resetCta: string;
+      };
+    };
+  };
+  footer: {
+    folio: string;
+    colophon: string;
+    navigationHeading: string;
+    presenceHeading: string;
+    cities: string;
+    standardsHeading: string;
+    standards: string[];
+    copyright: string;
+    backToTop: string;
+  };
+}
