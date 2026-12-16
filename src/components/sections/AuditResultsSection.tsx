@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale } from "@/context/LocaleContext";
+import {
+  mapAuditFieldError,
+  resolveLeadFormFailure,
+} from "@/lib/leads/formErrors";
+import { createSubmissionLock } from "@/lib/leads/submissionLock";
 import { isValidEmail } from "@/lib/validation";
 import { submitLead, type PlanId } from "@/lib/submitLead";
+import { readUtmParams } from "@/lib/utm";
 import { Button } from "@/components/ui/Button";
 import { AlertMarker, CheckTick } from "@/components/ui/Icons";
 import type { AuditIssueItem, AuditMetricItem } from "@/i18n/types";
@@ -11,6 +17,7 @@ import type { AuditIssueItem, AuditMetricItem } from "@/i18n/types";
 interface AuditResultsSectionProps {
   visible: boolean;
   submittedHostname: string;
+  auditedUrl: string;
   onRerunAudit: () => void;
   onRequestPlan: (plan: PlanId, presetUrl?: string) => void;
 }
@@ -36,15 +43,18 @@ const severityRuleColors: Record<AuditIssueItem["severity"], string> = {
 export function AuditResultsSection({
   visible,
   submittedHostname,
+  auditedUrl,
   onRerunAudit,
   onRequestPlan,
 }: AuditResultsSectionProps) {
   const { locale, dict } = useLocale();
   const [gateEmail, setGateEmail] = useState("");
   const [gateError, setGateError] = useState("");
+  const [emailInvalid, setEmailInvalid] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const lockRef = useRef(createSubmissionLock());
 
   useEffect(() => {
     if (!visible) {
@@ -55,6 +65,12 @@ export function AuditResultsSection({
     return () => cancelAnimationFrame(frame);
   }, [visible]);
 
+  useEffect(() => {
+    setReferenceId(null);
+    setGateError("");
+    setEmailInvalid(false);
+  }, [auditedUrl]);
+
   if (!visible) return null;
 
   const targetDomain =
@@ -62,23 +78,63 @@ export function AuditResultsSection({
 
   const handleGateSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!lockRef.current.acquire()) return;
+
     if (!isValidEmail(gateEmail)) {
+      setEmailInvalid(true);
       setGateError(dict.auditReport.gate.errorInvalidEmail);
+      lockRef.current.release();
+      return;
+    }
+
+    if (!auditedUrl) {
+      setEmailInvalid(false);
+      setGateError(dict.auditReport.gate.errorInvalidUrl);
+      lockRef.current.release();
       return;
     }
 
     setGateError("");
+    setEmailInvalid(false);
     setSubmitting(true);
-    const result = await submitLead({
-      source: "audit-report-gate",
-      locale,
-      email: gateEmail.trim(),
-      websiteUrl: targetDomain,
-      plan: "free-audit",
-      submittedAt: new Date().toISOString(),
-    });
-    setSubmitting(false);
-    setReferenceId(result.referenceId);
+
+    const honeypot = new FormData(e.currentTarget).get("company_website");
+
+    try {
+      const result = await submitLead({
+        type: "audit",
+        email: gateEmail.trim(),
+        audited_url: auditedUrl,
+        language: locale,
+        company_website: typeof honeypot === "string" ? honeypot : "",
+        ...readUtmParams(),
+      });
+      setReferenceId(result.referenceId);
+    } catch (error) {
+      const failure = resolveLeadFormFailure(error);
+      if (failure.kind === "rate_limited") {
+        setEmailInvalid(false);
+        setGateError(dict.auditReport.gate.errorRateLimited);
+      } else if (failure.kind === "validation") {
+        const field = mapAuditFieldError(failure.fields);
+        if (field === "email") {
+          setEmailInvalid(true);
+          setGateError(dict.auditReport.gate.errorInvalidEmail);
+        } else if (field === "url") {
+          setEmailInvalid(false);
+          setGateError(dict.auditReport.gate.errorInvalidUrl);
+        } else {
+          setEmailInvalid(false);
+          setGateError(dict.auditReport.gate.errorGeneric);
+        }
+      } else {
+        setEmailInvalid(false);
+        setGateError(dict.auditReport.gate.errorGeneric);
+      }
+    } finally {
+      setSubmitting(false);
+      lockRef.current.release();
+    }
   };
 
   // Architectural circular gauge calculations for Overall 41 / 100
@@ -365,8 +421,24 @@ export function AuditResultsSection({
                 <form
                   onSubmit={handleGateSubmit}
                   noValidate
-                  className="lg:col-span-6"
+                  aria-busy={submitting}
+                  className="relative lg:col-span-6"
                 >
+                  <div
+                    aria-hidden="true"
+                    className="absolute h-px w-px overflow-hidden"
+                    style={{ clip: "rect(0 0 0 0)", clipPath: "inset(50%)", left: "-10000px" }}
+                  >
+                    <label htmlFor="audit-company-website">Company website</label>
+                    <input
+                      id="audit-company-website"
+                      name="company_website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      defaultValue=""
+                    />
+                  </div>
                   <label
                     htmlFor="audit-gate-email"
                     className="block text-[0.8125rem] font-medium text-[var(--color-paper)]"
@@ -384,8 +456,9 @@ export function AuditResultsSection({
                       onChange={(e) => {
                         setGateEmail(e.target.value);
                         if (gateError) setGateError("");
+                        if (emailInvalid) setEmailInvalid(false);
                       }}
-                      aria-invalid={gateError ? "true" : "false"}
+                      aria-invalid={emailInvalid ? "true" : "false"}
                       aria-describedby={
                         gateError ? "audit-gate-email-error" : undefined
                       }
@@ -397,6 +470,7 @@ export function AuditResultsSection({
                       size="md"
                       withArrow={!submitting}
                       disabled={submitting}
+                      aria-busy={submitting}
                     >
                       {submitting
                         ? dict.auditReport.gate.ctaSubmitting

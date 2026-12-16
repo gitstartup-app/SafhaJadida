@@ -5,7 +5,9 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -35,6 +37,29 @@ function readStoredLocale(): Locale {
   return docLang === "ar" ? "ar" : "en";
 }
 
+function applyDocumentLocale(next: Locale, persist: boolean) {
+  if (typeof document === "undefined") return;
+  const html = document.documentElement;
+  html.lang = next;
+  html.dir = next === "ar" ? "rtl" : "ltr";
+
+  const nextDict = getDictionary(next);
+  document.title = nextDict.meta.title;
+  const metaDesc = document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]'
+  );
+  if (metaDesc) {
+    metaDesc.content = nextDict.meta.description;
+  }
+
+  if (!persist) return;
+  try {
+    window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
+  } catch {
+    // Ignore storage write errors
+  }
+}
+
 function captureAnchorSection(): { id: string; topOffset: number } | null {
   if (typeof window === "undefined" || window.scrollY < 48) return null;
   const sections = Array.from(
@@ -58,67 +83,67 @@ function captureAnchorSection(): { id: string; topOffset: number } | null {
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
+  // Match the server render. Stored Arabic is applied in layout effect, before paint.
   const [locale, setLocaleState] = useState<Locale>("en");
+  const localeRef = useRef<Locale>("en");
 
-  // Sync with pre-paint localStorage preference immediately on mount
-  useEffect(() => {
-    const initial = readStoredLocale();
-    setLocaleState(initial);
+  useLayoutEffect(() => {
+    const stored = readStoredLocale();
+    localeRef.current = stored;
+    applyDocumentLocale(stored, false);
+    setLocaleState(stored);
   }, []);
 
-  const applyDocumentLocale = useCallback((next: Locale) => {
-    if (typeof document === "undefined") return;
-    const html = document.documentElement;
-    html.lang = next;
-    html.dir = next === "ar" ? "rtl" : "ltr";
-
-    const nextDict = getDictionary(next);
-    document.title = nextDict.meta.title;
-    const metaDesc = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]'
-    );
-    if (metaDesc) {
-      metaDesc.content = nextDict.meta.description;
-    }
-
-    try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
-    } catch {
-      // Ignore storage write errors
-    }
-  }, []);
-
+  // Next.js metadata can rewrite document.title after hydration. Re-assert the active locale.
   useEffect(() => {
-    applyDocumentLocale(locale);
-  }, [locale, applyDocumentLocale]);
+    const active = localeRef.current;
+    const title = getDictionary(active).meta.title;
+    const apply = () => {
+      document.documentElement.lang = active;
+      document.documentElement.dir = active === "ar" ? "rtl" : "ltr";
+      if (document.title !== title) document.title = title;
+    };
+    apply();
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      apply();
+      inner = window.requestAnimationFrame(apply);
+    });
+    const soon = window.setTimeout(apply, 0);
+    const later = window.setTimeout(apply, 120);
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+      window.clearTimeout(soon);
+      window.clearTimeout(later);
+    };
+  }, [locale]);
 
-  const setLocale = useCallback(
-    (next: Locale) => {
-      if (next === locale) return;
-      const anchor = captureAnchorSection();
-      applyDocumentLocale(next);
-      setLocaleState(next);
+  const setLocale = useCallback((next: Locale) => {
+    if (next === localeRef.current) return;
+    const anchor = captureAnchorSection();
+    localeRef.current = next;
+    applyDocumentLocale(next, true);
+    setLocaleState(next);
 
-      if (anchor) {
+    if (anchor) {
+      window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            const target = document.getElementById(anchor.id);
-            if (!target) return;
-            const currentTop = target.getBoundingClientRect().top;
-            const delta = currentTop - anchor.topOffset;
-            if (Math.abs(delta) > 4) {
-              window.scrollBy({ top: delta, behavior: "instant" });
-            }
-          });
+          const target = document.getElementById(anchor.id);
+          if (!target) return;
+          const currentTop = target.getBoundingClientRect().top;
+          const delta = currentTop - anchor.topOffset;
+          if (Math.abs(delta) > 4) {
+            window.scrollBy({ top: delta, behavior: "instant" });
+          }
         });
-      }
-    },
-    [locale, applyDocumentLocale]
-  );
+      });
+    }
+  }, []);
 
   const toggleLocale = useCallback(() => {
-    setLocale(locale === "en" ? "ar" : "en");
-  }, [locale, setLocale]);
+    setLocale(localeRef.current === "en" ? "ar" : "en");
+  }, [setLocale]);
 
   const value = useMemo<LocaleContextValue>(
     () => ({

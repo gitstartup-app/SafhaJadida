@@ -2,7 +2,18 @@
 
 import { useLocale } from "@/context/LocaleContext";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { ArrowUp } from "@/components/ui/Icons";
+import {
+  ArrowUp,
+  InstagramMark,
+  LinkedInMark,
+  TikTokMark,
+} from "@/components/ui/Icons";
+
+const socialIcons = {
+  instagram: InstagramMark,
+  linkedin: LinkedInMark,
+  tiktok: TikTokMark,
+} as const;
 
 export function Footer() {
   const { locale, setLocale, dict } = useLocale();
@@ -21,6 +32,44 @@ export function Footer() {
             <p className="mt-5 max-w-[44ch] text-[0.9rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
               {dict.footer.colophon}
             </p>
+            <div className="mt-6">
+              <p className="type-micro text-[var(--color-gold)]">
+                {dict.footer.contactHeading}
+              </p>
+              <a
+                href={`mailto:${dict.footer.email}`}
+                aria-label={dict.footer.emailLabel}
+                className="mt-2.5 inline-flex text-[0.9375rem] text-[var(--color-paper)] hover:text-[var(--color-mint)]"
+              >
+                <bdi dir="ltr">{dict.footer.email}</bdi>
+              </a>
+            </div>
+
+            <div className="mt-6">
+              <p className="type-micro text-[var(--color-gold)]">
+                {dict.footer.socialHeading}
+              </p>
+              <ul className="mt-2.5 flex flex-col gap-2">
+                {dict.footer.social.map((item) => {
+                  const Icon = socialIcons[item.id];
+                  return (
+                    <li key={item.id}>
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={item.label}
+                        className="inline-flex items-center gap-2 text-[0.9rem] text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                      >
+                        <Icon size={14} />
+                        <span>{item.label}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
             <div className="mt-6 flex items-center gap-3">
               <div
                 dir="ltr"

@@ -34,15 +34,24 @@ Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Nex
 
 ---
 
-## Lead Capture Integration (`submitLead`)
+## Lead capture
 
-All lead submissions (Contact Form and Audit Full-Report Email Gate) route through a single typed boundary in:
+Contact inquiries and the audit email gate both post to `POST /api/lead` through `src/lib/submitLead.ts`. The route lives at `src/app/api/lead/route.ts` (this project uses the `src/` App Router root).
 
-```ts
-src/lib/submitLead.ts
-```
+For every valid submission the server:
 
-In v1 (frontend-only), `submitLead()` simulates submission latency and returns a reference ID (`SJ-XXXXX`). To connect a backend, CRM webhook, or email service in v2, replace the body of `submitLead()` with your `fetch()` call.
+1. Validates the payload.
+2. Sends a notification email with [Resend](https://resend.com). Email is the primary delivery path. The API returns success only after Resend accepts the message.
+3. Appends a row to Google Sheets when `LEADS_SHEET_WEBHOOK_URL` is set. Sheets is a secondary record. A Sheets failure is logged and does not undo a successful email. If the variable is empty, Sheets is skipped.
+
+Spam checks for v1:
+
+- A hidden `company_website` field on both forms. A filled value receives a success-shaped response and is not emailed or recorded.
+- An in-memory limit of 5 submissions per IP per 10 minutes. On Vercel the client address is taken from `x-vercel-forwarded-for`, which the platform overwrites. Other forwarding headers are not trusted. Off Vercel, callers share one bucket rather than a spoofable address.
+
+That rate limit is process-local. On serverless hosts each instance has its own counters, and counters reset when the instance shuts down. It is a basic abuse brake, not globally consistent distributed protection.
+
+Copy `.env.example` to `.env.local` for local development. `.env.local` is gitignored. Do not commit real keys.
 
 ---
 
@@ -58,13 +67,114 @@ Open [http://localhost:3000](http://localhost:3000).
 ### Verification Commands
 
 ```bash
+npm test
 npm run typecheck
 npm run lint
 npm run build
 ```
 
-## Deployment (Vercel & Cloudflare Pages)
+## Resend setup
 
-- **Vercel:** Connect the repository directly; Next.js App Router is detected automatically (`npm run build`).
-- **Cloudflare Pages:** Deploy with Next.js preset (`npm run build`) or static export if desired — zero server-only runtime dependencies are required for v1.
-# SafhaJadida
+These steps assume the sending domain is not verified yet. Use the domain you actually control.
+
+1. Create a Resend account at [https://resend.com](https://resend.com).
+2. Add the Safha Jadida sending domain in the Resend dashboard and complete the DNS records Resend shows (SPF, DKIM, and any return-path record). Wait until Resend marks the domain as verified. An unverified domain cannot send from your own address.
+3. Create an API key and copy it into `RESEND_API_KEY`.
+4. Choose a sender on that verified domain, such as `Safha Jadida <leads@your-domain.com>`, and set `LEAD_FROM_EMAIL` to that exact value.
+5. Set `LEAD_NOTIFY_EMAIL` to the inbox that should receive lead notifications.
+6. Put the same three variables in `.env.local` for local runs.
+7. In the Vercel project, add `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, and `LEAD_FROM_EMAIL` as environment variables for Production (and Preview, if you want preview deployments to deliver mail).
+8. Redeploy. Vercel only exposes newly added variables to a new deployment.
+
+The footer address `hello@safhajadida.com` is the public contact address. It is not automatically a verified Resend sender.
+
+## Google Sheets setup
+
+Sheets recording is optional. Leave `LEADS_SHEET_WEBHOOK_URL` empty until this is deployed.
+
+1. Create a Google Sheet. The first worksheet is the one the script writes to.
+2. Open **Extensions → Apps Script**.
+3. Replace the default script with the code below. Use the V8 runtime (the Apps Script default).
+4. Deploy as a web app: **Deploy → New deployment → Select type → Web app**.
+5. Set **Execute as** to **Me** (the account that owns the sheet). Set **Who has access** to **Anyone**.
+6. Copy the web app URL. It ends in `/exec`. Put it in `LEADS_SHEET_WEBHOOK_URL`. Do not use the `/dev` URL.
+7. Add that variable locally and in Vercel, then redeploy the site.
+
+```javascript
+var HEADERS = [
+  "reference_id",
+  "submitted_at",
+  "type",
+  "name",
+  "institution",
+  "email",
+  "website",
+  "audited_url",
+  "plan",
+  "message",
+  "language",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+];
+
+function doPost(e) {
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return jsonResponse({ ok: false, error: "missing_body" });
+    }
+
+    var body = JSON.parse(e.postData.contents);
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return jsonResponse({ ok: false, error: "invalid_body" });
+    }
+
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    ensureHeaders(sheet);
+    var row = HEADERS.map(function (key) {
+      return neutralize(body[key]);
+    });
+    sheet.appendRow(row);
+    return jsonResponse({ ok: true });
+  } catch (error) {
+    return jsonResponse({ ok: false, error: "append_failed" });
+  }
+}
+
+function ensureHeaders(sheet) {
+  if (sheet.getLastRow() > 0) return;
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  sheet.setFrozenRows(1);
+}
+
+function neutralize(value) {
+  if (value === null || value === undefined) return "";
+  var text = String(value);
+  if (/^[=+\-@\t\r]/.test(text)) return "'" + text;
+  return text;
+}
+
+function jsonResponse(payload) {
+  return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}
+```
+
+The script creates the header row when the sheet is empty, then appends one row per POST. Contact and audit submissions share the same columns. Missing optional fields, including UTM parameters, are written as blank cells. Values that start with `=`, `+`, `-`, `@`, or a tab/carriage return are prefixed with an apostrophe so Sheets stores them as text instead of formulas.
+
+### Access and authentication
+
+The Next.js server is not a signed-in Google user. **Who has access: Anyone** is required for the server to call the web app without an interactive Google login. "Anyone with a Google account" will reject the server request.
+
+That setting does not add an authentication check. Anyone who has the `/exec` URL can append a row. Treat the URL as a secret: keep it in environment variables, never in client code, and never in git. If it leaks, deploy a new web app version, point `LEADS_SHEET_WEBHOOK_URL` at the new URL, and disable the old deployment. Older deployment URLs keep working until you disable them.
+
+Apps Script web apps also have Google quota limits. A failed or slow Sheets call does not reject the lead after the notification email has been sent.
+
+## Deployment
+
+Lead delivery needs the Node.js route. Deploy on Vercel (or another Node host that runs Next.js App Router). A static export, including Cloudflare Pages static export, will not serve `POST /api/lead`.
+
+On Vercel, add the environment variables from `.env.example`, then redeploy so the new values are included in the build.

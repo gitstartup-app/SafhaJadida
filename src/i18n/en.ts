@@ -2,7 +2,8 @@ import type { Dictionary } from "./types";
 
 export const en: Dictionary = {
   meta: {
-    title: "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
+    title:
+      "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
     description:
       "Safha Jadida renews education websites across the Gulf to be fast, bilingual, AI-ready, and built for admissions — without disrupting IT operations or losing Google rankings.",
     editionLabel: "GULF HIGHER-EDUCATION EDITION",
@@ -187,6 +188,11 @@ export const en: Dictionary = {
       ctaLabel: "Unlock Full Report",
       ctaSubmitting: "Sending dossier request...",
       errorInvalidEmail: "Please enter a valid work email address.",
+      errorInvalidUrl:
+        "The audited website address is missing or invalid. Run the audit again, then submit your email.",
+      errorGeneric: "We could not send this request. Please try again.",
+      errorRateLimited:
+        "Too many requests were sent from this connection. Please wait a few minutes and try again.",
       successTitle: "Full report request recorded.",
       successBody:
         "A senior partner will prepare the annotated sample dossier and follow up with a live evaluation for your institution within 48 hours.",
@@ -352,71 +358,77 @@ export const en: Dictionary = {
       "Structured JSON-LD & llms.txt",
     ],
     diagramAiBadge: "CITED BY SEARCH & AI ASSISTANTS",
+    specimenLabel: "Specimen outcomes — illustrative",
+    specimenNote:
+      "Illustrative design targets for the kind of institution we renew. These are not results from completed Safha Jadida client projects.",
     metrics: [
       {
         before: "11 MB",
         after: "0.9 MB",
-        label: "Homepage weight reduction",
-        detail: "Eliminates mobile abandonment on regional 4G/5G networks.",
+        label: "Homepage weight",
+        detail: "Target: bring an approximately 11 MB homepage down to 0.9 MB.",
       },
       {
         before: "37",
         after: "94+",
         label: "Mobile Core Web Vitals",
-        detail: "Engineered for sub-second first impression on student phones.",
+        detail: "Target: lift a 37/100 mobile score above 94.",
       },
       {
         before: "44%",
         after: "100%",
         label: "Arabic / English parity",
-        detail: "Synchronized programmes, fees, deadlines, and native RTL craft.",
+        detail: "Target: full programme, fee, and deadline parity, from a 44% baseline.",
       },
       {
         before: "Risky",
         after: "0 min",
         label: "Migration downtime",
-        detail: "Parallel build, full redirect map, and zero SIS/ERP disruption.",
+        detail: "Target: zero minutes of downtime, with a parallel build and a full redirect map.",
       },
     ],
-    dossiersHeading: "Representative Gulf Institutional Outcomes",
+    dossiersHeading: "Illustrative specimen dossiers",
     dossiers: [
       {
         folio: "01",
-        archetype: "Private Research University",
+        archetype: "Specimen · Private research university",
         region: "United Arab Emirates",
-        headline: "Unified 42 bilingual degrees into a sub-second admissions experience.",
+        headline:
+          "Illustrative target: 42 bilingual degrees in a sub-second admissions experience.",
         summary:
-          "Replaced an 11 MB legacy CMS with a structured bilingual programme directory, surfaced scholarship tiers beside tuition, and preserved 100% of historic Google rankings through 380 mapped 301 redirects.",
+          "A specimen plan for replacing an 11 MB legacy CMS with a structured bilingual programme directory, placing scholarship tiers beside tuition, and keeping historic rankings through 380 mapped 301 redirects.",
         outcomes: [
-          { value: "+38%", label: "Completed inquiry forms" },
-          { value: "0.8s", label: "Mobile LCP speed" },
-          { value: "380", label: "SEO redirects preserved" },
+          { value: "+38%", label: "Target: completed enquiries." },
+          { value: "0.8s", label: "Target: mobile LCP." },
+          { value: "380", label: "Target: preserved rankings." },
         ],
       },
       {
         folio: "02",
-        archetype: "Specialized Business & Technology College",
+        archetype: "Specimen · Business and technology college",
         region: "Saudi Arabia",
-        headline: "Achieved full Arabic-first parity and AI-search visibility before fall intake.",
+        headline:
+          "Illustrative target: Arabic-first parity and AI-search visibility before fall intake.",
         summary:
-          "Resolved mismatched Arabic and English degree counts, deployed native Amiri and IBM Plex Sans Arabic typography, and added structured accreditation and tuition schema for AI discovery.",
+          "A specimen plan for aligning Arabic and English degree counts, setting native Amiri and IBM Plex Sans Arabic typography, and publishing accreditation and tuition schema for AI discovery.",
         outcomes: [
-          { value: "100%", label: "EN / AR catalogue parity" },
-          { value: "95/100", label: "AI-search readiness" },
-          { value: "3.5 wks", label: "Kickoff to zero-downtime cutover" },
+          { value: "100%", label: "Target: EN / AR catalogue parity." },
+          { value: "95/100", label: "Target: AI-search readiness." },
+          { value: "3.5 wks", label: "Target: kickoff to cutover." },
         ],
       },
       {
         folio: "03",
-        archetype: "International K–12 School Group",
+        archetype: "Specimen · International K–12 school group",
         region: "Qatar & Gulf Region",
-        headline: "Compressed parent admissions discovery from six clicks to one clear path.",
+        headline:
+          "Illustrative target: parent discovery compressed from six clicks to one path.",
         summary:
-          "Brought open-day booking, tuition tables, curriculum accreditation, and age-placement calculators onto a calm mobile experience — doubling tour bookings from parent smartphones.",
+          "A specimen plan for placing open-day booking, tuition tables, accreditation, and age-placement on a calm mobile page, with tour bookings as the outcome to aim for.",
         outcomes: [
-          { value: "2.1×", label: "Campus tour bookings" },
-          { value: "0.7s", label: "Mobile load time" },
-          { value: "0", label: "Broken inquiry submissions" },
+          { value: "2.1×", label: "Target: tour bookings." },
+          { value: "0.7s", label: "Target: mobile load time." },
+          { value: "0", label: "Target: broken enquiry submissions." },
         ],
       },
     ],
@@ -647,6 +659,12 @@ export const en: Dictionary = {
         emailInvalid: "Please enter a valid work email address.",
         urlInvalid: "Please enter a valid institutional website URL (e.g. university.edu.ae).",
         messageTooShort: "Please share a brief note (at least 10 characters) about your goals.",
+        messageTooLong: "Please keep your note under 4,000 characters.",
+        planInvalid: "Please choose one of the listed engagements.",
+        tooLong: "This entry is too long. Please shorten it and try again.",
+        generic: "We could not send this request. Please try again.",
+        rateLimited:
+          "Too many requests were sent from this connection. Please wait a few minutes and try again.",
       },
       success: {
         title: "Your inquiry has been received.",
@@ -670,6 +688,27 @@ export const en: Dictionary = {
       "True Arabic RTL & English parity",
       "WCAG AA accessibility & Core Web Vitals",
       "Structured JSON-LD & llms.txt ready",
+    ],
+    contactHeading: "Contact",
+    emailLabel: "Email Safha Jadida",
+    email: "hello@safhajadida.com",
+    socialHeading: "Social",
+    social: [
+      {
+        id: "instagram",
+        label: "Instagram",
+        href: "https://www.instagram.com/safhajadida.site/",
+      },
+      {
+        id: "linkedin",
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/company/safhajadida/",
+      },
+      {
+        id: "tiktok",
+        label: "TikTok",
+        href: "https://www.tiktok.com/@safhajadida",
+      },
     ],
     copyright: "© 2026 Safha Jadida (صفحة جديدة). All rights reserved.",
     backToTop: "Back to top",

@@ -1,9 +1,15 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale } from "@/context/LocaleContext";
+import {
+  mapContactFieldErrors,
+  resolveLeadFormFailure,
+} from "@/lib/leads/formErrors";
+import { createSubmissionLock } from "@/lib/leads/submissionLock";
 import { isValidEmail, validateWebsiteUrl } from "@/lib/validation";
 import { submitLead, type PlanId } from "@/lib/submitLead";
+import { readUtmParams } from "@/lib/utm";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
@@ -25,6 +31,7 @@ interface FormErrors {
   institution?: string;
   email?: string;
   websiteUrl?: string;
+  plan?: string;
   message?: string;
 }
 
@@ -47,8 +54,10 @@ export function ContactSection({
   const [websiteUrl, setWebsiteUrl] = useState(prefilledUrl);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [generalError, setGeneralError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const lockRef = useRef(createSubmissionLock());
 
   useEffect(() => {
     if (prefilledUrl && !websiteUrl) {
@@ -81,32 +90,78 @@ export function ContactSection({
     return nextErrors;
   };
 
+  const focusFirstError = (validationErrors: FormErrors) => {
+    const order: Array<[keyof FormErrors, string]> = [
+      ["name", "contact-name"],
+      ["institution", "contact-institution"],
+      ["email", "contact-email"],
+      ["websiteUrl", "contact-url"],
+      ["plan", "contact-plan"],
+      ["message", "contact-message"],
+    ];
+    const match = order.find(([key]) => validationErrors[key]);
+    if (!match) return;
+    document.getElementById(match[1])?.focus();
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!lockRef.current.acquire()) return;
+
     const validationErrors = validateForm();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setGeneralError("");
+      focusFirstError(validationErrors);
+      lockRef.current.release();
       return;
     }
 
     setErrors({});
+    setGeneralError("");
     setSubmitting(true);
 
     const normalized = validateWebsiteUrl(websiteUrl).normalizedUrl;
-    const result = await submitLead({
-      source: "contact-form",
-      locale,
-      name: name.trim(),
-      institution: institution.trim(),
-      email: email.trim(),
-      websiteUrl: normalized,
-      plan: selectedPlan,
-      message: message.trim(),
-      submittedAt: new Date().toISOString(),
-    });
+    const honeypot = new FormData(e.currentTarget).get("company_website");
 
-    setSubmitting(false);
-    setSubmittedRef(result.referenceId);
+    try {
+      const result = await submitLead({
+        type: "contact",
+        name: name.trim(),
+        institution: institution.trim(),
+        email: email.trim(),
+        website: normalized,
+        website_url: normalized,
+        plan: selectedPlan,
+        message: message.trim(),
+        language: locale,
+        company_website: typeof honeypot === "string" ? honeypot : "",
+        ...readUtmParams(),
+      });
+      setSubmittedRef(result.referenceId);
+    } catch (error) {
+      const failure = resolveLeadFormFailure(error);
+      if (failure.kind === "rate_limited") {
+        setGeneralError(dict.contact.form.errors.rateLimited);
+      } else if (failure.kind === "validation") {
+        const fieldErrors = mapContactFieldErrors(
+          failure.fields,
+          dict.contact.form.errors
+        );
+        if (Object.keys(fieldErrors).length > 0) {
+          setErrors(fieldErrors);
+          focusFirstError(fieldErrors);
+        }
+        if (Object.keys(fieldErrors).length === 0 || failure.fields.language) {
+          setGeneralError(dict.contact.form.errors.generic);
+        }
+      } else {
+        setGeneralError(dict.contact.form.errors.generic);
+      }
+    } finally {
+      setSubmitting(false);
+      lockRef.current.release();
+    }
   };
 
   const handleReset = () => {
@@ -116,6 +171,7 @@ export function ContactSection({
     setWebsiteUrl("");
     setMessage("");
     setErrors({});
+    setGeneralError("");
     setSubmittedRef(null);
   };
 
@@ -230,8 +286,24 @@ export function ContactSection({
               <form
                 onSubmit={handleSubmit}
                 noValidate
-                className="p-6 sm:p-8 flex flex-col gap-5"
+                aria-busy={submitting}
+                className="relative p-6 sm:p-8 flex flex-col gap-5"
               >
+                <div
+                  aria-hidden="true"
+                  className="absolute h-px w-px overflow-hidden"
+                  style={{ clip: "rect(0 0 0 0)", clipPath: "inset(50%)", left: "-10000px" }}
+                >
+                  <label htmlFor="contact-company-website">Company website</label>
+                  <input
+                    id="contact-company-website"
+                    name="company_website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    defaultValue=""
+                  />
+                </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
                     id="contact-name"
@@ -248,6 +320,7 @@ export function ContactSection({
                       value={name}
                       onChange={(e) => {
                         setName(e.target.value);
+                        if (generalError) setGeneralError("");
                         if (errors.name) {
                           setErrors((prev) => ({ ...prev, name: undefined }));
                         }
@@ -277,6 +350,7 @@ export function ContactSection({
                       value={institution}
                       onChange={(e) => {
                         setInstitution(e.target.value);
+                        if (generalError) setGeneralError("");
                         if (errors.institution) {
                           setErrors((prev) => ({
                             ...prev,
@@ -314,6 +388,7 @@ export function ContactSection({
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
+                        if (generalError) setGeneralError("");
                         if (errors.email) {
                           setErrors((prev) => ({ ...prev, email: undefined }));
                         }
@@ -345,6 +420,7 @@ export function ContactSection({
                       value={websiteUrl}
                       onChange={(e) => {
                         setWebsiteUrl(e.target.value);
+                        if (generalError) setGeneralError("");
                         if (errors.websiteUrl) {
                           setErrors((prev) => ({
                             ...prev,
@@ -366,6 +442,7 @@ export function ContactSection({
                 <FormField
                   id="contact-plan"
                   label={dict.contact.form.planLabel}
+                  error={errors.plan}
                   required
                 >
                   <div className="relative">
@@ -373,7 +450,17 @@ export function ContactSection({
                       id="contact-plan"
                       name="plan"
                       value={selectedPlan}
-                      onChange={(e) => onPlanChange(e.target.value as PlanId)}
+                      onChange={(e) => {
+                        onPlanChange(e.target.value as PlanId);
+                        if (generalError) setGeneralError("");
+                        if (errors.plan) {
+                          setErrors((prev) => ({ ...prev, plan: undefined }));
+                        }
+                      }}
+                      aria-invalid={errors.plan ? "true" : "false"}
+                      aria-describedby={
+                        errors.plan ? "contact-plan-error" : undefined
+                      }
                       className={`${archInputClasses} appearance-none pe-10 cursor-pointer`}
                     >
                       {PLAN_ORDER.map((planKey) => (
@@ -403,6 +490,7 @@ export function ContactSection({
                     value={message}
                     onChange={(e) => {
                       setMessage(e.target.value);
+                      if (generalError) setGeneralError("");
                       if (errors.message) {
                         setErrors((prev) => ({ ...prev, message: undefined }));
                       }
@@ -417,6 +505,15 @@ export function ContactSection({
                   />
                 </FormField>
 
+                {generalError ? (
+                  <p
+                    role="alert"
+                    className="text-[0.8125rem] font-medium leading-snug text-[var(--color-signal-critical)]"
+                  >
+                    {generalError}
+                  </p>
+                ) : null}
+
                 <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
                   <Button
                     type="submit"
@@ -424,6 +521,7 @@ export function ContactSection({
                     size="lg"
                     withArrow={!submitting}
                     disabled={submitting}
+                    aria-busy={submitting}
                   >
                     {submitting
                       ? dict.contact.form.submittingLabel

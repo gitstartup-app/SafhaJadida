@@ -81,6 +81,7 @@ body {
   line-height: var(--leading-display-xl);
   letter-spacing: var(--tracking-display);
   font-weight: 400;
+  overflow: visible;
 }
 
 .type-display-lg {
@@ -240,21 +241,26 @@ div[id] {
 
 @keyframes folio-rise {
   from {
-    opacity: 0;
     transform: translateY(12px);
   }
   to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(0);
   }
 }
 
-.folio-rise {
-  animation: folio-rise 720ms var(--ease-folio) both;
+.folio-rise,
+.folio-rise-late {
+  opacity: 1;
 }
 
-.folio-rise-late {
-  animation: folio-rise 760ms var(--ease-folio) 140ms both;
+@media (prefers-reduced-motion: no-preference) {
+  .folio-rise {
+    animation: folio-rise 720ms var(--ease-folio) both;
+  }
+
+  .folio-rise-late {
+    animation: folio-rise 760ms var(--ease-folio) 140ms both;
+  }
 }
 
 .score-arc,

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import type { PlanId } from "@/lib/submitLead";
+import { readUtmParams } from "@/lib/utm";
 import { FolioSpine } from "@/components/ui/FolioSpine";
 import { Header } from "@/components/sections/Header";
 import {
@@ -25,10 +26,12 @@ export function SafhaJadidaPage() {
 
   const [auditPhase, setAuditPhase] = useState<AuditPhase>("idle");
   const [submittedHostname, setSubmittedHostname] = useState<string>("");
+  const [submittedAuditUrl, setSubmittedAuditUrl] = useState<string>("");
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("homepage-preview");
   const [prefilledContactUrl, setPrefilledContactUrl] = useState<string>("");
 
   useEffect(() => {
+    readUtmParams();
     return () => {
       if (scanTimerRef.current !== null) {
         window.clearTimeout(scanTimerRef.current);
@@ -44,12 +47,13 @@ export function SafhaJadidaPage() {
     }, 350);
   };
 
-  const handleStartAudit = (_normalizedUrl: string, hostname: string) => {
+  const handleStartAudit = (normalizedUrl: string, hostname: string) => {
     if (scanTimerRef.current !== null) {
       window.clearTimeout(scanTimerRef.current);
     }
 
     setSubmittedHostname(hostname);
+    setSubmittedAuditUrl(normalizedUrl);
     setPrefilledContactUrl(hostname);
     setAuditPhase("scanning");
 
@@ -97,6 +101,7 @@ export function SafhaJadidaPage() {
           <AuditResultsSection
             visible={auditPhase === "complete"}
             submittedHostname={submittedHostname}
+            auditedUrl={submittedAuditUrl}
             onRerunAudit={handleFocusAudit}
             onRequestPlan={handleSelectPlan}
           />

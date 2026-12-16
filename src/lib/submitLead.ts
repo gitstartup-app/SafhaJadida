@@ -1,20 +1,8 @@
-export type PlanId =
-  | "free-audit"
-  | "homepage-preview"
-  | "renewal-sprint"
-  | "care-plan";
+import { LeadSubmitError } from "@/lib/leads/clientError";
+import type { LeadInput, LeadSuccessBody } from "@/lib/leads/types";
 
-export interface LeadPayload {
-  source: "contact-form" | "audit-report-gate";
-  locale: "en" | "ar";
-  name?: string;
-  institution?: string;
-  email: string;
-  websiteUrl?: string;
-  plan?: PlanId;
-  message?: string;
-  submittedAt: string;
-}
+export type { PlanId } from "@/lib/leads/types";
+export { LeadSubmitError } from "@/lib/leads/clientError";
 
 export interface LeadSubmissionResult {
   ok: true;
@@ -22,37 +10,66 @@ export interface LeadSubmissionResult {
   receivedAt: string;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function readFields(value: unknown): Record<string, string> {
+  if (!isRecord(value)) return {};
+  const fields: Record<string, string> = {};
+  for (const [key, field] of Object.entries(value)) {
+    if (typeof field === "string") fields[key] = field;
+  }
+  return fields;
+}
+
+function isSuccessBody(value: unknown): value is LeadSuccessBody {
+  if (!isRecord(value)) return false;
+  return (
+    value.ok === true &&
+    typeof value.referenceId === "string" &&
+    value.referenceId.length > 0 &&
+    typeof value.receivedAt === "string"
+  );
+}
+
 /**
- * submitLead() — Primary Lead Capture Integration Boundary
- * -------------------------------------------------------------------------
- * Replace the simulated delay below with your production API / CRM webhook
- * (e.g., POST /api/leads, HubSpot, Resend, or Cloudflare Worker endpoint)
- * when connecting a backend in v2.
+ * Posts a contact or audit lead to /api/lead.
+ * Success is returned only when the server confirms delivery.
  */
 export async function submitLead(
-  payload: LeadPayload
+  payload: LeadInput
 ): Promise<LeadSubmissionResult> {
-  // Simulated network latency for v1 static/frontend-only deployment.
-  await new Promise<void>((resolve) => {
-    setTimeout(resolve, 650);
-  });
-
-  const stamp = Date.now().toString(36).toUpperCase().slice(-5);
-  const referenceId = `SJ-${stamp}`;
-
-  if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
-    // Helpful local visibility without leaking PII in production builds
-    console.info("[Safha Jadida] Lead captured (v1 client mode):", {
-      referenceId,
-      source: payload.source,
-      plan: payload.plan,
-      locale: payload.locale,
+  let response: Response;
+  try {
+    response = await fetch("/api/lead", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
     });
+  } catch {
+    throw new LeadSubmitError("network_error", 0);
   }
 
-  return {
-    ok: true,
-    referenceId,
-    receivedAt: new Date().toISOString(),
-  };
+  let data: unknown = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+
+  if (response.ok && isSuccessBody(data)) {
+    return {
+      ok: true,
+      referenceId: data.referenceId,
+      receivedAt: data.receivedAt,
+    };
+  }
+
+  const record = isRecord(data) ? data : {};
+  const code = typeof record.error === "string" ? record.error : "delivery_failed";
+  throw new LeadSubmitError(code, response.status, readFields(record.fields));
 }

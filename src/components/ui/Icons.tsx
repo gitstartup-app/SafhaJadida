@@ -174,6 +174,60 @@ export function CloseCross({ size = 20, className = "", ...props }: IconProps) {
   );
 }
 
+export function InstagramMark({ size = 14, className = "", ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <rect x="2.25" y="2.25" width="11.5" height="11.5" rx="3" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="8" cy="8" r="2.4" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="11.35" cy="4.65" r="0.7" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function LinkedInMark({ size = 14, className = "", ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <rect x="2.25" y="2.25" width="11.5" height="11.5" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M5.1 7.1V11.6M5.1 4.7V4.75M7.6 11.6V8.7C7.6 7.7 8.2 7.1 9.1 7.1C10 7.1 10.6 7.7 10.6 8.7V11.6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="square" />
+    </svg>
+  );
+}
+
+export function TikTokMark({ size = 14, className = "", ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+      {...props}
+    >
+      <path
+        d="M9.1 2.6V9.15C9.1 10.45 8.05 11.5 6.75 11.5C5.45 11.5 4.4 10.45 4.4 9.15C4.4 7.85 5.45 6.8 6.75 6.8C6.95 6.8 7.14 6.83 7.32 6.88V5.05C7.14 5.02 6.95 5 6.75 5C4.45 5 2.6 6.85 2.6 9.15C2.6 11.45 4.45 13.3 6.75 13.3C9.05 13.3 10.9 11.45 10.9 9.15V6.35C11.55 6.75 12.3 7 13.15 7V5.2C12.05 5.15 11.1 4.55 10.55 3.7C10.2 3.15 10 2.85 9.1 2.6Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
 export function ChevronDown({ size = 16, className = "", ...props }: IconProps) {
   return (
     <svg

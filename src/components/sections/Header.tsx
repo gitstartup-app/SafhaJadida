@@ -37,10 +37,10 @@ export function Header({ onFocusAudit }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-30 h-[64px] lg:h-[var(--header-height)] transition-colors duration-[var(--duration-fast)] border-b ${
+      className={`sticky top-0 z-30 h-[64px] border-b bg-[var(--color-paper)] lg:h-[var(--header-height)] ${
         scrolled
-          ? "bg-[rgba(248,243,230,0.94)] backdrop-blur-md border-[var(--color-rule-strong)]"
-          : "bg-[var(--color-paper)] border-[var(--color-rule-light)]"
+          ? "border-[var(--color-rule-strong)] shadow-[0_1px_0_rgba(20,32,43,0.06),0_12px_28px_-18px_rgba(20,32,43,0.45)]"
+          : "border-[var(--color-rule-light)]"
       }`}
     >
       <div className="folio-container flex h-full items-center justify-between gap-4">

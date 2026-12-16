@@ -119,9 +119,9 @@ export function HeroAuditSection({
               </span>
             </div>
 
-            <h1 className="type-display-xl max-w-[13em] text-[var(--color-ink)] folio-rise">
+            <h1 className="type-display-xl max-w-[14em] overflow-visible text-[var(--color-ink)] folio-rise">
               <span className="block">{dict.hero.headlineBefore.trim()}</span>
-              <span className="editorial-emphasis mt-[0.04em] block text-[var(--color-teal)] min-[400px]:whitespace-nowrap">
+              <span className="editorial-emphasis mt-[0.08em] block overflow-visible text-[var(--color-teal)]">
                 {dict.hero.headlineAccent}
                 {dict.hero.headlineAfter}
               </span>

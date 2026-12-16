@@ -497,21 +497,11 @@ export function TransformationPreviewSection() {
           {/* Architectural Gold-Scored Vertical Crease & Engraved Handle */}
           <div
             aria-hidden="true"
-            className={`pointer-events-none absolute top-0 bottom-0 z-20 w-[2px] bg-[var(--color-gold)] shadow-[var(--shadow-crease)] ${isDragging ? "" : "comparison-glide"}`}
+            className={`pointer-events-none absolute top-0 bottom-0 z-20 w-[2px] bg-[var(--color-gold)] ${isDragging ? "" : "comparison-glide"}`}
             style={{ left: `${sliderPos}%`, transform: "translateX(-50%)" }}
           >
-            {/* Subtle Sheet Edge Shadow facing the revealed layer */}
-            <div
-              className={`absolute inset-y-0 w-5 ${
-                isRtl
-                  ? "-left-5 bg-gradient-to-l from-[rgba(20,32,43,0.16)] to-transparent"
-                  : "-right-5 bg-gradient-to-r from-[rgba(20,32,43,0.16)] to-transparent"
-              }`}
-            />
-
-            {/* Tactile Architectural Grip Handle */}
-            <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[var(--color-gold)] bg-[var(--color-teal-dark)] text-[var(--color-paper)] shadow-[var(--shadow-slip)]">
-              <CreaseGrip size={18} />
+            <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[var(--color-gold)] bg-[var(--color-paper)] text-[var(--color-teal-dark)] shadow-[0_2px_10px_rgba(20,32,43,0.22)]">
+              <CreaseGrip size={16} />
             </div>
           </div>
 

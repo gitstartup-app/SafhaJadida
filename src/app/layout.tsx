@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities, Colleges & Schools",
+      "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
     template: "%s | Safha Jadida",
   },
   description:
@@ -163,12 +163,18 @@ const localeInitScript = `
 (function(){
   try {
     var saved = window.localStorage.getItem("safha-jadida-locale");
+    var titles = {
+      en: "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
+      ar: "صفحة جديدة | تجديد مواقع الجامعات والمدارس في الخليج"
+    };
     if (saved === "ar") {
       document.documentElement.lang = "ar";
       document.documentElement.dir = "rtl";
+      document.title = titles.ar;
     } else if (saved === "en") {
       document.documentElement.lang = "en";
       document.documentElement.dir = "ltr";
+      document.title = titles.en;
     }
   } catch (e) {}
 })();

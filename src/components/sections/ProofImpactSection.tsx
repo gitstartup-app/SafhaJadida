@@ -34,6 +34,15 @@ export function ProofImpactSection() {
 
         {/* Right Evidence Column (8 Cols) */}
         <div className="lg:col-span-8 flex flex-col gap-12">
+          <div className="border border-[var(--color-gold)] bg-[rgba(201,162,39,0.08)] px-4 py-3">
+            <p className="type-micro text-[var(--color-gold)]">
+              {dict.proof.specimenLabel}
+            </p>
+            <p className="mt-1.5 max-w-[68ch] text-[0.84rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
+              {dict.proof.specimenNote}
+            </p>
+          </div>
+
           {/* Tabular Before -> After Metrics Strip */}
           <div className="grid grid-cols-1 gap-px bg-[var(--color-rule-dark)] border border-[var(--color-rule-dark)] sm:grid-cols-2">
             {dict.proof.metrics.map((metric) => (

@@ -201,6 +201,9 @@ export interface Dictionary {
       ctaLabel: string;
       ctaSubmitting: string;
       errorInvalidEmail: string;
+      errorInvalidUrl: string;
+      errorGeneric: string;
+      errorRateLimited: string;
       successTitle: string;
       successBody: string;
       referencePrefix: string;
@@ -249,6 +252,8 @@ export interface Dictionary {
     diagramRenewedLabel: string;
     diagramRenewedSteps: string[];
     diagramAiBadge: string;
+    specimenLabel: string;
+    specimenNote: string;
     metrics: ImpactMetric[];
     dossiersHeading: string;
     dossiers: InstitutionalDossier[];
@@ -324,6 +329,11 @@ export interface Dictionary {
         emailInvalid: string;
         urlInvalid: string;
         messageTooShort: string;
+        messageTooLong: string;
+        planInvalid: string;
+        tooLong: string;
+        generic: string;
+        rateLimited: string;
       };
       success: {
         title: string;
@@ -342,6 +352,15 @@ export interface Dictionary {
     cities: string;
     standardsHeading: string;
     standards: string[];
+    contactHeading: string;
+    emailLabel: string;
+    email: string;
+    socialHeading: string;
+    social: Array<{
+      id: "instagram" | "linkedin" | "tiktok";
+      label: string;
+      href: string;
+    }>;
     copyright: string;
     backToTop: string;
   };

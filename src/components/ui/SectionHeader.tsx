@@ -49,7 +49,7 @@ export function SectionHeader({
       <h2 className="type-display-lg max-w-[16em] text-pretty">
         {headlineBefore}
         <span
-          className={`editorial-emphasis md:whitespace-nowrap ${accentColor}`}
+          className={`editorial-emphasis ${accentColor}`}
         >
           {headlineAccent}
         </span>
