@@ -314,11 +314,66 @@ div[id] {
   cursor: ew-resize;
 }
 
+#fees-calculator ~ section,
+#fees-calculator ~ section section,
+#fees-calculator ~ section article {
+  scroll-margin-top: 12.5rem;
+}
+
+@media (min-width: 1024px) {
+  #fees-calculator ~ section,
+  #fees-calculator ~ section section,
+  #fees-calculator ~ section article {
+    scroll-margin-top: calc(var(--header-height) + 8.5rem);
+  }
+}
+
 .fees-scroll {
   width: 100%;
   max-width: 100%;
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+
+.fee-bar-track {
+  height: 0.375rem;
+  width: 100%;
+  overflow: hidden;
+  background: rgba(20, 32, 43, 0.08);
+}
+
+.fee-bar-fill {
+  height: 100%;
+}
+
+.fee-bar-fill-published {
+  background: var(--color-teal);
+}
+
+.fee-bar-unpublished {
+  height: 0.5rem;
+  border: 1px dashed rgba(20, 32, 43, 0.28);
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(20, 32, 43, 0.04),
+    rgba(20, 32, 43, 0.04) 3px,
+    rgba(20, 32, 43, 0.12) 3px,
+    rgba(20, 32, 43, 0.12) 6px
+  );
+}
+
+.fee-estimate {
+  border-inline-start: 2px solid var(--color-signal-warning);
+  background: var(--color-signal-warning-tint);
+  padding: 0.45rem 0.65rem;
+}
+
+.institution-ar-name {
+  font-family: var(--font-ar-sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0;
 }
 
 .fees-sticky-start {

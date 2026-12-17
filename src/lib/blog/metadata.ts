@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Article } from "@/lib/blog/articles";
+import { pairedArticle } from "@/lib/blog/articles";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
 
 const indexTitle = "Insights on the future of education websites";
@@ -34,18 +35,34 @@ export function blogIndexMetadata(): Metadata {
   };
 }
 
+export function articleLanguageAlternates(article: Article): Record<string, string> | undefined {
+  const other = pairedArticle(article);
+  if (!other) return undefined;
+  const english = article.lang === "en" ? article : other;
+  const arabic = article.lang === "ar" ? article : other;
+  return {
+    en: `/blog/${english.slug}`,
+    ar: `/blog/${arabic.slug}`,
+    "x-default": `/blog/${english.slug}`,
+  };
+}
+
 export function articleMetadata(article: Article): Metadata {
   const path = `/blog/${article.slug}`;
   const fullTitle = `${article.title} | ${SITE_NAME}`;
   const image = article.cover
     ? [{ url: article.cover, alt: article.coverAlt ?? article.title, width: 1600, height: 900 }]
     : undefined;
+  const languages = articleLanguageAlternates(article);
 
   return {
     title: article.title,
     description: article.description,
     authors: [{ name: article.author }],
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(languages ? { languages } : {}),
+    },
     openGraph: {
       type: "article",
       locale: article.lang === "ar" ? "ar_AE" : "en_AE",

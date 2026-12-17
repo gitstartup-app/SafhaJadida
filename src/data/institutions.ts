@@ -36,6 +36,8 @@ export type ProgrammeFee = {
   totalCredits?: number;
   vat: VatTreatment;
   feeNote?: string;
+  /** Arabic note. The English wording stays in `feeNote`. */
+  feeNoteAr?: string;
   sourceUrl: string;
   academicYear: string;
   lastVerified: string;
@@ -91,6 +93,7 @@ export const institutions: Institution[] = [
         feeBasis: "per-credit-hour",
         vat: "excluded",
         feeNote: "Engineering bachelor rate differs: AED 1,660 per credit hour.",
+        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
         sourceUrl: "https://lu.ac.ae/fees-payment/",
         academicYear: "2026/27",
       }),
@@ -102,6 +105,7 @@ export const institutions: Institution[] = [
         feeBasis: "per-credit-hour",
         vat: "excluded",
         feeNote: "Engineering bachelor rate differs: AED 1,660 per credit hour.",
+        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
         sourceUrl: "https://lu.ac.ae/fees-payment/",
         academicYear: "2026/27",
       }),
@@ -224,6 +228,7 @@ export const institutions: Institution[] = [
         feeBasis: "per-credit-hour",
         vat: "not-stated",
         feeNote: "Published in the catalog PDF; no HTML fees page.",
+        feeNoteAr: "منشور في ملف دليل الجامعة بصيغة PDF، ولا توجد صفحة رسوم بصيغة HTML.",
         sourceUrl:
           "https://adsm.ac.ae/wp-content/uploads/2026/10/ADSM_Catalog_AY-2026-2027_v7.0.pdf",
         academicYear: "2026/27",
@@ -237,6 +242,7 @@ export const institutions: Institution[] = [
         totalCredits: 30,
         vat: "not-stated",
         feeNote: "Programme total AED 110,000.",
+        feeNoteAr: "إجمالي رسوم البرنامج 110,000 درهم إماراتي.",
         sourceUrl:
           "https://adsm.ac.ae/wp-content/uploads/2026/10/ADSM_Catalog_AY-2026-2027_v7.0.pdf",
         academicYear: "2026/27",
@@ -250,6 +256,7 @@ export const institutions: Institution[] = [
         totalCredits: 36,
         vat: "not-stated",
         feeNote: "Programme total AED 110,000.",
+        feeNoteAr: "إجمالي رسوم البرنامج 110,000 درهم إماراتي.",
         sourceUrl:
           "https://adsm.ac.ae/wp-content/uploads/2026/10/ADSM_Catalog_AY-2026-2027_v7.0.pdf",
         academicYear: "2026/27",
@@ -272,6 +279,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Current fees not published on the university website.",
+        feeNoteAr: "الرسوم الحالية غير منشورة على موقع الجامعة.",
         sourceUrl: "https://www.ud.ac.ae",
         academicYear: yearNotStated,
       }),
@@ -283,6 +291,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Current fees not published on the university website.",
+        feeNoteAr: "الرسوم الحالية غير منشورة على موقع الجامعة.",
         sourceUrl: "https://www.ud.ac.ae",
         academicYear: yearNotStated,
       }),
@@ -304,6 +313,7 @@ export const institutions: Institution[] = [
         feeBasis: "per-credit-hour",
         vat: "included",
         feeNote: "General education courses cost AED 1,482 per credit hour.",
+        feeNoteAr: "تبلغ تكلفة مقررات التعليم العام 1,482 درهمًا إماراتيًا لكل ساعة معتمدة.",
         sourceUrl: "https://aue.ae/tuition-fees/",
         academicYear: yearNotStated,
       }),
@@ -365,6 +375,7 @@ export const institutions: Institution[] = [
         feeBasis: "programme-total",
         vat: "excluded",
         feeNote: "AED 89,250 including VAT.",
+        feeNoteAr: "89,250 درهمًا إماراتيًا شاملة ضريبة القيمة المضافة.",
         sourceUrl: "https://www.buid.ac.ae/programmes/postgraduate-fees/",
         academicYear: yearNotStated,
       }),
@@ -386,6 +397,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Fees not published — enquire with admissions.",
+        feeNoteAr: "الرسوم غير منشورة — يُرجى الاستفسار من القبول والتسجيل.",
         sourceUrl: "https://westforduniversitycollege.com",
         academicYear: yearNotStated,
       }),
@@ -397,6 +409,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Fees not published — enquire with admissions.",
+        feeNoteAr: "الرسوم غير منشورة — يُرجى الاستفسار من القبول والتسجيل.",
         sourceUrl: "https://westforduniversitycollege.com",
         academicYear: yearNotStated,
       }),
@@ -419,6 +432,7 @@ export const institutions: Institution[] = [
         totalCredits: 120,
         vat: "not-stated",
         feeNote: "The university describes these rates as a planning guide, not a fee quotation.",
+        feeNoteAr: "تصف الجامعة هذه الأسعار بأنها دليل للتخطيط، وليست عرض سعر للرسوم.",
         sourceUrl: "https://ju.ac.ae/en/admissions/fees-scholarships/",
         academicYear: yearNotStated,
       }),
@@ -431,6 +445,7 @@ export const institutions: Institution[] = [
         totalCredits: 120,
         vat: "not-stated",
         feeNote: "The university describes these rates as a planning guide, not a fee quotation.",
+        feeNoteAr: "تصف الجامعة هذه الأسعار بأنها دليل للتخطيط، وليست عرض سعر للرسوم.",
         sourceUrl: "https://ju.ac.ae/en/admissions/fees-scholarships/",
         academicYear: yearNotStated,
       }),

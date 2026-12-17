@@ -1,4 +1,4 @@
-import { institutions, getInstitution, DATASET_LAST_VERIFIED } from "@/data/institutions";
+import { institutions, getInstitution, DATASET_LAST_VERIFIED, type Institution, type ProgrammeFee } from "@/data/institutions";
 import { ar } from "@/i18n/ar";
 import { en } from "@/i18n/en";
 import {
@@ -11,8 +11,10 @@ import {
   formatCount,
   groupMatchesByBasis,
   isRecordStale,
+  levelHeadlines,
   listingUrl,
   programmeEstimate,
+  registerCounts,
   toggleSelection,
 } from "@/lib/fees/model";
 import { feesItemListJsonLd, institutionJsonLd, localizedInstitutionTitle } from "@/lib/fees/seo";
@@ -80,6 +82,10 @@ describe("tuition register", () => {
         expect(programme.lastVerified).toBe(DATASET_LAST_VERIFIED);
         expect(programme.sourceUrl.startsWith("https://")).toBe(true);
         expect(programme.programmeAr?.trim().length).toBeGreaterThan(0);
+        if (programme.feeNote) {
+          expect(programme.feeNoteAr?.trim().length).toBeGreaterThan(0);
+          expect(programme.feeNoteAr).not.toBe(programme.feeNote);
+        }
         if (programme.feeAmountAed == null) {
           expect(programme.feeBasis).toBe("not-published");
         } else {
@@ -155,9 +161,91 @@ describe("fee filters and comparison", () => {
       "british-university-in-dubai",
       "american-university-in-the-emirates",
     ]);
+    const perYear = groups.find((group) => group.basis === "per-year");
+    const medical = perYear?.institutions.find((row) => row.institution.slug === "dubai-medical-university");
+    expect(medical?.programmes.map((programme) => programme.feeAmountAed)).toEqual([52500, 126000]);
     expect(byBasis["programme-total"]).toEqual(["british-university-in-dubai"]);
     expect(byBasis["not-published"]).toEqual(["university-of-dubai", "westford-university-college"]);
     expect(groups.map((group) => group.basis)).not.toContain("per-3-credit-course");
+  });
+
+  it("sorts highest first inside each basis and never treats a missing fee as zero", () => {
+    const groups = groupMatchesByBasis(collectMatches(institutions, EMPTY_FILTERS), "highest");
+    const byBasis = Object.fromEntries(
+      groups.map((group) => [group.basis, group.institutions.map((item) => item.institution.slug)]),
+    );
+    expect(byBasis["per-credit-hour"]).toEqual([
+      "abu-dhabi-school-of-management",
+      "abu-dhabi-university",
+      "liwa-university",
+      "al-ain-university",
+      "american-university-in-the-emirates",
+      "jumeira-university",
+    ]);
+    expect(byBasis["per-year"]).toEqual([
+      "dubai-medical-university",
+      "american-university-in-the-emirates",
+      "british-university-in-dubai",
+    ]);
+    const medical = groups
+      .find((group) => group.basis === "per-year")
+      ?.institutions.find((row) => row.institution.slug === "dubai-medical-university");
+    expect(medical?.programmes.map((programme) => programme.feeAmountAed)).toEqual([126000, 52500]);
+    expect(byBasis["not-published"]).toEqual(["university-of-dubai", "westford-university-college"]);
+
+    const synthetic = collectMatches(
+      [
+        feeInstitution("low", 40, "per-year"),
+        feeInstitution("missing", null, "per-year"),
+        feeInstitution("high", 100, "per-year"),
+      ],
+      EMPTY_FILTERS,
+    );
+    const ordered = groupMatchesByBasis(synthetic, "lowest")[0]?.institutions.map((row) => row.institution.slug);
+    expect(ordered).toEqual(["low", "high", "missing"]);
+    const reversed = groupMatchesByBasis(synthetic, "highest")[0]?.institutions.map((row) => row.institution.slug);
+    expect(reversed).toEqual(["high", "low", "missing"]);
+  });
+
+  it("picks headline rates inside one basis and ignores estimates and unpublished rows", () => {
+    const groups = groupMatchesByBasis(collectMatches(institutions, EMPTY_FILTERS));
+    const credit = groups.find((group) => group.basis === "per-credit-hour");
+    const liwa = credit?.institutions.find((row) => row.institution.slug === "liwa-university");
+    const headlines = levelHeadlines(liwa?.programmes ?? []);
+    expect(headlines.bachelor?.amount).toBe(1230);
+    expect(headlines.bachelor?.programme.programme).toBe("Business Diploma & Bachelor");
+    expect(headlines.master?.amount).toBe(2500);
+    expect(headlines.bachelor?.vatDiffers).toBe(false);
+
+    const yearly = groups.find((group) => group.basis === "per-year");
+    const medical = yearly?.institutions.find((row) => row.institution.slug === "dubai-medical-university");
+    const medicalHeadlines = levelHeadlines(medical?.programmes ?? []);
+    expect(medicalHeadlines.bachelor?.amount).toBe(126000);
+    expect(medicalHeadlines.master?.amount).toBe(52500);
+
+    const unpublished = levelHeadlines(getInstitution("university-of-dubai")?.programmes ?? []);
+    expect(unpublished.bachelor).toBeNull();
+    expect(unpublished.master).toBeNull();
+
+    const jumeira = credit?.institutions.find((row) => row.institution.slug === "jumeira-university");
+    expect(jumeira?.programmes[0]?.feeAmountAed).toBe(1650);
+    expect(programmeEstimate(jumeira!.programmes[0]!)?.total).toBe(198000);
+    expect(credit?.institutions.map((row) => row.institution.slug).indexOf("jumeira-university")).toBe(3);
+  });
+
+  it("counts the register from the dataset and keeps one shared verification date", () => {
+    expect(registerCounts()).toEqual({
+      institutionCount: 10,
+      programmeCount: 27,
+      verifiedOn: DATASET_LAST_VERIFIED,
+    });
+    expect(en.fees.disclaimer.body).toBe(
+      "Fees are published figures collected from each institution's official website and verified on 17 December 2026, shown on the basis each institution publishes (per credit hour, per year, or whole programme). Fees change — always confirm the current fee, VAT treatment, and any additional charges with the institution before applying. Safha Jadida is not affiliated with the institutions listed. If you represent an institution and a figure here is wrong or out of date, tell us and we will correct it.",
+    );
+    expect(en.fees.disclaimer.body.match(/Fees are published/g)).toHaveLength(1);
+    expect(ar.fees.disclaimer.body).toContain("17 ديسمبر 2026");
+    expect(ar.fees.disclaimer.body).toContain("صفحة جديدة غير تابعة للمؤسسات المدرجة");
+    expect(ar.fees.hero.trustSentence).toBe("يرتبط كل رقم بمصدره الرسمي على موقع المؤسسة التعليمية.");
   });
 
   it("does not treat a credit-hour fee and a yearly fee as one ranking", () => {
@@ -196,6 +284,29 @@ describe("fee filters and comparison", () => {
     expect(programmeEstimate(dubai!.programmes[0]!)).toBeNull();
   });
 });
+
+function feeInstitution(slug: string, amount: number | null, basis: ProgrammeFee["feeBasis"]): Institution {
+  return {
+    slug,
+    nameEn: slug,
+    nameAr: slug,
+    emirate: "Dubai",
+    website: "https://example.edu",
+    feesPageUrl: "https://example.edu/fees",
+    programmes: [
+      {
+        programme: slug,
+        level: "bachelor",
+        feeAmountAed: amount,
+        feeBasis: basis,
+        vat: "excluded",
+        sourceUrl: "https://example.edu/fees",
+        academicYear: "2026/27",
+        lastVerified: DATASET_LAST_VERIFIED,
+      },
+    ],
+  };
+}
 
 describe("staleness, titles, and correction links", () => {
   it("marks a past academic year without treating an unstated year as stale", () => {

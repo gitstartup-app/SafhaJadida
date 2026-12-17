@@ -9,16 +9,57 @@ import { usePageMeta } from "@/components/fees/usePageMeta";
 import { useLocale } from "@/context/LocaleContext";
 import { SITE_NAME, SITE_NAME_AR } from "@/lib/site";
 
-function EssayMeta({ article, languageLabel }: { article: ArticleSummary; languageLabel: string }) {
+function hasPair(article: ArticleSummary, articles: ArticleSummary[]): boolean {
+  if (!article.translationOf) return false;
+  const other = articles.find((item) => item.slug === article.translationOf);
+  return Boolean(other && other.translationOf === article.slug && other.lang !== article.lang);
+}
+
+function TagList({ tags }: { tags: string[] }) {
+  if (tags.length === 0) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-2">
+      {tags.map((tag) => (
+        <li
+          key={tag}
+          className="border border-[var(--color-rule-light)] px-2 py-1 text-[0.75rem] font-semibold leading-none text-[var(--color-teal)]"
+        >
+          {tag}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function LanguageBadge({ label }: { label: string }) {
+  return (
+    <span className="inline-flex items-center border border-dashed border-[var(--color-rule-strong)] px-2 py-1 text-[0.75rem] font-semibold leading-none">
+      {label}
+    </span>
+  );
+}
+
+function EssayMeta({
+  article,
+  languageLabel,
+  badge,
+}: {
+  article: ArticleSummary;
+  languageLabel: string;
+  badge: string | null;
+}) {
   const { locale, dict } = useLocale();
   return (
-    <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.8125rem] text-[var(--color-ink-muted)]">
-      <time dateTime={article.date}>{formatArticleDate(article.date, locale)}</time>
-      <span aria-hidden="true">·</span>
-      <span>{formatReadingTime(dict.blog.readingTime, article.readingMinutes)}</span>
-      <span aria-hidden="true">·</span>
-      <span>{languageLabel}</span>
-    </p>
+    <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[0.8125rem] text-[var(--color-ink-muted)]">
+      <p className="flex flex-wrap gap-x-3 gap-y-1">
+        <time dateTime={article.date}>{formatArticleDate(article.date, locale)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{formatReadingTime(dict.blog.readingTime, article.readingMinutes)}</span>
+        <span aria-hidden="true">·</span>
+        <span>{languageLabel}</span>
+      </p>
+      {badge ? <LanguageBadge label={badge} /> : null}
+    </div>
   );
 }
 
@@ -39,12 +80,18 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
   const arabic = articles.filter((article) => article.lang === "ar");
   const arabicMissing = locale === "ar" && arabic.length === 0;
   const showingEnglishFallback = arabicMissing && showEnglish;
-  const pool = locale === "en" ? english : arabic.length > 0 ? arabic : showingEnglishFallback ? english : [];
-  const tags = [...new Set(pool.flatMap((article) => article.tags))];
-  const tagApplies = Boolean(tag && pool.some((article) => article.tags.includes(tag)));
-  const unknownTag = Boolean(tag && pool.length > 0 && !tagApplies);
-  const visible = tagApplies && tag ? pool.filter((article) => article.tags.includes(tag)) : unknownTag ? [] : pool;
+  const primary = locale === "en" ? english : arabic.length > 0 ? arabic : showingEnglishFallback ? english : [];
+  const unpairedOther = (locale === "en" ? arabic : english).filter((article) => !hasPair(article, articles));
+  const tags = [...new Set(primary.flatMap((article) => article.tags))];
+  const tagApplies = Boolean(tag && primary.some((article) => article.tags.includes(tag)));
+  const unknownTag = Boolean(tag && primary.length > 0 && !tagApplies);
+  const visible = tagApplies && tag ? primary.filter((article) => article.tags.includes(tag)) : unknownTag ? [] : primary;
   const [featured, ...rest] = visible;
+
+  const badgeFor = (article: ArticleSummary) => {
+    if (hasPair(article, articles)) return null;
+    return article.lang === "en" ? copy.englishOnly : copy.arabicOnly;
+  };
 
   const chooseTag = (next: string | null) => {
     setTag(next);
@@ -69,7 +116,7 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
           <button
             type="button"
             onClick={() => setShowEnglish(true)}
-            className="mt-5 cursor-pointer text-[0.95rem] font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
+            className="mt-5 inline-flex min-h-11 cursor-pointer items-center text-[0.95rem] font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
           >
             {copy.showEnglish}
           </button>
@@ -82,7 +129,7 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
               <button
                 type="button"
                 onClick={() => setShowEnglish(false)}
-                className="cursor-pointer font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
+                className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
               >
                 {copy.hideEnglish}
               </button>
@@ -95,9 +142,9 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
                 type="button"
                 aria-pressed={!tagApplies}
                 onClick={() => chooseTag(null)}
-                  className={`cursor-pointer text-[0.875rem] font-semibold underline-offset-4 ${
-                    !tagApplies ? "text-[var(--color-teal)] underline" : "text-[var(--color-ink-secondary)]"
-                  }`}
+                className={`inline-flex min-h-11 cursor-pointer items-center text-[0.875rem] font-semibold underline-offset-4 ${
+                  !tagApplies ? "text-[var(--color-teal)] underline" : "text-[var(--color-ink-secondary)]"
+                }`}
               >
                 {copy.allTopics}
               </button>
@@ -107,7 +154,7 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
                   type="button"
                   aria-pressed={tagApplies && tag === item}
                   onClick={() => chooseTag(item)}
-                  className={`cursor-pointer text-[0.875rem] underline-offset-4 ${
+                  className={`inline-flex min-h-11 cursor-pointer items-center text-[0.875rem] underline-offset-4 ${
                     tagApplies && tag === item
                       ? "font-semibold text-[var(--color-teal)] underline"
                       : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -132,12 +179,12 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
                   <p className="mt-4 max-w-[46rem] text-[1.05rem] leading-relaxed text-[var(--color-ink-secondary)]">
                     {featured.description}
                   </p>
-                  <EssayMeta article={featured} languageLabel={copy.language[featured.lang]} />
-                  <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-[0.8125rem] text-[var(--color-teal)]">
-                    {featured.tags.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <EssayMeta
+                    article={featured}
+                    languageLabel={copy.language[featured.lang]}
+                    badge={badgeFor(featured)}
+                  />
+                  <TagList tags={featured.tags} />
                 </div>
                 {featured.cover ? (
                   <div className="lg:col-span-5">
@@ -170,7 +217,12 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
                           <p className="mt-2 max-w-[52rem] text-[1rem] leading-relaxed text-[var(--color-ink-secondary)]">
                             {article.description}
                           </p>
-                          <EssayMeta article={article} languageLabel={copy.language[article.lang]} />
+                          <EssayMeta
+                            article={article}
+                            languageLabel={copy.language[article.lang]}
+                            badge={badgeFor(article)}
+                          />
+                          <TagList tags={article.tags} />
                         </div>
                       </article>
                     </li>
@@ -184,7 +236,7 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
               <button
                 type="button"
                 onClick={() => chooseTag(null)}
-                className="mt-4 cursor-pointer text-[0.95rem] font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
+                className="mt-4 inline-flex min-h-11 cursor-pointer items-center text-[0.95rem] font-semibold text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
               >
                 {copy.allTopics}
               </button>
@@ -192,6 +244,29 @@ export function BlogIndex({ articles }: { articles: ArticleSummary[] }) {
           )}
         </>
       )}
+
+      {unpairedOther.length > 0 && !showingEnglishFallback ? (
+        <section aria-labelledby="untranslated-essays" className="mt-16 border-t border-[var(--color-rule-strong)] pt-8">
+          <h2 id="untranslated-essays" className="text-[1.25rem] font-medium">
+            {copy.untranslatedHeading}
+          </h2>
+          <p className="mt-2 max-w-[46rem] text-[0.95rem] leading-relaxed text-[var(--color-ink-secondary)]">
+            {copy.untranslatedBody}
+          </p>
+          <ul className="mt-4">
+            {unpairedOther.map((article) => (
+              <li key={article.slug} className="border-b border-[var(--color-rule-light)] py-5">
+                <h3 className="max-w-[32em] text-[1.15rem] font-medium leading-snug">
+                  <Link href={`/blog/${article.slug}`} className="hover:text-[var(--color-teal)]">
+                    {article.title}
+                  </Link>
+                </h3>
+                <EssayMeta article={article} languageLabel={copy.language[article.lang]} badge={badgeFor(article)} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }

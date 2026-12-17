@@ -9,19 +9,29 @@ import {
   NoteText,
   SourceLink,
   StaleMark,
+  feeNoteFor,
   institutionName,
+  levelText,
   otherInstitutionName,
   programmeLabel,
   verifiedLabel,
   yearText,
 } from "@/components/fees/feeDisplay";
-import { buildComparison, filtersActive, programmeMatches, type FeeFilters } from "@/lib/fees/model";
+import {
+  buildComparison,
+  filtersActive,
+  programmeMatches,
+  publishedAmount,
+  type FeeFilters,
+  type FeeSort,
+} from "@/lib/fees/model";
 
 interface ComparisonSheetProps {
   open: boolean;
   onClose: () => void;
   selected: Institution[];
   filters: FeeFilters;
+  sort: FeeSort;
   locale: Locale;
   copy: FeesDictionary;
 }
@@ -31,6 +41,7 @@ export function ComparisonSheet({
   onClose,
   selected,
   filters,
+  sort,
   locale,
   copy,
 }: ComparisonSheetProps) {
@@ -50,7 +61,7 @@ export function ComparisonSheet({
 
   if (!open) return null;
 
-  const groups = buildComparison(selected, filters);
+  const groups = buildComparison(selected, filters, sort);
   const unmatched = selected.filter(
     (institution) => !institution.programmes.some((programme) => programmeMatches(institution, programme, filters)),
   );
@@ -85,7 +96,7 @@ export function ComparisonSheet({
             <button
               type="button"
               onClick={onClose}
-              className="shrink-0 border border-[var(--color-rule-strong)] px-3 py-2 text-[0.84rem] font-semibold hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
+              className="inline-flex min-h-11 shrink-0 items-center border border-[var(--color-rule-strong)] px-3 py-2 text-[0.84rem] font-semibold hover:border-[var(--color-teal)] hover:text-[var(--color-teal)]"
             >
               {copy.compare.close}
             </button>
@@ -124,6 +135,14 @@ export function ComparisonSheet({
                   >
                     <div className="flex min-w-max items-stretch">
                       {group.columns.map((column, index) => {
+                        const scaleMax = (() => {
+                          const amounts = group.columns.flatMap((item) =>
+                            item.programmes
+                              .map((programme) => publishedAmount(programme))
+                              .filter((amount): amount is number => amount != null),
+                          );
+                          return amounts.length > 0 ? Math.max(...amounts) : null;
+                        })();
                         const name = institutionName(column.institution, locale);
                         const other = otherInstitutionName(column.institution, locale);
                         return (
@@ -174,13 +193,16 @@ export function ComparisonSheet({
                                           {labels.secondary}
                                         </p>
                                       ) : null}
+                                      <p className="mt-1 text-[0.78rem] font-semibold text-[var(--color-teal)]">
+                                        {levelText(programme, copy)}
+                                      </p>
                                       <dl className="mt-3 flex flex-col gap-3 text-[0.88rem]">
                                         <div>
                                           <dt className="type-micro text-[var(--color-teal)]">
                                             {copy.compare.fieldTuition}
                                           </dt>
                                           <dd className="mt-1">
-                                            <FeeAmount programme={programme} copy={copy} />
+                                            <FeeAmount programme={programme} copy={copy} scaleMax={scaleMax} />
                                           </dd>
                                         </div>
                                         <div>
@@ -225,8 +247,8 @@ export function ComparisonSheet({
                                             {copy.compare.fieldNotes}
                                           </dt>
                                           <dd className="mt-1 leading-relaxed">
-                                            {programme.feeNote ? (
-                                              <NoteText note={programme.feeNote} />
+                                            {feeNoteFor(programme, locale) ? (
+                                              <NoteText note={feeNoteFor(programme, locale) ?? ""} />
                                             ) : (
                                               copy.figure.notStated
                                             )}

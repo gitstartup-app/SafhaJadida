@@ -11,6 +11,7 @@ import {
   isRecordStale,
   listingUrl,
   programmeEstimate,
+  publishedAmount,
 } from "@/lib/fees/model";
 
 export function institutionName(institution: Institution, locale: Locale): string {
@@ -36,6 +37,16 @@ export function campusLabel(programme: ProgrammeFee, locale: Locale): string | n
   return programme.campus ?? null;
 }
 
+export function feeNoteFor(programme: ProgrammeFee, locale: Locale): string | null {
+  if (locale === "ar") return programme.feeNoteAr ?? programme.feeNote ?? null;
+  return programme.feeNote ?? null;
+}
+
+export function levelText(programme: ProgrammeFee, copy: FeesDictionary): string {
+  const levels = [programme.level, ...(programme.additionalLevels ?? [])];
+  return levels.map((level) => copy.levels[level]).join(" · ");
+}
+
 export function yearText(value: string, copy: FeesDictionary): string {
   return isAcademicYearStated(value) ? value.trim() : copy.figure.notStated;
 }
@@ -48,18 +59,42 @@ export function sourceHost(url: string): string {
   }
 }
 
+export function FeeBar({
+  programme,
+  scaleMax,
+}: {
+  programme: ProgrammeFee;
+  scaleMax: number | null;
+}) {
+  const amount = publishedAmount(programme);
+  if (amount == null || scaleMax == null || scaleMax <= 0) {
+    return <div aria-hidden="true" className="fee-bar-track fee-bar-unpublished mt-2 w-full max-w-[14rem]" />;
+  }
+  const width = Math.min(100, Math.max((amount / scaleMax) * 100, 3));
+  return (
+    <div aria-hidden="true" className="fee-bar-track mt-2 w-full max-w-[14rem]">
+      <div className="fee-bar-fill fee-bar-fill-published" style={{ width: `${width}%` }} />
+    </div>
+  );
+}
+
 export function FeeAmount({
   programme,
   copy,
+  scaleMax = null,
 }: {
   programme: ProgrammeFee;
   copy: FeesDictionary;
+  scaleMax?: number | null;
 }) {
   if (programme.feeAmountAed == null || programme.feeBasis === "not-published") {
     return (
-      <p className="max-w-[34ch] border-s-2 border-dashed border-[var(--color-ink)] ps-3 text-[0.98rem] font-medium leading-snug text-[var(--color-ink)]">
-        {copy.figure.unpublished}
-      </p>
+      <div>
+        <p className="max-w-[34ch] border-s-2 border-dashed border-[var(--color-ink)] ps-3 text-[0.98rem] font-medium leading-snug text-[var(--color-ink)]">
+          {copy.figure.unpublished}
+        </p>
+        <FeeBar programme={programme} scaleMax={null} />
+      </div>
     );
   }
 
@@ -80,8 +115,9 @@ export function FeeAmount({
           </span>
         </span>
       </p>
+      <FeeBar programme={programme} scaleMax={scaleMax} />
       {estimate ? (
-        <div className="max-w-[46ch] text-[0.84rem] leading-relaxed text-[var(--color-ink-secondary)]">
+        <div className="fee-estimate max-w-[46ch] text-[0.84rem] leading-relaxed text-[var(--color-ink-secondary)]">
           <p>
             {copy.figure.estimate
               .replaceAll("{total}", formatAed(estimate.total))
@@ -128,15 +164,18 @@ export function NoteText({ note }: { note: string }) {
 export function FeeNote({
   programme,
   copy,
+  locale,
 }: {
   programme: ProgrammeFee;
   copy: FeesDictionary;
+  locale: Locale;
 }) {
-  if (!programme.feeNote) return null;
+  const note = feeNoteFor(programme, locale);
+  if (!note) return null;
   return (
     <p className="mt-2 max-w-[42ch] border-s border-[var(--color-gold)] ps-2.5 text-[0.84rem] leading-relaxed text-[var(--color-ink-secondary)]">
       <span className="font-semibold text-[var(--color-ink)]">{copy.figure.note}. </span>
-      <NoteText note={programme.feeNote} />
+      <NoteText note={note} />
     </p>
   );
 }
@@ -153,7 +192,7 @@ export function SourceLink({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex max-w-full items-center text-[0.875rem] font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4 hover:decoration-[var(--color-teal)]"
+      className="inline-flex min-h-11 max-w-full items-center text-[0.875rem] font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4 hover:decoration-[var(--color-teal)]"
     >
       <span className="sr-only">{copy.figure.source}: </span>
       <bdi dir="ltr">{sourceHost(url)}</bdi>
@@ -181,7 +220,7 @@ export function CorrectionLink({
   return (
     <a
       href={href}
-      className="inline-flex text-[0.875rem] font-medium text-[var(--color-ink)] underline decoration-[var(--color-gold)] decoration-1 underline-offset-[5px] hover:text-[var(--color-teal)]"
+      className="inline-flex min-h-11 items-center text-[0.875rem] font-medium text-[var(--color-ink)] underline decoration-[var(--color-gold)] decoration-1 underline-offset-[5px] hover:text-[var(--color-teal)]"
     >
       {copy.institution.correction}
     </a>
@@ -198,6 +237,7 @@ interface ProgrammeTableProps {
   locale: Locale;
   copy: FeesDictionary;
   scrollHint?: string;
+  scaleMax?: number | null;
 }
 
 export function ProgrammeTable({
@@ -206,6 +246,7 @@ export function ProgrammeTable({
   locale,
   copy,
   scrollHint,
+  scaleMax = null,
 }: ProgrammeTableProps) {
   return (
     <div>
@@ -260,6 +301,9 @@ export function ProgrammeTable({
                         {names.secondary}
                       </span>
                     ) : null}
+                    <span className="mt-1 block text-[0.78rem] font-semibold text-[var(--color-teal)]">
+                      {levelText(programme, copy)}
+                    </span>
                     {campus ? (
                       <span className="mt-1 block text-[0.78rem] font-normal text-[var(--color-ink-muted)]">
                         {copy.figure.campus}: {campus}
@@ -267,8 +311,11 @@ export function ProgrammeTable({
                     ) : null}
                   </th>
                   <td className="border-b border-[var(--color-rule-light)] px-3 py-4">
-                    <FeeAmount programme={programme} copy={copy} />
-                    <FeeNote programme={programme} copy={copy} />
+                    <FeeAmount programme={programme} copy={copy} scaleMax={scaleMax} />
+                    <p className="mt-2 text-[0.84rem] text-[var(--color-ink-secondary)]">
+                      {copy.basis[programme.feeBasis]}
+                    </p>
+                    <FeeNote programme={programme} copy={copy} locale={locale} />
                   </td>
                   <td className="border-b border-[var(--color-rule-light)] px-3 py-4 text-[0.9rem]">
                     {copy.vat[programme.vat]}

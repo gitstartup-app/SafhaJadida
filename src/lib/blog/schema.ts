@@ -5,7 +5,7 @@ import { SITE_URL, absoluteUrl } from "@/lib/site";
 
 export function articleJsonLd(article: Article) {
   const url = absoluteUrl(`/blog/${article.slug}`);
-  const crumbs = getDictionary("en").blog;
+  const crumbs = getDictionary(article.lang).blog;
   return {
     "@context": "https://schema.org",
     "@graph": [

@@ -57,12 +57,13 @@ export function buildRss(articles: Article[], lang: "en" | "ar"): string {
 <guid isPermaLink="true">${escapeXml(url)}</guid>
 <pubDate>${rfc822(article.date)}</pubDate>
 <author>${escapeXml(`${SITE_EMAIL} (${article.author})`)}</author>
+<dc:language>${article.lang}</dc:language>
 </item>`;
     })
     .join("\n");
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
 <title>${escapeXml(channel.title)}</title>
 <description>${escapeXml(channel.description)}</description>

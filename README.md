@@ -30,7 +30,7 @@ Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Nex
   8. `FaqSection.tsx` — Accessible hairline-ruled accordion addressing leadership and IT concerns.
   9. `ContactSection.tsx` — Validated institutional inquiry dossier with automatic plan preselection from pricing CTAs and cleanly isolated `submitLead()` boundary.
   10. `Footer.tsx` — Dark Teal architectural colophon, navigation, Gulf presence, and language toggle.
-- **SEO & AI-search readiness:** Metadata and Open Graph on each indexable route (`metadataBase` `https://www.safhajadida.com`), Organization, WebSite, and homepage FAQ JSON-LD, institution breadcrumbs, `app/sitemap.ts`, `app/robots.ts`, and `public/llms.txt`. English and Arabic share URLs, so the site does not publish hreflang yet. See [Language URLs](#language-urls).
+- **SEO & AI-search readiness:** Metadata and Open Graph on each indexable route (`metadataBase` `https://www.safhajadida.com`), Organization, WebSite, and homepage FAQ JSON-LD, institution breadcrumbs, `app/sitemap.ts`, `app/robots.ts`, and `public/llms.txt`. English and Arabic share the marketing and tuition URLs. Paired essays are the exception and publish reciprocal hreflang. See [Language URLs](#language-urls).
 - **Editorial journal:** MDX essays in `content/blog/`, rendered at `/blog` and `/blog/[slug]`. See [Publishing an essay](#publishing-an-essay).
 - **University Tuition Intelligence:** `/fees` and `/fees/[slug]`, with the register in `src/data/institutions.ts`. See [University Tuition Intelligence](#university-tuition-intelligence).
 
@@ -185,7 +185,7 @@ On Vercel, add the environment variables from `.env.example`, then redeploy so t
 
 English and Arabic use the same URL. The `EN | عربي` control switches copy in the browser and stores the choice in `localStorage`. The server renders English first.
 
-Because the two languages are not separate URLs, the site does not emit `hreflang` or `x-default`. Pointing both language codes at one URL would describe a relationship that does not exist.
+Because those two languages are not separate URLs, the marketing and tuition pages do not emit `hreflang` or `x-default`. Pointing both language codes at one URL would describe a relationship that does not exist. Paired essays do have separate URLs, and only those pages emit reciprocal `en`, `ar`, and `x-default` alternates.
 
 When the site is ready to rank the languages separately, give each language its own path and then add the alternates:
 
@@ -193,7 +193,7 @@ When the site is ready to rank the languages separately, give each language its 
 - Arabic at `/ar` with `hreflang="ar"`.
 - A canonical tag on each URL that points at itself.
 
-Do not add those tags before the routes exist. The sitemap follows the same rule: one URL per page, no invented language variants.
+Do not add those tags to the shared marketing and tuition routes before the routes exist. The sitemap lists one URL for each of those pages. It also lists every published essay URL, including the Arabic pairs.
 
 The homepage FAQ JSON-LD matches the English accordion, which is what the first HTML response contains. After a visitor switches to Arabic, the visible answers change and the script does not. That is a limit of client-side translation, not a second FAQ entity.
 
@@ -201,7 +201,7 @@ The homepage FAQ JSON-LD matches the English accordion, which is what the first 
 
 Essays live in `content/blog/` as MDX. Adding one does not require a change to a page component. The blog index, the article route, the sitemap, and the RSS feeds read that directory at build time.
 
-Arabic essays are supported. **TODO:** write them as separate files with `lang: "ar"`. Do not publish an empty file, a machine-translated placeholder, or an English essay labeled as Arabic.
+Arabic essays are separate MDX files with `lang: "ar"` and a reciprocal `translationOf`. Do not publish an empty file, a machine-translated placeholder, or an English essay labeled as Arabic. The three published English essays each have an Arabic pair.
 
 ### Publish a new essay
 
@@ -245,7 +245,8 @@ faqs:
 | `author` | Yes | Use `Safha Jadida` unless a real byline exists. Do not invent a person. |
 | `tags` | Yes | Title-case topics you are willing to reuse, such as `Admissions` or `Tuition Fees`. A new tag appears in the filter as soon as a published essay uses it. No component edit. |
 | `lang` | Yes | `en` or `ar`. |
-| `slug` | Yes | Lowercase words separated by hyphens. Must match the filename. |
+| `slug` | Yes | Lowercase words separated by hyphens. Must match the filename. Arabic essays use the English slug plus `-ar` unless a pair already exists. |
+| `translationOf` | For a pair | The other essay's slug. Both files must point at each other, and they must use different languages. |
 | `cover` | No | Local file under `/images/blog/`. Remote URLs are rejected. |
 | `coverAlt` | With `cover` | Required when `cover` is set. |
 | `published` | Yes | `true` or `false`. Only `true` is public. |
@@ -264,7 +265,7 @@ Heading ids are generated from the heading text, including Arabic. A table of co
 | Task | Files |
 | --- | --- |
 | New English essay | `content/blog/<slug>.mdx` only. Add `public/images/blog/<slug>.webp` if there is a cover. |
-| New Arabic essay | A separate `content/blog/<slug>.mdx` with `lang: "ar"`, `published: true`, and a real translation. It appears on the Arabic toggle, in `/blog/rss-ar.xml`, and in the sitemap. It is not mixed into the English RSS feed. |
+| New Arabic essay | A separate `content/blog/<slug>.mdx` with `lang: "ar"`, `published: true`, and a real translation. Pair it with the English file by setting `translationOf` on both sides to the other slug. It appears on the Arabic toggle, in `/blog/rss-ar.xml`, and in the sitemap. It is not mixed into the English RSS feed. |
 | Update a published essay | The same `.mdx` file. Change `updated` to the day you changed the text. Do not change `date`. |
 | New topic tag | Add the tag to that essay's `tags` list. The filter picks it up. No dictionary or component change. |
 | Hide an essay | Set `published: false`, or rename the file so it starts with `_`. |
@@ -273,9 +274,9 @@ Heading ids are generated from the heading text, including Arabic. A table of co
 
 The article route builds the title, description, canonical URL, Open Graph, Twitter card, and `BlogPosting` JSON-LD from the frontmatter. A cover becomes the share image. There is no share image when `cover` is absent.
 
-`/blog/rss.xml` lists published English essays. `/blog/rss-ar.xml` lists published Arabic essays. An empty Arabic feed is honest: it says no Arabic essay is published yet. It does not repeat the English essays.
+Feeds stay separate so each item keeps one language. `/blog/rss.xml` lists published English essays. `/blog/rss-ar.xml` lists published Arabic essays. A feed does not repeat the other language. Each item uses that language's title, description, canonical URL, and publication date, and carries `dc:language`. If a language has no published essay, its feed stays valid and says so instead of copying the other language.
 
-`/sitemap.xml` includes the homepage, `/fees`, every institution page, `/blog`, and every published essay. It updates when a published file is added. Drafts are omitted.
+Paired essays set `translationOf` to each other's slug. The article page then emits reciprocal `hreflang` (`en`, `ar`, and `x-default` on the English URL). An essay with no pair does not invent an alternate. `/sitemap.xml` includes the homepage, `/fees`, every institution page, `/blog`, and every published essay in both languages, with the same alternates on paired essays. Drafts are omitted.
 
 ## University Tuition Intelligence
 
@@ -295,7 +296,7 @@ English and Arabic use the existing locale toggle. There is no second language r
 5. Set `vat` to `included`, `excluded`, or `not-stated`. Use `not-stated` when the page is silent. Do not guess.
 6. Set `academicYear` to the published year, such as `2026/27`. If the page does not name a year, use `not stated`. Do not invent one.
 7. Set `lastVerified` to the ISO date you checked the page (`YYYY-MM-DD`).
-8. Put programme-specific caveats in `feeNote`: a different bachelor rate, a published programme total, a VAT-inclusive alternative, or a planning-guide warning.
+8. Put programme-specific caveats in `feeNote`: a different bachelor rate, a published programme total, a VAT-inclusive alternative, or a planning-guide warning. Put the same caveat in `feeNoteAr`. Do not replace the English note.
 
 Also set `slug`, `nameEn`, `nameAr`, `emirate` (`Abu Dhabi` or `Dubai`), and `website`. Add `programmeAr` so the Arabic UI is not an English string in an Arabic page. Keep an official English programme name in `programme`, and the Arabic label in `programmeAr`. The Arabic view shows both.
 

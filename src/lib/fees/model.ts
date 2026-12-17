@@ -22,6 +22,7 @@ export const COMPARISON_LIMIT = 4;
 export type EmirateFilter = "all" | EmirateName;
 export type LevelFilter = "all" | FeeLevel;
 export type BasisFilter = "all" | FeeBasis;
+export type FeeSort = "lowest" | "highest";
 
 export interface FeeFilters {
   emirate: EmirateFilter;
@@ -83,6 +84,21 @@ export interface InstitutionTitleModel {
   kind: "unpublished" | "single" | "mixed";
   year: string | null;
   basis: Exclude<FeeBasis, "not-published"> | null;
+}
+
+export interface LevelHeadline {
+  programme: ProgrammeFee;
+  amount: number;
+  level: "bachelor" | "master";
+  /** True when another programme at this level, on the same basis, states a different VAT treatment. */
+  vatDiffers: boolean;
+}
+
+export interface RegisterCounts {
+  institutionCount: number;
+  programmeCount: number;
+  /** Set only when every programme in the register shares one verification date. */
+  verifiedOn: string | null;
 }
 
 const MONTHS_EN = [
@@ -191,6 +207,7 @@ export function programmeMatches(
       programme.programme,
       programme.programmeAr ?? "",
       programme.feeNote ?? "",
+      programme.feeNoteAr ?? "",
       institution.nameEn,
       institution.nameAr,
     ].join(" "),
@@ -213,20 +230,57 @@ export function countInstitutions(matches: readonly ProgrammeMatch[]): number {
   return new Set(matches.map((match) => match.institution.slug)).size;
 }
 
-function minimumPublishedAmount(programmes: readonly ProgrammeFee[]): number | null {
+/**
+ * A published amount used for sorting and bars.
+ * Null, non-finite, and unpublished rows are excluded. Estimates are not amounts.
+ */
+export function publishedAmount(programme: ProgrammeFee): number | null {
+  if (programme.feeBasis === "not-published") return null;
+  if (programme.feeAmountAed == null || !Number.isFinite(programme.feeAmountAed)) return null;
+  return programme.feeAmountAed;
+}
+
+function comparePublished(
+  aAmount: number | null,
+  bAmount: number | null,
+  direction: FeeSort,
+  stable: number,
+): number {
+  if (aAmount == null && bAmount == null) return stable;
+  if (aAmount == null) return 1;
+  if (bAmount == null) return -1;
+  if (aAmount !== bAmount) return direction === "lowest" ? aAmount - bAmount : bAmount - aAmount;
+  return stable;
+}
+
+/** Sorts within one list. Unpublished and null amounts stay last, never as zero. */
+export function sortProgrammes(programmes: readonly ProgrammeFee[], direction: FeeSort = "lowest"): ProgrammeFee[] {
+  return programmes
+    .map((programme, index) => ({ programme, index }))
+    .sort((a, b) =>
+      comparePublished(publishedAmount(a.programme), publishedAmount(b.programme), direction, a.index - b.index),
+    )
+    .map((item) => item.programme);
+}
+
+function extremeAmount(programmes: readonly ProgrammeFee[], direction: FeeSort): number | null {
   const amounts = programmes
-    .map((programme) => programme.feeAmountAed)
+    .map((programme) => publishedAmount(programme))
     .filter((amount): amount is number => amount != null);
   if (amounts.length === 0) return null;
-  return Math.min(...amounts);
+  return direction === "lowest" ? Math.min(...amounts) : Math.max(...amounts);
 }
 
 /**
- * Groups by fee basis and sorts institutions by the lowest published amount
- * inside that basis. Estimates are ignored. Missing amounts stay last.
- * Nothing is ranked across different bases.
+ * Groups by fee basis and sorts inside that basis only.
+ * Lowest uses the smallest published amount. Highest uses the largest.
+ * Estimates are ignored. Missing amounts stay last and are not treated as zero.
+ * Nothing is ranked across different bases. Equal amounts keep source order.
  */
-export function groupMatchesByBasis(matches: readonly ProgrammeMatch[]): BasisGroup[] {
+export function groupMatchesByBasis(
+  matches: readonly ProgrammeMatch[],
+  direction: FeeSort = "lowest",
+): BasisGroup[] {
   const grouped = new Map<FeeBasis, Map<string, ProgrammeMatch[]>>();
 
   for (const match of matches) {
@@ -246,25 +300,92 @@ export function groupMatchesByBasis(matches: readonly ProgrammeMatch[]): BasisGr
       if (!first) {
         throw new Error("Expected at least one programme in a fee-basis group.");
       }
+      const ordered = sortProgrammes(
+        bucket.map((item) => item.programme),
+        direction,
+      );
       return {
         institution: first.institution,
         institutionIndex: first.institutionIndex,
-        programmes: bucket.map((item) => item.programme),
+        programmes: ordered,
       };
     });
 
-    rows.sort((a, b) => {
-      const aAmount = minimumPublishedAmount(a.programmes);
-      const bAmount = minimumPublishedAmount(b.programmes);
-      if (aAmount == null && bAmount == null) return a.institutionIndex - b.institutionIndex;
-      if (aAmount == null) return 1;
-      if (bAmount == null) return -1;
-      if (aAmount !== bAmount) return aAmount - bAmount;
-      return a.institutionIndex - b.institutionIndex;
-    });
+    rows.sort((a, b) =>
+      comparePublished(
+        extremeAmount(a.programmes, direction),
+        extremeAmount(b.programmes, direction),
+        direction,
+        a.institutionIndex - b.institutionIndex,
+      ),
+    );
 
     return [{ basis, institutions: rows }];
   });
+}
+
+export function groupScaleMax(group: BasisGroup): number | null {
+  const amounts = group.institutions.flatMap((row) =>
+    row.programmes.map((programme) => publishedAmount(programme)),
+  );
+  const published = amounts.filter((amount): amount is number => amount != null);
+  if (published.length === 0) return null;
+  return Math.max(...published);
+}
+
+function coversLevel(programme: ProgrammeFee, level: "bachelor" | "master"): boolean {
+  return programme.level === level || (programme.additionalLevels ?? []).includes(level);
+}
+
+function cheapestForLevel(programmes: readonly ProgrammeFee[], level: "bachelor" | "master"): LevelHeadline | null {
+  const indexed = programmes
+    .map((programme, index) => ({ programme, index }))
+    .filter(({ programme }) => coversLevel(programme, level) && publishedAmount(programme) != null);
+  if (indexed.length === 0) return null;
+  indexed.sort((a, b) => {
+    const difference = (publishedAmount(a.programme) ?? 0) - (publishedAmount(b.programme) ?? 0);
+    if (difference !== 0) return difference;
+    return a.index - b.index;
+  });
+  const chosen = indexed[0];
+  if (!chosen) return null;
+  const amount = publishedAmount(chosen.programme);
+  if (amount == null) return null;
+  return {
+    programme: chosen.programme,
+    amount,
+    level,
+    vatDiffers: indexed.some(({ programme }) => programme.vat !== chosen.programme.vat),
+  };
+}
+
+/** Lowest published bachelor and master's figures inside one fee basis. Unpublished rows are ignored. */
+export function levelHeadlines(programmes: readonly ProgrammeFee[]): {
+  bachelor: LevelHeadline | null;
+  master: LevelHeadline | null;
+} {
+  return {
+    bachelor: cheapestForLevel(programmes, "bachelor"),
+    master: cheapestForLevel(programmes, "master"),
+  };
+}
+
+export function orderHeadlines(headlines: readonly LevelHeadline[], direction: FeeSort): LevelHeadline[] {
+  return [...headlines].sort((a, b) => {
+    if (a.amount !== b.amount) return direction === "lowest" ? a.amount - b.amount : b.amount - a.amount;
+    if (a.level === b.level) return 0;
+    return a.level === "bachelor" ? -1 : 1;
+  });
+}
+
+export function registerCounts(source: readonly Institution[] = institutions): RegisterCounts {
+  const programmes = source.flatMap((institution) => institution.programmes);
+  const dates = [...new Set(programmes.map((programme) => programme.lastVerified))];
+  return {
+    institutionCount: source.length,
+    programmeCount: programmes.length,
+    verifiedOn: dates.length === 1 ? (dates[0] ?? null) : null,
+  };
 }
 
 export function programmeEstimate(programme: ProgrammeFee): ProgrammeEstimate | null {
@@ -340,13 +461,17 @@ export function selectedInstitutions(slugs: readonly string[]): Institution[] {
 export function buildComparison(
   selected: readonly Institution[],
   filters: FeeFilters,
+  direction: FeeSort = "lowest",
 ): ComparisonGroup[] {
   return FEE_BASIS_ORDER.flatMap((basis) => {
     const columns = selected.map((institution) => ({
       institution,
-      programmes: institution.programmes.filter(
-        (programme) =>
-          programme.feeBasis === basis && programmeMatches(institution, programme, filters),
+      programmes: sortProgrammes(
+        institution.programmes.filter(
+          (programme) =>
+            programme.feeBasis === basis && programmeMatches(institution, programme, filters),
+        ),
+        direction,
       ),
     }));
     if (columns.every((column) => column.programmes.length === 0)) return [];

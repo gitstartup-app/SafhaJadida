@@ -2,12 +2,13 @@ import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ArticleFaq } from "@/components/blog/ArticleFaq";
+import { AuthorBox } from "@/components/blog/AuthorBox";
 import { ArticleFrame } from "@/components/blog/ArticleFrame";
 import { createMdxComponents } from "@/components/blog/mdx-components";
 import { FeesShell } from "@/components/fees/FeesShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getDictionary } from "@/i18n";
-import { getPublishedArticle, getPublishedSummaries, toSummary, type Article } from "@/lib/blog/articles";
+import { getPublishedArticle, getPublishedSummaries, pairedArticle, toSummary, type Article } from "@/lib/blog/articles";
 import { rehypeHeadingIds } from "@/lib/blog/headings";
 import { articleMetadata } from "@/lib/blog/metadata";
 import { relatedArticles } from "@/lib/blog/related";
@@ -55,6 +56,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
 
   const content = await renderBody(article);
   const summary = toSummary(article);
+  const pair = pairedArticle(article);
   const related = relatedArticles(summary, getPublishedSummaries());
   const essay = getDictionary(article.lang).blog;
   const toc =
@@ -66,14 +68,18 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
   return (
     <FeesShell>
       <JsonLd data={articleJsonLd(article)} />
-      <ArticleFrame article={summary} canonicalUrl={absoluteUrl(`/blog/${article.slug}`)} toc={toc} related={related}>
+      <ArticleFrame
+        article={summary}
+        canonicalUrl={absoluteUrl(`/blog/${article.slug}`)}
+        toc={toc}
+        related={related}
+        pair={pair ? toSummary(pair) : null}
+      >
         <div className="editorial-prose" lang={article.lang} dir={dir}>
           {content}
         </div>
         <ArticleFaq article={article} />
-        <p lang={article.lang} dir={dir} className="mt-10 max-w-[40rem] text-[0.95rem] text-[var(--color-ink-secondary)]">
-          {essay.authorLine}
-        </p>
+        <AuthorBox lang={article.lang} />
       </ArticleFrame>
     </FeesShell>
   );

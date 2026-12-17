@@ -755,6 +755,8 @@ export const en: Dictionary = {
       ],
       guideLabel: "How to compare a credit-hour fee with a yearly fee",
       guideHref: "/blog/compare-university-tuition-fees-abu-dhabi-dubai",
+      trustVerified: "Verified {date}",
+      trustSentence: "Every figure links to the institution's own fees page.",
     },
     filters: {
       legend: "Filter published tuition",
@@ -763,6 +765,11 @@ export const en: Dictionary = {
       search: "Programme search",
       searchPlaceholder: "Search by programme or subject",
       basis: "Fee basis",
+      sort: "Sort order",
+      sortLowest: "Lowest first",
+      sortHighest: "Highest first",
+      show: "Filters",
+      hide: "Hide filters",
       all: "All",
       reset: "Reset filters",
       groupingNote:
@@ -850,6 +857,14 @@ export const en: Dictionary = {
         "This estimate is not an official quotation. VAT is shown only as published: {vat}.",
       opensNewTab: "Opens in a new tab",
       campus: "Campus",
+      headlineBachelor: "Cheapest published bachelor rate",
+      headlineMaster: "Cheapest published master's rate",
+      headlineUnavailable: "No published figure at this level",
+      vatDiffers: "VAT treatment differs across programmes at this level.",
+      yearVaries: "Academic year varies",
+      unpublishedTitle: "Fees not published — enquire",
+      unpublishedChecked:
+        "We checked the institution's official website on {date}, but could not find currently published tuition fees.",
     },
     institution: {
       view: "Institution page",
@@ -865,6 +880,8 @@ export const en: Dictionary = {
       correctionMessage:
         "I would like to report a correction to the tuition fees listed for this institution. Listing: {listing}.",
       tableCaption: "Programmes at {name}",
+      allProgrammes: "All programmes",
+      hideProgrammes: "Hide programmes",
     },
     compare: {
       action: "Compare",
@@ -893,17 +910,7 @@ export const en: Dictionary = {
       body: "No institutions or programmes match these filters. Unpublished fees remain visible when the filters include them. Reset the filters to see the full register.",
     },
     disclaimer: {
-      lead: "Fees are published figures from each institution's own website at the verification date, shown on the basis each institution publishes (per credit hour, per year, or whole programme) and may change. Always confirm with the institution before applying.",
-      points: [
-        "Fees may change after the verification date.",
-        "Registration and administrative fees may be charged in addition to tuition.",
-        "VAT is shown only as the institution published it.",
-        "Where total credits are published, an estimate multiplies the published per-credit rate by that credit total. It is not an official quotation and it is excluded from sorting.",
-        "Confirm the final fee with the institution before you apply.",
-        "A known previous academic year, or a verification date more than six months old, is marked “Previous year — being re-verified”. The underlying record is unchanged. “Not stated” is not treated as out of date.",
-      ],
-      affiliation:
-        "Safha Jadida is not affiliated with, endorsed by, or speaking for any listed university.",
+      body: "Fees are published figures collected from each institution's official website and verified on 17 December 2026, shown on the basis each institution publishes (per credit hour, per year, or whole programme). Fees change — always confirm the current fee, VAT treatment, and any additional charges with the institution before applying. Safha Jadida is not affiliated with the institutions listed. If you represent an institution and a figure here is wrong or out of date, tell us and we will correct it.",
       guide: "How to compare these fee bases",
     },
     cta: {
@@ -959,6 +966,17 @@ export const en: Dictionary = {
     ctaLabel: "Get a free website audit.",
     englishEssayNotice: "This essay is published in English. An Arabic version is not available yet.",
     arabicEssayNotice: "This essay is published in Arabic.",
+    englishOnly: "English only",
+    arabicOnly: "Arabic only",
+    readInArabic: "Read in Arabic",
+    readInEnglish: "Read in English",
+    authorLabel: "Author",
+    authorName: "Safha Jadida",
+    authorBio: "Website renewal and digital transformation for educational institutions across the Gulf.",
+    untranslatedHeading: "No translation of these essays",
+    untranslatedBody:
+      "These essays exist in one language. They stay listed so they can be found. They are not presented as a translation.",
+    tagsLabel: "Topics",
     faqHeading: "Questions that follow",
     published: "Published",
     crumbsLabel: "Breadcrumb",

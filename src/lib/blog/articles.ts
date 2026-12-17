@@ -20,6 +20,8 @@ export interface Article {
   tags: string[];
   lang: ArticleLang;
   slug: string;
+  /** Slug of the essay in the other language. Both sides must point at each other. */
+  translationOf?: string;
   cover?: string;
   coverAlt?: string;
   published: boolean;
@@ -92,6 +94,17 @@ export function parseArticleSource(filename: string, source: string): Article {
   if (!Array.isArray(data.tags) || data.tags.length === 0 || data.tags.some((tag) => typeof tag !== "string" || tag.trim() === "")) {
     throw new ArticleContentError(`${filename}: tags must be a non-empty list of strings`);
   }
+  let translationOf: string | undefined;
+  if (data.translationOf != null) {
+    if (typeof data.translationOf !== "string" || !SLUG.test(data.translationOf.trim())) {
+      throw new ArticleContentError(`${filename}: translationOf must be a slug`);
+    }
+    translationOf = data.translationOf.trim();
+    if (translationOf === slug) {
+      throw new ArticleContentError(`${filename}: translationOf cannot point at itself`);
+    }
+  }
+
   const tags = data.tags.map((tag) => tag.trim());
   if (new Set(tags).size !== tags.length) {
     throw new ArticleContentError(`${filename}: tags must be unique`);
@@ -155,6 +168,7 @@ export function parseArticleSource(filename: string, source: string): Article {
     tags,
     lang,
     slug,
+    ...(translationOf ? { translationOf } : {}),
     ...(cover ? { cover, coverAlt } : {}),
     published: data.published,
     faqs,
@@ -195,6 +209,20 @@ export function loadArticles(): Article[] {
     slugs.add(article.slug);
   }
 
+  for (const article of articles) {
+    if (!article.translationOf) continue;
+    const other = articles.find((item) => item.slug === article.translationOf);
+    if (!other) {
+      throw new ArticleContentError(`${article.filename}: translationOf "${article.translationOf}" does not exist`);
+    }
+    if (other.translationOf !== article.slug) {
+      throw new ArticleContentError(`${article.filename}: translationOf is not reciprocal with ${other.filename}`);
+    }
+    if (other.lang === article.lang) {
+      throw new ArticleContentError(`${article.filename}: translationOf must use the other language`);
+    }
+  }
+
   cached = articles;
   return articles;
 }
@@ -208,6 +236,7 @@ export function toSummary(article: Article): ArticleSummary {
     tags: article.tags,
     lang: article.lang,
     slug: article.slug,
+    ...(article.translationOf ? { translationOf: article.translationOf } : {}),
     published: article.published,
     readingMinutes: article.readingMinutes,
     wordCount: article.wordCount,
@@ -233,6 +262,14 @@ export function getPublishedSummaries(): ArticleSummary[] {
 
 export function getPublishedArticle(slug: string): Article | undefined {
   return getPublishedArticles().find((article) => article.slug === slug);
+}
+
+/** The published essay explicitly paired with this one, or undefined when there is no pair. */
+export function pairedArticle(article: Pick<Article, "slug" | "lang" | "translationOf">): Article | undefined {
+  if (!article.translationOf) return undefined;
+  const other = getPublishedArticle(article.translationOf);
+  if (!other || other.translationOf !== article.slug || other.lang === article.lang) return undefined;
+  return other;
 }
 
 /** Test helper. Content is read once per process. */

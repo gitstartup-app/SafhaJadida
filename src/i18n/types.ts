@@ -147,6 +147,8 @@ export interface FeesDictionary {
     facts: [string, string, string];
     guideLabel: string;
     guideHref: string;
+    trustVerified: string;
+    trustSentence: string;
   };
   filters: {
     legend: string;
@@ -155,6 +157,11 @@ export interface FeesDictionary {
     search: string;
     searchPlaceholder: string;
     basis: string;
+    sort: string;
+    sortLowest: string;
+    sortHighest: string;
+    show: string;
+    hide: string;
     all: string;
     reset: string;
     groupingNote: string;
@@ -186,6 +193,13 @@ export interface FeesDictionary {
     estimateCaveat: string;
     opensNewTab: string;
     campus: string;
+    headlineBachelor: string;
+    headlineMaster: string;
+    headlineUnavailable: string;
+    vatDiffers: string;
+    yearVaries: string;
+    unpublishedTitle: string;
+    unpublishedChecked: string;
   };
   institution: {
     view: string;
@@ -200,6 +214,8 @@ export interface FeesDictionary {
     correction: string;
     correctionMessage: string;
     tableCaption: string;
+    allProgrammes: string;
+    hideProgrammes: string;
   };
   compare: {
     action: string;
@@ -227,9 +243,7 @@ export interface FeesDictionary {
     body: string;
   };
   disclaimer: {
-    lead: string;
-    points: string[];
-    affiliation: string;
+    body: string;
     guide: string;
   };
   cta: {
@@ -532,6 +546,16 @@ export interface BlogDictionary {
   ctaLabel: string;
   englishEssayNotice: string;
   arabicEssayNotice: string;
+  englishOnly: string;
+  arabicOnly: string;
+  readInArabic: string;
+  readInEnglish: string;
+  authorLabel: string;
+  authorName: string;
+  authorBio: string;
+  untranslatedHeading: string;
+  untranslatedBody: string;
+  tagsLabel: string;
   faqHeading: string;
   published: string;
   crumbsLabel: string;

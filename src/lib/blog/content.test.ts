@@ -1,4 +1,6 @@
-import { parseArticleSource, getPublishedArticles, clearArticleCache } from "@/lib/blog/articles";
+import { parseArticleSource, getPublishedArticles, clearArticleCache, pairedArticle } from "@/lib/blog/articles";
+import { articleJsonLd } from "@/lib/blog/schema";
+import { articleMetadata } from "@/lib/blog/metadata";
 import { extractToc } from "@/lib/blog/headings";
 import { relatedArticles } from "@/lib/blog/related";
 import { buildRss } from "@/lib/blog/rss";
@@ -32,22 +34,47 @@ describe("blog content", () => {
     expect(getPublishedArticles().some((item) => item.slug === "draft-essay")).toBe(false);
   });
 
-  it("publishes the three English essays and no placeholder Arabic", () => {
+  it("publishes three English essays and their Arabic pairs", () => {
     clearArticleCache();
     const articles = getPublishedArticles();
     expect(articles.map((article) => article.slug).sort()).toEqual([
       "ai-ready-university-websites",
+      "ai-ready-university-websites-ar",
       "compare-university-tuition-fees-abu-dhabi-dubai",
+      "compare-university-tuition-fees-abu-dhabi-dubai-ar",
       "why-gulf-universities-lose-applicants-on-mobile",
+      "why-gulf-universities-lose-applicants-on-mobile-ar",
     ]);
-    expect(articles.every((article) => article.lang === "en")).toBe(true);
-    for (const article of articles) {
+    const english = articles.filter((article) => article.lang === "en");
+    const arabic = articles.filter((article) => article.lang === "ar");
+    expect(english).toHaveLength(3);
+    expect(arabic).toHaveLength(3);
+    for (const article of english) {
       expect(article.faqs).toHaveLength(3);
       expect(article.author).toBe("Safha Jadida");
       expect(article.wordCount, `${article.slug} ${article.wordCount}`).toBeGreaterThanOrEqual(800);
       expect(article.wordCount, `${article.slug} ${article.wordCount}`).toBeLessThanOrEqual(1200);
       expect(article.toc.length).toBeGreaterThanOrEqual(3);
+      const pair = pairedArticle(article);
+      expect(pair?.lang).toBe("ar");
+      expect(pair?.translationOf).toBe(article.slug);
+      expect(pair?.faqs).toHaveLength(3);
+      expect(pair?.author).toBe("صفحة جديدة");
+      expect(pair && pair.wordCount).toBeGreaterThanOrEqual(700);
+      expect(pair?.toc.length).toBeGreaterThanOrEqual(3);
     }
+    const tuition = arabic.find((article) => article.slug === "compare-university-tuition-fees-abu-dhabi-dubai-ar");
+    expect(tuition?.body).toContain("1,230");
+    expect(tuition?.body).toContain("56,250");
+    expect(tuition?.body).toContain("126,000");
+    expect(tuition?.body).toContain("89,250");
+    const mobile = arabic.find((article) => article.slug === "why-gulf-universities-lose-applicants-on-mobile-ar");
+    expect(mobile?.body).toContain("37");
+    expect(mobile?.body).toContain("11");
+    const ai = arabic.find((article) => article.slug === "ai-ready-university-websites-ar");
+    expect(ai?.body).toContain("llms.txt");
+    expect(ai?.body).toContain("robots.txt");
+    expect(ai?.body).toContain("لا شيء هنا يضمن استشهادًا");
   });
 
   it("rejects a slug that does not match the filename", () => {
@@ -83,18 +110,24 @@ describe("blog content", () => {
 });
 
 describe("feeds and sitemap", () => {
-  it("builds an English RSS feed and an empty Arabic feed", () => {
+  it("builds separate English and Arabic RSS feeds", () => {
     const articles = getPublishedArticles();
     const english = buildRss(articles, "en");
     const arabic = buildRss(articles, "ar");
     expect(english).toContain('<?xml version="1.0" encoding="UTF-8"?>');
     expect(english).toContain("<language>en</language>");
     expect(english).toContain("https://www.safhajadida.com/blog/why-gulf-universities-lose-applicants-on-mobile");
+    expect(english).toContain("<dc:language>en</dc:language>");
     expect(english).toContain("Abu Dhabi &amp; Dubai");
+    expect(english).not.toContain("لماذا تخسر");
     expect(english).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);
     expect(arabic).toContain("<language>ar</language>");
-    expect(arabic).not.toContain("<item>");
-    expect(arabic).toContain("لا توجد مقالات عربية منشورة بعد");
+    expect(arabic).toContain("<dc:language>ar</dc:language>");
+    expect(arabic).toContain("https://www.safhajadida.com/blog/why-gulf-universities-lose-applicants-on-mobile-ar");
+    expect(arabic).not.toContain("why-gulf-universities-lose-applicants-on-mobile</link>");
+    expect(arabic).not.toMatch(/&(?!amp;|lt;|gt;|quot;|apos;|#)/);
+    expect(arabic.match(/<item>/g)).toHaveLength(3);
+    expect(english.match(/<item>/g)).toHaveLength(3);
   });
 
   it("shares the canonical production URL", () => {
@@ -117,9 +150,42 @@ describe("feeds and sitemap", () => {
       expect(urls).toContain(`https://www.safhajadida.com/fees/${institution.slug}`);
     }
     expect(urls).toContain("https://www.safhajadida.com/blog/ai-ready-university-websites");
+    expect(urls).toContain("https://www.safhajadida.com/blog/ai-ready-university-websites-ar");
+    expect(urls).toContain("https://www.safhajadida.com/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar");
+    expect(urls).toContain("https://www.safhajadida.com/blog/why-gulf-universities-lose-applicants-on-mobile-ar");
     expect(urls.some((url) => url.includes("draft"))).toBe(false);
     expect(urls.some((url) => url.endsWith(".xml"))).toBe(false);
     expect(urls.every((url) => url.startsWith("https://www.safhajadida.com"))).toBe(true);
+  });
+
+  it("publishes reciprocal hreflang and Arabic inLanguage", () => {
+    clearArticleCache();
+    const english = getPublishedArticles().find((article) => article.slug === "ai-ready-university-websites");
+    const arabic = getPublishedArticles().find((article) => article.slug === "ai-ready-university-websites-ar");
+    expect(english && arabic).toBeTruthy();
+    if (!english || !arabic) return;
+    const englishMeta = articleMetadata(english);
+    const arabicMeta = articleMetadata(arabic);
+    const languages = {
+      en: "/blog/ai-ready-university-websites",
+      ar: "/blog/ai-ready-university-websites-ar",
+      "x-default": "/blog/ai-ready-university-websites",
+    };
+    expect(englishMeta.alternates?.canonical).toBe("/blog/ai-ready-university-websites");
+    expect(arabicMeta.alternates?.canonical).toBe("/blog/ai-ready-university-websites-ar");
+    expect(englishMeta.alternates?.languages).toEqual(languages);
+    expect(arabicMeta.alternates?.languages).toEqual(languages);
+    const graph = articleJsonLd(arabic)["@graph"] as Array<{ "@type": string; inLanguage?: string }>;
+    expect(graph.find((node) => node["@type"] === "BlogPosting")?.inLanguage).toBe("ar");
+    const sitemap = buildSitemap();
+    const englishEntry = sitemap.find((entry) => entry.url.endsWith("/blog/ai-ready-university-websites"));
+    const arabicEntry = sitemap.find((entry) => entry.url.endsWith("/blog/ai-ready-university-websites-ar"));
+    expect(englishEntry?.alternates?.languages?.en).toBe("https://www.safhajadida.com/blog/ai-ready-university-websites");
+    expect(englishEntry?.alternates?.languages?.ar).toBe("https://www.safhajadida.com/blog/ai-ready-university-websites-ar");
+    expect(arabicEntry?.alternates?.languages?.en).toBe(englishEntry?.alternates?.languages?.en);
+    expect(arabicEntry?.alternates?.languages?.["x-default"]).toBe(
+      "https://www.safhajadida.com/blog/ai-ready-university-websites",
+    );
   });
 });
 

@@ -19,12 +19,14 @@ export function ArticleFrame({
   canonicalUrl,
   toc,
   related,
+  pair,
   children,
 }: {
   article: ArticleSummary;
   canonicalUrl: string;
   toc: TocItem[];
   related: ArticleSummary[];
+  pair: ArticleSummary | null;
   children: ReactNode;
 }) {
   const { locale, dict } = useLocale();
@@ -40,7 +42,12 @@ export function ArticleFrame({
     { href: shares.whatsapp, label: copy.shareWhatsApp },
   ];
   const notice =
-    locale === article.lang ? null : article.lang === "en" ? copy.englishEssayNotice : copy.arabicEssayNotice;
+    locale === article.lang || pair
+      ? null
+      : article.lang === "en"
+        ? copy.englishEssayNotice
+        : copy.arabicEssayNotice;
+  const switchLabel = article.lang === "en" ? essay.readInArabic : essay.readInEnglish;
 
   return (
     <>
@@ -74,18 +81,30 @@ export function ArticleFrame({
             </span>
             <span>{article.author}</span>
           </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label={essay.tagsLabel}>
             {article.tags.map((tag) => (
               <li key={tag}>
                 <Link
                   href={`/blog?tag=${encodeURIComponent(tag)}`}
-                  className="inline-flex border border-[var(--color-rule-strong)] px-2 py-1 text-[0.75rem] font-semibold text-[var(--color-teal)]"
+                  className="inline-flex min-h-11 items-center border border-[var(--color-rule-strong)] px-2.5 text-[0.75rem] font-semibold text-[var(--color-teal)]"
                 >
                   {tag}
                 </Link>
               </li>
             ))}
           </ul>
+          {pair ? (
+            <p className="mt-4">
+              <Link
+                href={`/blog/${pair.slug}`}
+                hrefLang={pair.lang}
+                lang={article.lang}
+                className="inline-flex min-h-11 items-center text-[0.95rem] font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
+              >
+                {switchLabel}
+              </Link>
+            </p>
+          ) : null}
         </header>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem]" role="group" aria-label={copy.share}>

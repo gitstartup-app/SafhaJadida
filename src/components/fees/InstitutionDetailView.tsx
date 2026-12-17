@@ -3,13 +3,14 @@
 import Link from "next/link";
 import type { Institution } from "@/data/institutions";
 import { useLocale } from "@/context/LocaleContext";
-import { ProgrammeTable, CorrectionLink, institutionName, otherInstitutionName, sourceHost } from "@/components/fees/feeDisplay";
+import { ProgrammeTable, CorrectionLink, institutionName, sourceHost } from "@/components/fees/feeDisplay";
 import { usePageMeta } from "@/components/fees/usePageMeta";
 import {
   collectMatches,
   EMPTY_FILTERS,
   formatVerifiedDate,
   groupMatchesByBasis,
+  groupScaleMax,
   institutionTitleModel,
 } from "@/lib/fees/model";
 import { SITE_NAME, SITE_NAME_AR } from "@/lib/site";
@@ -23,7 +24,6 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
   const { locale, dict } = useLocale();
   const copy = dict.fees;
   const name = institutionName(institution, locale);
-  const other = otherInstitutionName(institution, locale);
   const emirate = copy.emirates[institution.emirate];
   const model = institutionTitleModel(institution);
   const basisSummary =
@@ -64,17 +64,13 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
             ]}
           />
           <p className="type-micro mt-5 text-[var(--color-teal)]">{copy.detail.eyebrow}</p>
-          <h1 className="type-display-lg mt-3 max-w-[14em] text-balance">{name}</h1>
-          <p className="mt-3 text-[0.84rem] font-semibold text-[var(--color-gold)]">
-            {locale === "ar" ? copy.detail.englishName : copy.detail.arabicName}
-          </p>
-          <p
-            lang={locale === "ar" ? "en" : "ar"}
-            dir={locale === "ar" ? "ltr" : "rtl"}
-            className="mt-1 max-w-[24em] text-[1.35rem] leading-snug text-[var(--color-ink-secondary)]"
-            style={{ fontFamily: locale === "ar" ? "var(--font-en-sans)" : "var(--font-ar-display)" }}
-          >
-            {other}
+          <h1 className="type-display-lg mt-3 max-w-[14em] text-balance">
+            <bdi lang="en" dir="ltr">
+              {institution.nameEn}
+            </bdi>
+          </h1>
+          <p lang="ar" dir="rtl" className="institution-ar-name mt-1.5 max-w-[18em] text-[var(--color-ink-secondary)]">
+            {institution.nameAr}
           </p>
           <p className="mt-4 text-[0.95rem] font-medium">{emirate}</p>
           {campuses.length === 1 ? (
@@ -143,6 +139,8 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
                       caption={copy.institution.tableCaption.replaceAll("{name}", name)}
                       locale={locale}
                       copy={copy}
+                      scaleMax={groupScaleMax(group)}
+                      scrollHint={copy.filters.scrollHint}
                     />
                   ) : null}
                 </div>
@@ -157,7 +155,7 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
 
       <section className="border-t border-[var(--color-rule-light)] bg-[var(--color-paper-recessed)]">
         <div className="folio-container py-8 sm:py-10">
-          <p className="max-w-[72ch] text-[0.98rem] leading-relaxed">{copy.disclaimer.lead}</p>
+          <p className="max-w-[72ch] text-[0.98rem] leading-relaxed">{copy.disclaimer.body}</p>
           <p className="mt-4">
             <Link
               href={copy.hero.guideHref}
@@ -166,7 +164,6 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
               {copy.disclaimer.guide}
             </Link>
           </p>
-          <p className="mt-4 max-w-[72ch] text-[0.9rem] font-medium">{copy.disclaimer.affiliation}</p>
         </div>
       </section>
     </article>
