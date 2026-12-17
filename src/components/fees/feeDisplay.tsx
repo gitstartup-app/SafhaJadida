@@ -22,6 +22,21 @@ export function otherInstitutionName(institution: Institution, locale: Locale): 
   return locale === "ar" ? institution.nameEn : institution.nameAr;
 }
 
+export function SecondaryInstitutionName({ name, locale }: { name: string; locale: Locale }) {
+  const lang = locale === "ar" ? "en" : "ar";
+  return (
+    <p className="mt-1 text-start text-[0.84rem] font-normal leading-snug text-[var(--color-ink-muted)]">
+      <bdi
+        lang={lang}
+        dir={lang === "ar" ? "rtl" : "ltr"}
+        style={{ fontFamily: lang === "ar" ? "var(--font-ar-sans)" : "var(--font-en-sans)" }}
+      >
+        {name}
+      </bdi>
+    </p>
+  );
+}
+
 export function programmeLabel(programme: ProgrammeFee, locale: Locale): {
   primary: string;
   secondary: string | null;

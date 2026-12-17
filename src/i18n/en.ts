@@ -869,7 +869,7 @@ export const en: Dictionary = {
     institution: {
       view: "Institution page",
       compare: "Compare",
-      compareLimit: "You can compare up to four institutions. Remove one to add another.",
+      compareLimit: "You can compare up to four institutions — remove one to add another.",
       website: "Official website",
       feesPage: "Fees source",
       back: "All institutions",
@@ -892,6 +892,8 @@ export const en: Dictionary = {
         "Each column is one institution. Programme names are shown as published. Sharing a fee basis does not mean the programmes are the same course of study.",
       close: "Close comparison",
       scrollHint: "Scroll sideways to see every institution. The first institution stays pinned.",
+      needTwo: "Select at least 2 institutions",
+      switchHint: "Each institution is shown in full. Switch between them to compare.",
       emptyColumn: "No programme on this fee basis.",
       filteredNote: "Current filters apply inside this comparison.",
       noMatches: "{name} has no programmes that match the current filters.",

@@ -225,6 +225,8 @@ export interface FeesDictionary {
     intro: string;
     close: string;
     scrollHint: string;
+    needTwo: string;
+    switchHint: string;
     emptyColumn: string;
     filteredNote: string;
       noMatches: string;

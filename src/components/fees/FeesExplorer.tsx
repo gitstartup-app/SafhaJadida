@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { institutions, type EmirateName, type FeeBasis, type FeeLevel, type ProgrammeFee } from "@/data/institutions";
 import { Button } from "@/components/ui/Button";
@@ -40,6 +40,7 @@ import {
   CorrectionLink,
   FeeBar,
   ProgrammeTable,
+  SecondaryInstitutionName,
   SourceLink,
   StaleMark,
   institutionName,
@@ -84,7 +85,9 @@ export function FeesExplorer() {
   const { locale, dict } = useLocale();
   const copy = dict.fees;
   const limitId = useId();
+  const needTwoId = useId();
   const compareButtonWrapRef = useRef<HTMLDivElement>(null);
+  const trayRef = useRef<HTMLDivElement>(null);
   const openedComparison = useRef(false);
 
   const [filters, setFilters] = useState<FeeFilters>(EMPTY_FILTERS);
@@ -92,7 +95,7 @@ export function FeesExplorer() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [selected, setSelected] = useState<string[]>([]);
-  const [limitNotice, setLimitNotice] = useState(false);
+  const [limitNotice, setLimitNotice] = useState(0);
   const [compareOpen, setCompareOpen] = useState(false);
 
   usePageMeta(
@@ -106,9 +109,21 @@ export function FeesExplorer() {
       return;
     }
     if (openedComparison.current) {
-      compareButtonWrapRef.current?.querySelector("button")?.focus();
+      const compareButton = compareButtonWrapRef.current?.querySelector("button");
+      if (compareButton && !compareButton.disabled) compareButton.focus();
+      else trayRef.current?.querySelector("button")?.focus();
     }
   }, [compareOpen]);
+
+  useEffect(() => {
+    if (compareOpen && selected.length < 2) setCompareOpen(false);
+  }, [compareOpen, selected.length]);
+
+  useEffect(() => {
+    if (limitNotice === 0) return;
+    const timer = window.setTimeout(() => setLimitNotice(0), 4500);
+    return () => window.clearTimeout(timer);
+  }, [limitNotice]);
 
   const matches = useMemo(() => collectMatches(institutions, filters), [filters]);
   const groups = useMemo(() => groupMatchesByBasis(matches, sort), [matches, sort]);
@@ -130,8 +145,32 @@ export function FeesExplorer() {
   const toggle = (slug: string) => {
     const next = toggleSelection(selected, slug, COMPARISON_LIMIT);
     setSelected(next.selected);
-    setLimitNotice(next.limited);
+    setLimitNotice(next.limited ? (notice) => notice + 1 : 0);
   };
+
+  const removeSelected = (slug: string) => {
+    setSelected((current) => current.filter((item) => item !== slug));
+    setLimitNotice(0);
+  };
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const tray = trayRef.current;
+    if (!tray) {
+      root.style.removeProperty("--compare-tray-height");
+      return;
+    }
+    const apply = () => {
+      root.style.setProperty("--compare-tray-height", `${Math.ceil(tray.getBoundingClientRect().height)}px`);
+    };
+    apply();
+    const observer = new ResizeObserver(apply);
+    observer.observe(tray);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--compare-tray-height");
+    };
+  }, [chosen.length, limitNotice, locale]);
 
   const activeFilters = filtersActive(filters);
 
@@ -178,14 +217,14 @@ export function FeesExplorer() {
         aria-labelledby="fees-filters-heading"
         className="sticky top-16 z-20 border-b border-[var(--color-rule-light)] bg-[color-mix(in_srgb,var(--color-paper-recessed)_94%,transparent)] shadow-[0_12px_28px_-22px_rgba(20,32,43,0.55)] backdrop-blur-md lg:top-[var(--header-height)]"
       >
-        <div className="folio-container py-2.5">
+        <div className="folio-container py-1.5">
           <h2 id="fees-filters-heading" className="sr-only">
             {copy.filters.legend}
           </h2>
-          <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-2">
-            <div className="flex flex-col gap-2 lg:flex-row lg:items-end">
-              <div className="flex min-w-0 flex-col gap-1.5 lg:w-[22rem] lg:shrink-0">
-                <label htmlFor="fees-search" className="text-[0.875rem] font-medium">
+          <form onSubmit={(event) => event.preventDefault()} className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1.5 lg:flex-row lg:items-end">
+              <div className="flex min-w-0 flex-col gap-1 lg:w-[22rem] lg:shrink-0">
+                <label htmlFor="fees-search" className="text-[0.75rem] font-medium leading-none">
                   {copy.filters.search}
                 </label>
                 <input
@@ -197,7 +236,7 @@ export function FeesExplorer() {
                   className={`${archInputClasses} !h-11`}
                 />
               </div>
-              <div className="flex items-center justify-between gap-3 lg:hidden">
+              <div className="flex items-center gap-3 lg:hidden">
                 <button
                   type="button"
                   aria-expanded={filtersOpen}
@@ -211,13 +250,10 @@ export function FeesExplorer() {
                 >
                   {filtersOpen ? copy.filters.hide : copy.filters.show}
                 </button>
-                <p className="text-[0.875rem] font-semibold text-[var(--color-teal)]">
-                  {formatCount(locale, chosen.length, copy.counts.selected)}
-                </p>
               </div>
               <div
                 id="fee-filter-panel"
-                className={`${filtersOpen ? "grid" : "hidden"} min-w-0 flex-1 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid lg:grid-cols-5 lg:items-end`}
+                className={`${filtersOpen ? "grid" : "hidden"} min-w-0 flex-1 grid-cols-1 gap-1.5 sm:grid-cols-2 lg:grid lg:grid-cols-5 lg:items-end`}
               >
                 <FilterSelect
                   id="fees-emirate"
@@ -280,9 +316,6 @@ export function FeesExplorer() {
                 </div>
               </div>
             </div>
-            <p className="hidden text-[0.875rem] font-semibold text-[var(--color-teal)] lg:block">
-              {formatCount(locale, chosen.length, copy.counts.selected)}
-            </p>
           </form>
         </div>
       </section>
@@ -297,9 +330,6 @@ export function FeesExplorer() {
               {copy.filters.groupingNote}
             </p>
             <p className="text-[0.8rem] text-[var(--color-ink-muted)] md:sr-only">{copy.filters.scrollHint}</p>
-            <p id={limitId} aria-live="polite" className={limitNotice ? "text-[0.9rem] font-medium text-[#6b4e12]" : "sr-only"}>
-              {limitNotice ? copy.institution.compareLimit : ""}
-            </p>
           </div>
 
           {groups.length === 0 ? (
@@ -338,6 +368,8 @@ export function FeesExplorer() {
                           scaleMax={scaleMax}
                           sort={sort}
                           selected={selected.includes(row.institution.slug)}
+                          selectionFull={chosen.length >= COMPARISON_LIMIT}
+                          onBlocked={() => setLimitNotice((notice) => notice + 1)}
                           expanded={Boolean(expanded[`${group.basis}:${row.institution.slug}`])}
                           onToggle={() => toggle(row.institution.slug)}
                           onExpand={() =>
@@ -391,11 +423,26 @@ export function FeesExplorer() {
       </section>
 
       {chosen.length > 0 ? (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] text-[var(--color-paper)] lg:ps-[var(--folio-spine-width)]">
+        <div
+          ref={trayRef}
+          className="compare-tray fixed inset-x-0 bottom-0 z-30 border-t-2 border-[var(--color-gold)] bg-[var(--color-teal-dark)] text-[var(--color-paper)] shadow-[0_-16px_32px_-18px_rgba(8,20,18,0.85)] lg:ps-[var(--folio-spine-width)]"
+        >
           <div className="folio-container flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="text-[0.84rem] font-semibold text-[var(--color-mint)]">
                 {formatCount(locale, chosen.length, copy.counts.selected)}
+              </p>
+              {chosen.length === 1 ? (
+                <p id={needTwoId} className="mt-1 text-[0.84rem] text-[var(--color-paper)]">
+                  {copy.compare.needTwo}
+                </p>
+              ) : (
+                <p id={needTwoId} className="sr-only">
+                  {copy.compare.needTwo}
+                </p>
+              )}
+              <p id={limitId} role="status" className={limitNotice > 0 ? "mt-1 text-[0.84rem] font-medium text-[var(--color-gold)]" : "sr-only"}>
+                {limitNotice > 0 ? copy.institution.compareLimit : ""}
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {chosen.map((institution) => {
@@ -406,7 +453,7 @@ export function FeesExplorer() {
                         type="button"
                         onClick={() => toggle(institution.slug)}
                         aria-label={copy.compare.remove.replaceAll("{name}", name)}
-                        className="inline-flex min-h-11 max-w-[16rem] items-center gap-2 border border-[var(--color-rule-dark-strong)] px-3 py-2 text-[0.8rem]"
+                        className="inline-flex min-h-11 min-w-11 max-w-[16rem] items-center gap-2 border border-[var(--color-rule-dark-strong)] px-3 py-2 text-[0.8rem]"
                       >
                         <span className="truncate">{name}</span>
                         <span aria-hidden="true">×</span>
@@ -417,7 +464,7 @@ export function FeesExplorer() {
               </ul>
             </div>
             <div className="flex shrink-0 gap-2">
-              <Button type="button" variant="onDarkSecondary" size="sm" onClick={() => setSelected([])}>
+              <Button type="button" variant="onDarkSecondary" size="sm" className="!h-11" onClick={() => setSelected([])}>
                 {copy.compare.clear}
               </Button>
               <div ref={compareButtonWrapRef}>
@@ -425,8 +472,13 @@ export function FeesExplorer() {
                   type="button"
                   variant="onDarkPrimary"
                   size="sm"
+                  className="!h-11"
                   aria-haspopup="dialog"
-                  onClick={() => setCompareOpen(true)}
+                  aria-describedby={needTwoId}
+                  disabled={chosen.length < 2}
+                  onClick={() => {
+                    if (chosen.length >= 2) setCompareOpen(true);
+                  }}
                 >
                   {copy.compare.action}
                 </Button>
@@ -436,12 +488,11 @@ export function FeesExplorer() {
         </div>
       ) : null}
 
-      {chosen.length > 0 ? <div className="h-36" aria-hidden="true" /> : null}
-
-      {compareOpen ? (
+      {compareOpen && chosen.length >= 2 ? (
         <ComparisonSheet
           open={compareOpen}
           onClose={() => setCompareOpen(false)}
+          onRemove={removeSelected}
           selected={chosen}
           filters={filters}
           sort={sort}
@@ -459,8 +510,10 @@ function InstitutionCard({
   scaleMax,
   sort,
   selected,
+  selectionFull,
   expanded,
   onToggle,
+  onBlocked,
   onExpand,
   limitId,
   locale,
@@ -471,8 +524,10 @@ function InstitutionCard({
   scaleMax: number | null;
   sort: FeeSort;
   selected: boolean;
+  selectionFull: boolean;
   expanded: boolean;
   onToggle: () => void;
+  onBlocked: () => void;
   onExpand: () => void;
   limitId: string;
   locale: Locale;
@@ -480,6 +535,7 @@ function InstitutionCard({
 }) {
   const name = institutionName(row.institution, locale);
   const other = otherInstitutionName(row.institution, locale);
+  const blocked = selectionFull && !selected;
   const inputId = `compare-${basis}-${row.institution.slug}`;
   const panelId = `programmes-${basis}-${row.institution.slug}`;
   const unpublished = basis === "not-published";
@@ -505,31 +561,35 @@ function InstitutionCard({
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="min-w-0 lg:max-w-[24rem]">
-          <label htmlFor={inputId} className="inline-flex min-h-11 items-center gap-2 text-[0.9rem] font-medium">
+          <label
+            htmlFor={inputId}
+            onClick={(event) => {
+              if (!blocked) return;
+              event.preventDefault();
+              onBlocked();
+            }}
+            className={`inline-flex min-h-11 items-center gap-2 py-1 text-[0.9rem] font-medium ${
+              blocked ? "cursor-not-allowed text-[var(--color-ink-muted)]" : ""
+            }`}
+          >
             <input
               id={inputId}
               type="checkbox"
               checked={selected}
+              disabled={blocked}
               onChange={onToggle}
               aria-describedby={limitId}
-              className="h-5 w-5 accent-[var(--color-teal)]"
+              className={`h-5 w-5 accent-[var(--color-teal)] ${blocked ? "cursor-not-allowed opacity-40" : ""}`}
             />
             <span>{copy.institution.compare}</span>
             <span className="sr-only">{name}</span>
           </label>
-          <h4 id={`${inputId}-name`} className="mt-2 text-[1.35rem] font-medium leading-snug">
+          <h4 id={`${inputId}-name`} className="mt-2 text-start text-[1.35rem] font-medium leading-snug">
             <Link href={`/fees/${row.institution.slug}`} className="inline-flex min-h-11 items-center hover:text-[var(--color-teal)]">
               {name}
             </Link>
           </h4>
-          <p
-            lang={locale === "ar" ? "en" : "ar"}
-            dir={locale === "ar" ? "ltr" : "rtl"}
-            className="institution-ar-name mt-1 text-[var(--color-ink-secondary)]"
-            style={{ fontFamily: locale === "ar" ? "var(--font-en-sans)" : undefined }}
-          >
-            {other}
-          </p>
+          <SecondaryInstitutionName name={other} locale={locale} />
           <p className="mt-2 text-[0.84rem] font-semibold text-[var(--color-teal)]">
             {copy.emirates[row.institution.emirate]}
           </p>
@@ -659,7 +719,7 @@ function FilterSelect({
 }) {
   return (
     <div className={`flex flex-col gap-1.5 ${className}`}>
-      <label htmlFor={id} className="text-[0.875rem] font-medium">
+      <label htmlFor={id} className="text-[0.75rem] font-medium leading-none">
         {label}
       </label>
       <div className="relative">
