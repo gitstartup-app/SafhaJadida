@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import type { ArticleSummary } from "@/lib/blog/articles";
 import type { TocItem } from "@/lib/blog/headings";
 import { formatArticleDate, formatReadingTime } from "@/lib/blog/format";
@@ -29,7 +29,7 @@ export function ArticleFrame({
   pair: ArticleSummary | null;
   children: ReactNode;
 }) {
-  const { locale, dict } = useLocale();
+  const { locale, dict, setLocale, registerLocaleRedirect } = useLocale();
   const copy = dict.blog;
   const essay = getDictionary(article.lang).blog;
   const site = locale === "ar" ? SITE_NAME_AR : SITE_NAME;
@@ -48,6 +48,13 @@ export function ArticleFrame({
         ? copy.englishEssayNotice
         : copy.arabicEssayNotice;
   const switchLabel = article.lang === "en" ? essay.readInArabic : essay.readInEnglish;
+
+  useLayoutEffect(() => {
+    return registerLocaleRedirect((next) => {
+      if (!pair || pair.lang !== next) return null;
+      return `/blog/${pair.slug}`;
+    });
+  }, [pair, registerLocaleRedirect]);
 
   return (
     <>
@@ -99,6 +106,7 @@ export function ArticleFrame({
                 href={`/blog/${pair.slug}`}
                 hrefLang={pair.lang}
                 lang={article.lang}
+                onClick={() => setLocale(pair.lang, { redirect: false })}
                 className="inline-flex min-h-11 items-center text-[0.95rem] font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
               >
                 {switchLabel}
@@ -148,7 +156,10 @@ export function ArticleFrame({
                 <li key={item.slug} className="border-b border-[var(--color-rule-light)] py-5">
                   <p className="text-[0.75rem] font-semibold text-[var(--color-teal)]">{copy.language[item.lang]}</p>
                   <h3 className="mt-1 max-w-[32em] text-[1.25rem] font-medium leading-snug">
-                    <Link href={`/blog/${item.slug}`} className="hover:text-[var(--color-teal)]">
+                    <Link
+                      href={`/blog/${item.slug}`}
+                      className="text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] decoration-1 underline-offset-[5px] hover:decoration-[var(--color-teal)]"
+                    >
                       {item.title}
                     </Link>
                   </h3>

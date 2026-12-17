@@ -11,6 +11,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useRouter } from "next/navigation";
 import { getDictionary, type Dictionary, type Locale } from "@/i18n";
 
 export const LOCALE_STORAGE_KEY = "safha-jadida-locale";
@@ -19,8 +20,9 @@ interface LocaleContextValue {
   locale: Locale;
   dir: "ltr" | "rtl";
   dict: Dictionary;
-  setLocale: (next: Locale) => void;
+  setLocale: (next: Locale, options?: { redirect?: boolean }) => void;
   toggleLocale: () => void;
+  registerLocaleRedirect: (handler: (next: Locale) => string | null) => () => void;
 }
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
@@ -92,8 +94,10 @@ function captureAnchorSection(): { id: string; topOffset: number } | null {
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   // Match the server render. Stored Arabic is applied in layout effect, before paint.
+  const router = useRouter();
   const [locale, setLocaleState] = useState<Locale>("en");
   const localeRef = useRef<Locale>("en");
+  const redirectRef = useRef<((next: Locale) => string | null) | null>(null);
 
   useLayoutEffect(() => {
     const stored = readStoredLocale();
@@ -128,14 +132,28 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     };
   }, [locale]);
 
-  const setLocale = useCallback((next: Locale) => {
+  const registerLocaleRedirect = useCallback((handler: (next: Locale) => string | null) => {
+    redirectRef.current = handler;
+    return () => {
+      if (redirectRef.current === handler) redirectRef.current = null;
+    };
+  }, []);
+
+  const setLocale = useCallback((next: Locale, options?: { redirect?: boolean }) => {
     if (next === localeRef.current) return;
     const anchor = captureAnchorSection();
     localeRef.current = next;
     applyDocumentLocale(next, true);
     setLocaleState(next);
 
-    if (anchor) {
+    const href = options?.redirect === false ? null : redirectRef.current?.(next) ?? null;
+    if (href) {
+      const path = window.location.pathname.replace(/\/$/, "") || "/";
+      const target = href.replace(/\/$/, "") || "/";
+      if (path !== target) router.push(href);
+    }
+
+    if (anchor && !href) {
       window.requestAnimationFrame(() => {
         window.requestAnimationFrame(() => {
           const target = document.getElementById(anchor.id);
@@ -148,7 +166,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
         });
       });
     }
-  }, []);
+  }, [router]);
 
   const toggleLocale = useCallback(() => {
     setLocale(localeRef.current === "en" ? "ar" : "en");
@@ -161,8 +179,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
       dict: getDictionary(locale),
       setLocale,
       toggleLocale,
+      registerLocaleRedirect,
     }),
-    [locale, setLocale, toggleLocale]
+    [locale, setLocale, toggleLocale, registerLocaleRedirect]
   );
 
   return (
