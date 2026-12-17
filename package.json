@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "gray-matter": "^4.0.3",
     "next": "^15.3.4",
     "next-mdx-remote": "^6.0.0",

@@ -181,6 +181,64 @@ Lead delivery needs the Node.js route. Deploy on Vercel (or another Node host th
 
 On Vercel, add the environment variables from `.env.example`, then redeploy so the new values are included in the build.
 
+## Vercel Web Analytics and Speed Insights
+
+The site uses Vercel’s own visitors and performance measurements. There is no cookie banner, Google Analytics, Meta Pixel, advertising tag, or custom event. Form contents and lead details are not sent as analytics events.
+
+### What the code does
+
+`@vercel/analytics` (`^2.0.1`) and `@vercel/speed-insights` (`^2.1.1`) are dependencies. The root layout, `src/app/layout.tsx`, renders each component once, after `LocaleProvider`:
+
+```tsx
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+
+<Analytics />
+<SpeedInsights />
+```
+
+They sit outside the language provider, so switching English and Arabic does not remount them. Page views are recorded automatically, including `/`, `/fees`, `/fees/[slug]`, `/blog`, and `/blog/[slug]`. No custom events are defined.
+
+Installing these packages and deploying does not, by itself, mean the Vercel project is collecting data. Enable each product in the dashboard after the deployment that contains this layout.
+
+### Enable Web Analytics
+
+1. Open the [Vercel dashboard](https://vercel.com/dashboard) and select the Safha Jadida project.
+2. Open the **Analytics** tab.
+3. Enable **Web Analytics**.
+4. Redeploy if the dashboard asks for a deployment that includes `@vercel/analytics`. The root layout already renders `<Analytics />`.
+
+After events arrive, the Analytics tab shows visitors, page views, top pages, referrers, countries, and devices for the reporting window on the current plan. Use the page filter to read `/fees`, a single institution URL, `/blog`, and a single essay. This implementation does not send custom events, so button clicks and form submissions do not appear as separate events.
+
+### Enable Speed Insights
+
+1. In the same project, open **Speed Insights**.
+2. Enable Speed Insights for the project.
+3. Confirm the deployment includes `@vercel/speed-insights`. The root layout already renders `<SpeedInsights />`.
+
+The included Speed Insights tier reports a Real Experience Score and route-level counts. It does not open the full Core Web Vitals breakdown. Largest Contentful Paint, Interaction to Next Paint, Cumulative Layout Shift, and the other individual vitals are part of **Speed Insights Plus**, a paid add-on. Do not enable Plus, Web Analytics Plus, or any other paid add-on without an explicit decision to pay for it.
+
+### Plan and usage
+
+Check the project’s current plan before enabling either product. Figures below are from Vercel’s pricing docs as of December 2026 ([Web Analytics](https://vercel.com/docs/analytics/limits-and-pricing), [Speed Insights](https://vercel.com/docs/speed-insights/limits-and-pricing)). Confirm them in the dashboard, because Vercel can change allowances.
+
+- **Hobby — Web Analytics:** 50,000 events per month, included, shared across projects on the account. One event is one automatic page view. Extra events cannot be purchased. After the monthly limit and a short grace period, collection pauses. The site keeps serving. The reporting window is one month. Custom events and UTM breakdowns are not included.
+- **Pro — Web Analytics:** no included events. Collected events are billed at $0.03 per 1,000, which can draw on the plan’s usage credit. Web Analytics Plus is a separate paid add-on. Do not add it for this launch.
+- **Speed Insights, included tier:** free on Hobby and Pro, with 10,000 events over a rolling 30 days, shared across the team. Collection pauses at the limit. There is no overage charge on this tier. The site keeps serving.
+- **Speed Insights Plus:** $10 per project per month on Pro, plus $0.65 per 10,000 events, and it is the tier that exposes LCP, INP, and CLS. Leave it off unless that spend is approved.
+
+Do not upgrade the Vercel plan as part of this change. The included page-view allowance is enough for the current stage.
+
+### Confirm it is collecting
+
+Wait until a production deployment with this layout is live, and until both products are enabled in the dashboard. Then:
+
+1. Open the production site in a browser and visit `/`, `/fees`, and one essay.
+2. In the project’s **Analytics** tab, confirm a page view for those paths. Local `next dev` does not show production traffic.
+3. In **Speed Insights**, confirm the project is receiving data points. On the included tier, expect the Real Experience Score rather than a full LCP / INP / CLS report.
+
+Until those dashboard checks succeed, treat collection as not yet verified.
+
 ## Language URLs
 
 English and Arabic use the same URL. The `EN | عربي` control switches copy in the browser and stores the choice in `localStorage`. The server renders English first.
