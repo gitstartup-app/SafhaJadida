@@ -1,0 +1,163 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import type { ArticleSummary } from "@/lib/blog/articles";
+import type { TocItem } from "@/lib/blog/headings";
+import { formatArticleDate, formatReadingTime } from "@/lib/blog/format";
+import { buildShareLinks } from "@/lib/blog/share";
+import { getDictionary } from "@/i18n";
+import { TableOfContents } from "@/components/blog/TableOfContents";
+import { usePageMeta } from "@/components/fees/usePageMeta";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { Button } from "@/components/ui/Button";
+import { useLocale } from "@/context/LocaleContext";
+import { SITE_NAME, SITE_NAME_AR } from "@/lib/site";
+
+export function ArticleFrame({
+  article,
+  canonicalUrl,
+  toc,
+  related,
+  children,
+}: {
+  article: ArticleSummary;
+  canonicalUrl: string;
+  toc: TocItem[];
+  related: ArticleSummary[];
+  children: ReactNode;
+}) {
+  const { locale, dict } = useLocale();
+  const copy = dict.blog;
+  const essay = getDictionary(article.lang).blog;
+  const site = locale === "ar" ? SITE_NAME_AR : SITE_NAME;
+  usePageMeta(`${article.title} | ${site}`, article.description);
+
+  const shares = buildShareLinks(canonicalUrl, article.title);
+  const shareItems = [
+    { href: shares.linkedin, label: copy.shareLinkedIn },
+    { href: shares.x, label: copy.shareX },
+    { href: shares.whatsapp, label: copy.shareWhatsApp },
+  ];
+  const notice =
+    locale === article.lang ? null : article.lang === "en" ? copy.englishEssayNotice : copy.arabicEssayNotice;
+
+  return (
+    <>
+      <div id="top" className="folio-container py-10 sm:py-14">
+        <Breadcrumbs
+          label={copy.crumbsLabel}
+          items={[
+            { name: copy.crumbHome, href: "/" },
+            { name: copy.crumbBlog, href: "/blog" },
+            { name: article.title },
+          ]}
+        />
+
+        <header lang={article.lang} dir={article.lang === "ar" ? "rtl" : "ltr"} className="mt-8 max-w-[44rem]">
+          <p className="type-micro text-[var(--color-teal)]">{essay.language[article.lang]}</p>
+          <h1 lang={article.lang} className="essay-title type-display-lg mt-3 text-balance">
+            {article.title}
+          </h1>
+          <p className="type-lead mt-4 text-[var(--color-ink-secondary)]">{article.description}</p>
+          <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--color-rule-light)] pt-4 text-[0.875rem]">
+            <span>
+              <span className="type-micro text-[var(--color-gold)]">{essay.published}</span>{" "}
+              <time dateTime={article.date}>{formatArticleDate(article.date, article.lang)}</time>
+            </span>
+            <span aria-hidden="true" className="text-[var(--color-gold)]">
+              ·
+            </span>
+            <span>{formatReadingTime(essay.readingTime, article.readingMinutes)}</span>
+            <span aria-hidden="true" className="text-[var(--color-gold)]">
+              ·
+            </span>
+            <span>{article.author}</span>
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {article.tags.map((tag) => (
+              <li key={tag}>
+                <Link
+                  href={`/blog?tag=${encodeURIComponent(tag)}`}
+                  className="inline-flex border border-[var(--color-rule-strong)] px-2 py-1 text-[0.75rem] font-semibold text-[var(--color-teal)]"
+                >
+                  {tag}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </header>
+
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem]" role="group" aria-label={copy.share}>
+          <p className="type-micro text-[var(--color-gold)]">{copy.share}</p>
+          {shareItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
+            >
+              {item.label}
+              <span className="sr-only"> ({copy.newTab})</span>
+            </a>
+          ))}
+        </div>
+
+        {notice ? (
+          <p className="mt-6 max-w-[42rem] border-s-2 border-[var(--color-gold)] ps-4 text-[0.98rem] leading-relaxed">
+            {notice}
+          </p>
+        ) : null}
+
+        <div className={`mt-10 grid gap-10 ${toc.length > 0 ? "lg:grid-cols-12" : ""}`}>
+          {toc.length > 0 ? (
+            <div className="lg:col-span-3">
+              <TableOfContents items={toc} label={copy.toc} lang={article.lang} />
+            </div>
+          ) : null}
+          <div className={toc.length > 0 ? "lg:col-span-8 lg:col-start-5" : "max-w-[44rem]"}>{children}</div>
+        </div>
+
+        {related.length > 0 ? (
+          <section aria-labelledby="related-essays" className="mt-16 border-t border-[var(--color-rule-strong)] pt-8">
+            <h2 id="related-essays" className="type-micro text-[var(--color-gold)]">
+              {copy.related}
+            </h2>
+            <ul className="mt-4">
+              {related.map((item) => (
+                <li key={item.slug} className="border-b border-[var(--color-rule-light)] py-5">
+                  <p className="text-[0.75rem] font-semibold text-[var(--color-teal)]">{copy.language[item.lang]}</p>
+                  <h3 className="mt-1 max-w-[32em] text-[1.25rem] font-medium leading-snug">
+                    <Link href={`/blog/${item.slug}`} className="hover:text-[var(--color-teal)]">
+                      {item.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 max-w-[48rem] text-[0.95rem] leading-relaxed text-[var(--color-ink-secondary)]">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </div>
+
+      <section aria-labelledby="audit-cta" className="bg-[var(--color-teal-dark)] text-[var(--color-paper)]">
+        <div className="folio-container py-14 sm:py-16">
+          <div className="max-w-[36rem] border-s-2 border-[var(--color-gold)] ps-5">
+            <h2 id="audit-cta" className="text-[1.7rem] font-medium leading-snug text-balance">
+              {copy.ctaHeading}
+            </h2>
+            <p className="mt-4 text-[1.02rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">{copy.ctaBody}</p>
+            <div className="mt-6">
+              <Button href="/#top" variant="onDarkPrimary" withArrow>
+                {copy.ctaLabel}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

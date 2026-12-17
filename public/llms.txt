@@ -1,29 +1,43 @@
-# Safha Jadida (صفحة جديدة)
+# Safha Jadida — صفحة جديدة
 
-> Safha Jadida ("A New Page") renews websites for universities, colleges, and schools across the Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman) to be fast, bilingual (Arabic & English), AI-search ready, and built for admissions conversion — without disrupting campus IT operations or losing Google rankings.
+> Website renewal and digital transformation for educational institutions in the Gulf.
 
-## Who We Serve
-- University Presidents, Provosts, and Vice Chancellors
-- Admissions & Enrollment Directors
-- Institutional Marketing & Communications Directors
-- Digital Transformation Managers & CIOs / IT Teams
+## Brand identity
 
-## Core Capabilities
-- **Website Performance Optimization:** Reducing bloated legacy pages (e.g. ~11 MB) to sub-second mobile load times (< 1.0s LCP).
-- **Admissions-Focused UX & Conversion:** Surfacing application deadlines, merit scholarship tiers, accredited programme discovery, and friction-free application paths.
-- **Arabic & English Experience Parity:** Native RTL/LTR design parity, authoritative bilingual typography (Public Sans + Newsreader for English; Amiri + IBM Plex Sans Arabic for Arabic), and synchronized degree catalogues across both languages.
-- **AI-Search Readiness:** Clean semantic HTML, verified JSON-LD structured data, hreflang governance, and `llms.txt` documentation so ChatGPT, Perplexity, and Google AI Overviews cite accurate institutional facts.
-- **Zero-Disruption Migration:** Parallel staging build, complete 301 redirect mapping to preserve organic Google rankings, and isolated DNS/edge cutover keeping LMS, ERP, SIS, and email completely untouched.
-- **Ongoing Stewardship:** Seasonal admissions cycle updates, Core Web Vitals monitoring, and continuous bilingual parity checks.
+Safha Jadida (صفحة جديدة) renews websites for universities, colleges, and schools across the Gulf. The work covers speed, bilingual Arabic and English presentation, admissions clarity, and pages that are easier for people and machines to read.
 
-## Engagement Plans & Pricing (AED)
-- **Free Instant Audit — AED 0:** Executive diagnostic baseline across mobile speed, admissions UX, Arabic/English parity, and AI-search readiness.
-- **Homepage Transformation Preview — AED 499 (Recommended First Step):** Bespoke interactive renewal of your institution's actual homepage delivered in 5 business days (100% credited toward a Website Renewal Sprint).
-- **Website Renewal Sprint — From AED 15,000:** Complete institutional website renewal delivered in 3–4 weeks with zero-disruption cutover, 301 redirect mapping, Arabic & English parity, AI-ready structure, and end-to-end form testing.
-- **Care Plan — AED 999 / month:** Ongoing seasonal admissions updates, monthly speed & Core Web Vitals checks, continuous bilingual parity verification, and quarterly AI-search schema refreshes.
+Publishing this file does not mean an AI product will cite the site.
 
-## Four-Stage Process
-1. **Audit (48 Hours):** Benchmark live performance, admissions friction, bilingual consistency, and AI-search readiness.
-2. **Preview (5 Business Days):** Deliver a bespoke interactive Homepage Transformation Preview for leadership sign-off.
-3. **Renewal Sprint (3–4 Weeks):** Parallel build, full 301 redirect mapping, end-to-end form QA, and zero-downtime DNS cutover.
-4. **Care Plan (Ongoing):** Keep deadlines, scholarships, speed, and AI readiness continuously sharp across every intake.
+## Target audience
+
+- Universities
+- Colleges
+- Schools
+- Admissions teams
+- Marketing teams
+- Digital transformation leaders
+
+## Services and pricing
+
+- Free website audit — AED 0
+- Homepage transformation preview — AED 499
+- Website renewal sprint — from AED 15,000
+- Care plan — AED 999/month
+
+Prices are in AED. A published price is not a custom proposal.
+
+## Important pages
+
+- Homepage: https://www.safhajadida.com/
+- Tuition fee comparison: https://www.safhajadida.com/fees
+- Blog: https://www.safhajadida.com/blog
+- English RSS: https://www.safhajadida.com/blog/rss.xml
+- Arabic RSS: https://www.safhajadida.com/blog/rss-ar.xml
+
+English and Arabic currently share each page URL and switch in the browser. There are no separate language URLs. The Arabic RSS lists published Arabic essays only. It stays empty until an Arabic essay is published. It does not repeat the English essays.
+
+Tuition figures on /fees are copied from each institution's own website, with a source link and a verification date. They can change. Safha Jadida is not those institutions.
+
+## Contact
+
+hello@safhajadida.com

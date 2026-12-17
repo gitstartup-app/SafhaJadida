@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
@@ -12,6 +14,8 @@ interface HeaderProps {
 
 export function Header({ onFocusAudit }: HeaderProps) {
   const { locale, setLocale, dict } = useLocale();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -32,7 +36,11 @@ export function Header({ onFocusAudit }: HeaderProps) {
 
   const handleAuditClick = () => {
     setMobileOpen(false);
-    onFocusAudit();
+    if (onHome) {
+      onFocusAudit();
+      return;
+    }
+    window.location.assign("/#top");
   };
 
   return (
@@ -43,9 +51,9 @@ export function Header({ onFocusAudit }: HeaderProps) {
           : "border-[var(--color-rule-light)]"
       }`}
     >
-      <div className="folio-container flex h-full items-center justify-between gap-4">
+      <div className="folio-container flex h-full items-center justify-between gap-2 sm:gap-4">
         <a
-          href="#top"
+          href={onHome ? "#top" : "/"}
           className="inline-flex items-center focus-visible:outline-offset-4"
           aria-label={`${dict.brand.nameEn} — ${dict.brand.nameAr}`}
         >
@@ -55,15 +63,15 @@ export function Header({ onFocusAudit }: HeaderProps) {
         {/* Desktop Editorial Navigation */}
         <nav
           aria-label={dict.nav.primaryNavLabel}
-          className="hidden items-center gap-3.5 xl:gap-7 lg:flex"
+          className="hidden shrink-0 items-center gap-4 xl:flex xl:gap-5 2xl:gap-7"
         >
           {dict.nav.items.map((item) => (
             <a
               key={item.id}
-              href={`#${item.id}`}
-              className="editorial-link text-[0.8125rem] xl:text-[0.875rem] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)] transition-colors"
+              href={onHome ? `#${item.id}` : `/#${item.id}`}
+              className="editorial-link whitespace-nowrap text-[0.8125rem] font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-ink)] xl:text-[0.875rem]"
             >
-              <span className="tabular-nums-strict hidden xl:inline text-[0.6875rem] text-[var(--color-gold)] font-semibold">
+              <span className="tabular-nums-strict hidden text-[0.6875rem] font-semibold text-[var(--color-gold)] 2xl:inline">
                 {item.folio}
               </span>
               <span>{item.label}</span>
@@ -72,7 +80,29 @@ export function Header({ onFocusAudit }: HeaderProps) {
         </nav>
 
         {/* Language Toggle & Primary CTA */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <Link
+            href="/fees"
+            aria-current={pathname.startsWith("/fees") ? "page" : undefined}
+            className={`hidden whitespace-nowrap text-[0.8125rem] font-medium underline decoration-[var(--color-rule-strong)] underline-offset-4 md:inline-flex ${
+              pathname.startsWith("/fees")
+                ? "text-[var(--color-teal)]"
+                : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+            }`}
+          >
+            {dict.fees.navShort}
+          </Link>
+          <Link
+            href="/blog"
+            aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+            className={`hidden whitespace-nowrap text-[0.8125rem] font-medium underline decoration-[var(--color-rule-strong)] underline-offset-4 md:inline-flex ${
+              pathname.startsWith("/blog")
+                ? "text-[var(--color-teal)]"
+                : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
+            }`}
+          >
+            {dict.blog.navShort}
+          </Link>
           <div
             dir="ltr"
             role="group"
@@ -128,7 +158,7 @@ export function Header({ onFocusAudit }: HeaderProps) {
             aria-label={
               mobileOpen ? dict.nav.menuCloseLabel : dict.nav.menuOpenLabel
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-teal-tint)] lg:hidden cursor-pointer"
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-teal-tint)] xl:hidden"
           >
             {mobileOpen ? <CloseCross /> : <MenuLines />}
           </button>
@@ -145,10 +175,26 @@ export function Header({ onFocusAudit }: HeaderProps) {
             aria-label={dict.nav.mobileNavLabel}
             className="folio-container flex flex-col py-4"
           >
+            <Link
+              href="/fees"
+              onClick={() => setMobileOpen(false)}
+              aria-current={pathname.startsWith("/fees") ? "page" : undefined}
+              className="flex items-center justify-between border-b border-[var(--color-rule-light)] py-3.5 text-[1rem] font-medium text-[var(--color-ink)]"
+            >
+              <span>{dict.fees.navLabel}</span>
+            </Link>
+            <Link
+              href="/blog"
+              onClick={() => setMobileOpen(false)}
+              aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+              className="flex items-center justify-between border-b border-[var(--color-rule-light)] py-3.5 text-[1rem] font-medium text-[var(--color-ink)]"
+            >
+              <span>{dict.blog.navLabel}</span>
+            </Link>
             {dict.nav.items.map((item) => (
               <a
                 key={item.id}
-                href={`#${item.id}`}
+                href={onHome ? `#${item.id}` : `/#${item.id}`}
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-between border-b border-[var(--color-rule-light)] py-3.5 text-[1rem] font-medium text-[var(--color-ink)]"
               >

@@ -37,19 +37,27 @@ function readStoredLocale(): Locale {
   return docLang === "ar" ? "ar" : "en";
 }
 
+function isHomePath(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname.replace(/\/$/, "") || "/";
+  return path === "/";
+}
+
 function applyDocumentLocale(next: Locale, persist: boolean) {
   if (typeof document === "undefined") return;
   const html = document.documentElement;
   html.lang = next;
   html.dir = next === "ar" ? "rtl" : "ltr";
 
-  const nextDict = getDictionary(next);
-  document.title = nextDict.meta.title;
-  const metaDesc = document.querySelector<HTMLMetaElement>(
-    'meta[name="description"]'
-  );
-  if (metaDesc) {
-    metaDesc.content = nextDict.meta.description;
+  if (isHomePath()) {
+    const nextDict = getDictionary(next);
+    document.title = nextDict.meta.title;
+    const metaDesc = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]'
+    );
+    if (metaDesc) {
+      metaDesc.content = nextDict.meta.description;
+    }
   }
 
   if (!persist) return;
@@ -101,6 +109,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const apply = () => {
       document.documentElement.lang = active;
       document.documentElement.dir = active === "ar" ? "rtl" : "ltr";
+      if (!isHomePath()) return;
       if (document.title !== title) document.title = title;
     };
     apply();

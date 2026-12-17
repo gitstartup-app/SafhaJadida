@@ -6,7 +6,10 @@ import {
   Public_Sans,
 } from "next/font/google";
 import type { ReactNode } from "react";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
+import { siteJsonLd } from "@/lib/seo/site";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -38,8 +41,6 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
   display: "swap",
 });
 
-const SITE_URL = "https://safhajadida.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -63,16 +64,13 @@ export const metadata: Metadata = {
   creator: "Safha Jadida",
   publisher: "Safha Jadida",
   alternates: {
+    // English and Arabic share this URL and switch in the browser.
+    // Do not add hreflang until each language has its own URL.
     canonical: "/",
-    languages: {
-      "en-AE": "/",
-      "ar-AE": "/",
-    },
   },
   openGraph: {
     type: "website",
     locale: "en_AE",
-    alternateLocale: ["ar_AE", "ar_SA"],
     url: SITE_URL,
     siteName: "Safha Jadida (صفحة جديدة)",
     title: "Safha Jadida — Turn Your Website Visitors Into Enrolled Students",
@@ -97,68 +95,6 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: "Safha Jadida",
-      alternateName: "صفحة جديدة",
-      url: SITE_URL,
-      description:
-        "Digital transformation and website renewal practice helping universities, colleges, and schools across the Gulf build fast, bilingual (Arabic & English), AI-ready admissions experiences without disrupting operations.",
-      areaServed: [
-        { "@type": "Country", name: "United Arab Emirates" },
-        { "@type": "Country", name: "Saudi Arabia" },
-        { "@type": "Country", name: "Qatar" },
-        { "@type": "Country", name: "Kuwait" },
-        { "@type": "Country", name: "Bahrain" },
-        { "@type": "Country", name: "Oman" },
-      ],
-      knowsLanguage: ["en", "ar"],
-    },
-    {
-      "@type": "ProfessionalService",
-      "@id": `${SITE_URL}/#service`,
-      name: "Safha Jadida — Education Website Renewal",
-      provider: { "@id": `${SITE_URL}/#organization` },
-      serviceType: "Higher Education & School Website Digital Transformation",
-      areaServed: "GCC / Gulf Region",
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Safha Jadida Engagement Plans",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            name: "Free Instant Audit",
-            price: "0",
-            priceCurrency: "AED",
-          },
-          {
-            "@type": "Offer",
-            name: "Homepage Transformation Preview",
-            price: "499",
-            priceCurrency: "AED",
-          },
-          {
-            "@type": "Offer",
-            name: "Website Renewal Sprint",
-            price: "15000",
-            priceCurrency: "AED",
-          },
-          {
-            "@type": "Offer",
-            name: "Care Plan",
-            price: "999",
-            priceCurrency: "AED",
-          },
-        ],
-      },
-    },
-  ],
-};
-
 const localeInitScript = `
 (function(){
   try {
@@ -167,14 +103,17 @@ const localeInitScript = `
       en: "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
       ar: "صفحة جديدة | تجديد مواقع الجامعات والمدارس في الخليج"
     };
+    var path = window.location.pathname;
+    if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
+    var isHome = path === "/" || path === "";
     if (saved === "ar") {
       document.documentElement.lang = "ar";
       document.documentElement.dir = "rtl";
-      document.title = titles.ar;
+      if (isHome) document.title = titles.ar;
     } else if (saved === "en") {
       document.documentElement.lang = "en";
       document.documentElement.dir = "ltr";
-      document.title = titles.en;
+      if (isHome) document.title = titles.en;
     }
   } catch (e) {}
 })();
@@ -196,12 +135,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             __html: localeInitScript,
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={siteJsonLd()} />
       </head>
       <body>
         <LocaleProvider>{children}</LocaleProvider>

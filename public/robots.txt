@@ -1,6 +1,0 @@
-# Safha Jadida (صفحة جديدة) — Crawler Governance
-User-agent: *
-Allow: /
-
-# AI Search & LLM Documentation Index
-# See: /llms.txt

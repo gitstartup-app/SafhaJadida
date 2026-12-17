@@ -96,7 +96,7 @@ export function BrandMark({
       <span className="flex items-baseline gap-2 sm:gap-2.5 leading-none whitespace-nowrap rtl:flex-row-reverse">
         <span
           dir="ltr"
-          className={`font-semibold tracking-[-0.02em] ${primaryText} rtl:font-medium rtl:opacity-85 rtl:hidden min-[380px]:rtl:inline`}
+          className={`font-semibold tracking-[-0.02em] ${primaryText} rtl:font-medium rtl:opacity-85 rtl:hidden ${compact ? "sm:rtl:inline" : "min-[380px]:rtl:inline"}`}
           style={{
             fontFamily: "var(--font-en-sans)",
             fontSize: compact ? "0.9rem" : "1rem",
@@ -106,7 +106,7 @@ export function BrandMark({
         </span>
         <span
           aria-hidden="true"
-          className={`hidden min-[380px]:inline-block h-3.5 w-[1px] self-center ${
+          className={`hidden h-3.5 w-[1px] self-center ${compact ? "sm:inline-block" : "min-[380px]:inline-block"} ${
             isDark
               ? "bg-[var(--color-rule-dark-strong)]"
               : "bg-[var(--color-rule-strong)]"
@@ -117,7 +117,7 @@ export function BrandMark({
           dir="rtl"
           className={`font-bold ${secondaryText} rtl:text-[var(--color-ink)] ${
             isDark ? "rtl:text-[var(--color-paper)]" : ""
-          } ltr:hidden min-[380px]:ltr:inline`}
+          } ltr:hidden ${compact ? "sm:ltr:inline" : "min-[380px]:ltr:inline"}`}
           style={{
             fontFamily: "var(--font-ar-display)",
             fontSize: compact ? "1.08rem" : "1.2rem",

@@ -24,6 +24,8 @@ interface ContactSectionProps {
   selectedPlan: PlanId;
   onPlanChange: (plan: PlanId) => void;
   prefilledUrl?: string;
+  prefilledInstitution?: string;
+  prefilledMessage?: string;
 }
 
 interface FormErrors {
@@ -46,6 +48,8 @@ export function ContactSection({
   selectedPlan,
   onPlanChange,
   prefilledUrl = "",
+  prefilledInstitution = "",
+  prefilledMessage = "",
 }: ContactSectionProps) {
   const { locale, dict } = useLocale();
   const [name, setName] = useState("");
@@ -58,12 +62,26 @@ export function ContactSection({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const lockRef = useRef(createSubmissionLock());
+  const institutionSeeded = useRef(false);
+  const messageSeeded = useRef(false);
 
   useEffect(() => {
     if (prefilledUrl && !websiteUrl) {
       setWebsiteUrl(prefilledUrl);
     }
   }, [prefilledUrl, websiteUrl]);
+
+  useEffect(() => {
+    if (institutionSeeded.current || !prefilledInstitution) return;
+    institutionSeeded.current = true;
+    setInstitution(prefilledInstitution);
+  }, [prefilledInstitution]);
+
+  useEffect(() => {
+    if (messageSeeded.current || !prefilledMessage) return;
+    messageSeeded.current = true;
+    setMessage(prefilledMessage);
+  }, [prefilledMessage]);
 
   const validateForm = (): FormErrors => {
     const nextErrors: FormErrors = {};

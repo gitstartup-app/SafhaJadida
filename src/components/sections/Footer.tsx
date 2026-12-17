@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/context/LocaleContext";
 import { BrandMark } from "@/components/ui/BrandMark";
 import {
@@ -17,6 +19,8 @@ const socialIcons = {
 
 export function Footer() {
   const { locale, setLocale, dict } = useLocale();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
 
   return (
     <footer
@@ -112,10 +116,34 @@ export function Footer() {
               {dict.footer.navigationHeading}
             </p>
             <ul className="mt-4 flex flex-col gap-2.5 text-[0.9rem]">
+              <li>
+                <Link
+                  href="/fees"
+                  className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                  aria-current={pathname.startsWith("/fees") ? "page" : undefined}
+                >
+                  <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
+                    FI
+                  </span>
+                  <span>{dict.fees.navLabel}</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/blog"
+                  className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                  aria-current={pathname.startsWith("/blog") ? "page" : undefined}
+                >
+                  <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
+                    ED
+                  </span>
+                  <span>{dict.blog.navLabel}</span>
+                </Link>
+              </li>
               {dict.nav.items.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={onHome ? `#${item.id}` : `/#${item.id}`}
                     className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
                   >
                     <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
@@ -161,13 +189,21 @@ export function Footer() {
         {/* Bottom Copyright & Return Rule */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-6 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
           <p>{dict.footer.copyright}</p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-2 font-medium text-[var(--color-mint)] hover:text-[var(--color-paper)] transition-colors"
-          >
-            <span>{dict.footer.backToTop}</span>
-            <ArrowUp size={14} />
-          </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href="/sitemap.xml"
+              className="font-medium text-[var(--color-mint)] hover:text-[var(--color-paper)]"
+            >
+              {dict.footer.sitemapLabel}
+            </a>
+            <a
+              href="#top"
+              className="inline-flex items-center gap-2 font-medium text-[var(--color-mint)] hover:text-[var(--color-paper)] transition-colors"
+            >
+              <span>{dict.footer.backToTop}</span>
+              <ArrowUp size={14} />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

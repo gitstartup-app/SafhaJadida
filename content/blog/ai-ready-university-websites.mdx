@@ -1,0 +1,96 @@
+---
+title: "AI-ready university websites: what ChatGPT and Perplexity need to cite you"
+description: "How a university can make its site easier for people and for AI search tools to read — including structured data, llms.txt, and crawler access — without promising a citation."
+date: "2026-12-17"
+author: "Safha Jadida"
+tags:
+  - AI Search
+  - Structured Data
+  - University Websites
+lang: "en"
+slug: "ai-ready-university-websites"
+published: true
+faqs:
+  - question: "If we publish llms.txt, will ChatGPT or Perplexity cite us?"
+    answer: >
+      No. The file makes a short, maintained description available. It does
+      not control what any AI product says, and publishing it is not a
+      ranking or a citation. Some tools may never request the file.
+  - question: "Should a university block AI crawlers?"
+    answer: >
+      That is a policy choice, not a technical requirement. A robots.txt
+      rule is a request to crawlers that honour it. Allowing a named crawler
+      does not mean you will be quoted. Blocking one does not control every
+      product, because not every tool documents a crawler or treats robots.txt
+      the same way.
+  - question: "Is structured data enough on its own?"
+    answer: >
+      No. Structured data should repeat facts that a person can see on the
+      page. A clear programme page, matching Arabic and English, and a
+      readable mobile page matter whether or not a model cites you. Markup
+      for a fee or a deadline that the page does not show is a bad source.
+---
+
+ChatGPT, Perplexity, and other answer tools respond with passages they can retrieve and are willing to trust. A university does not control that choice. It does control whether its own site states the programme, the fee basis, the deadline, and the language of the page clearly enough that a careful reader is less likely to invent the rest.
+
+Nothing here guarantees a citation or a ranking. These practices make a site easier to read and to quote accurately. They are also ordinary good practice for students. Do not budget for an AI mention.
+
+## Structured data that matches the page
+
+Structured data, usually JSON-LD, is a machine-readable copy of facts the page already shows: the institution's name, a programme, a fee, a deadline, or a question a visitor can see. It helps a crawler connect a sentence to a thing. It does not create a fact the page forgot to write.
+
+If you removed the JSON-LD, a person should still see the same claims. Markup that names a scholarship, a ranking, or a fee the HTML does not show should be deleted, or the sentence should be added. Disagreeing copies are worse than no markup, because a tool may quote either one.
+
+Use a type that fits. An organization is not a course, and a course page is not every fee on campus. FAQ markup belongs only with questions and answers that are visible. Do not add questions that exist only inside the script.
+
+## One programme, one page
+
+Give each programme its own page. State the name, the level, the campus, the language of instruction, how to apply, and where the fee and deadline live.
+
+If the official fee is a PDF, say the figure in HTML and link the file. An empty page with a download gives neither a student nor a crawler a sentence they can check. Abu Dhabi and Dubai universities already publish fees per credit hour, per year, or for the whole programme. Those shapes are explained in [how to compare university tuition fees](/blog/compare-university-tuition-fees-abu-dhabi-dubai), and the rows are on the [tuition register](/fees). A page that quotes a number should say which shape it is.
+
+## Text a crawler can actually read
+
+Put deadlines, fees, and requirements in HTML, not only inside an image. Give images a text alternative. Do not lock the only copy of an entry requirement inside a control that never appears in the page source.
+
+Links should work without a private script, and the language of the page should be declared. CSS, JavaScript, and images need to stay available. A robots file that blocks the files required to render the page does not make the site cleaner. It makes the site look broken to anything that obeys the block.
+
+## llms.txt, and the limit of the file
+
+An `llms.txt` file, by convention at `/llms.txt`, describes a site in short sections: who it is, whom it serves, and which URLs matter. Safha Jadida publishes one at [llms.txt](/llms.txt). It is a text file in the project, so it is easy to keep current.
+
+The file is a summary. It is not a submission to ChatGPT or Perplexity, and publishing it does not mean either product will fetch it or cite it. A stale file that contradicts the website is a new source of error. Update it when fees, programmes, or the contact address change. If you will not maintain it, do not publish a placeholder.
+
+## Robots.txt is a request, not a promise
+
+`robots.txt` tells cooperating crawlers which paths they may request. Named crawlers such as Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended can be allowed or refused. Allowing one means it may fetch the page. It does not mean the product will quote you. Refusing one is a request to tools that respect the file, not a switch that removes the site from every model.
+
+Safha Jadida's [robots.txt](/robots.txt) allows those crawlers and does not block CSS, JavaScript, or images. That is a choice for this site. A university may choose differently where student records or draft pages are involved. Write the choice down. Do not describe it later as a guarantee of inclusion or of privacy.
+
+## Arabic and English have to agree
+
+An anonymized audit of one UAE university website found that the Arabic and English programme counts did not agree. That is a single site, not a regional statistic. It is still the failure to look for. If the two languages give different deadlines, fees, or programme lists, a family cannot tell which page is current, and a model may quote the wrong one with confidence.
+
+Parity is an editorial process: one set of facts, two languages, the same numbers. A programme added in English and left out of Arabic is a contradiction, not a translation backlog. The mobile side of that mismatch is described in [why applicants are lost on a phone](/blog/why-gulf-universities-lose-applicants-on-mobile).
+
+## Fees, requirements, and deadlines in sentences
+
+A sentence such as "applications close on 15 August 2026 for the September intake" is easier to quote accurately than a banner with no year. That date is an illustration of the form, not a deadline taken from a campus. A fee sentence should include the basis and the VAT treatment: per credit hour or per year, included, excluded, or not stated. Link the institution's own page and say when you checked the figure.
+
+The tuition register does this for the Abu Dhabi and Dubai institutions it lists, and it says Safha Jadida is not those universities. A university's own site should be stricter. The fee, the entry requirements, and the deadline should live on a page the university controls, in both languages, with a visible date.
+
+## Performance is part of being readable
+
+The same anonymized audit measured mobile performance at 37 out of 100 and a homepage of approximately 11 MB. Those figures describe that site. They are not a claim about every campus, and they are not proof that a faster site will be cited.
+
+They are a reason to care about the first screen. A slow page is harder for a student and a poorer document to fetch. State the deadline, the fee, and the programme list in text. Do not brief a team to chase a score for an AI product.
+
+## Say who is speaking
+
+A trustworthy page names the institution and shows when a figure was checked. An old PDF and the live homepage should not carry different deadlines. Point any structured data at the page a person sees.
+
+> Making a page easier to read is not the same as being promised a citation.
+
+Check one programme in both languages: the same name, the same fee basis, and the same deadline, in HTML rather than only in an image. Any JSON-LD should repeat those sentences and add nothing. `robots.txt` should match the policy you actually want.
+
+A [free website audit](/#top) is a practical place to start: speed, admissions clarity, language parity, and whether the important facts are in a form a person and a careful crawler can use. It will not place the university inside an AI answer. It will show where the site is hard to read. That is the part the institution can fix.

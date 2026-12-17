@@ -30,7 +30,9 @@ Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Nex
   8. `FaqSection.tsx` — Accessible hairline-ruled accordion addressing leadership and IT concerns.
   9. `ContactSection.tsx` — Validated institutional inquiry dossier with automatic plan preselection from pricing CTAs and cleanly isolated `submitLead()` boundary.
   10. `Footer.tsx` — Dark Teal architectural colophon, navigation, Gulf presence, and language toggle.
-- **SEO & AI-Search Readiness:** Next.js Metadata + Open Graph, inline Organization & Service JSON-LD (`src/app/layout.tsx`), `public/robots.txt`, and `public/llms.txt`.
+- **SEO & AI-search readiness:** Metadata and Open Graph on each indexable route (`metadataBase` `https://www.safhajadida.com`), Organization, WebSite, and homepage FAQ JSON-LD, institution breadcrumbs, `app/sitemap.ts`, `app/robots.ts`, and `public/llms.txt`. English and Arabic share URLs, so the site does not publish hreflang yet. See [Language URLs](#language-urls).
+- **Editorial journal:** MDX essays in `content/blog/`, rendered at `/blog` and `/blog/[slug]`. See [Publishing an essay](#publishing-an-essay).
+- **University Tuition Intelligence:** `/fees` and `/fees/[slug]`, with the register in `src/data/institutions.ts`. See [University Tuition Intelligence](#university-tuition-intelligence).
 
 ---
 
@@ -178,3 +180,141 @@ Apps Script web apps also have Google quota limits. A failed or slow Sheets call
 Lead delivery needs the Node.js route. Deploy on Vercel (or another Node host that runs Next.js App Router). A static export, including Cloudflare Pages static export, will not serve `POST /api/lead`.
 
 On Vercel, add the environment variables from `.env.example`, then redeploy so the new values are included in the build.
+
+## Language URLs
+
+English and Arabic use the same URL. The `EN | عربي` control switches copy in the browser and stores the choice in `localStorage`. The server renders English first.
+
+Because the two languages are not separate URLs, the site does not emit `hreflang` or `x-default`. Pointing both language codes at one URL would describe a relationship that does not exist.
+
+When the site is ready to rank the languages separately, give each language its own path and then add the alternates:
+
+- English at `/` with `hreflang="en"` and `x-default`.
+- Arabic at `/ar` with `hreflang="ar"`.
+- A canonical tag on each URL that points at itself.
+
+Do not add those tags before the routes exist. The sitemap follows the same rule: one URL per page, no invented language variants.
+
+The homepage FAQ JSON-LD matches the English accordion, which is what the first HTML response contains. After a visitor switches to Arabic, the visible answers change and the script does not. That is a limit of client-side translation, not a second FAQ entity.
+
+## Publishing an essay
+
+Essays live in `content/blog/` as MDX. Adding one does not require a change to a page component. The blog index, the article route, the sitemap, and the RSS feeds read that directory at build time.
+
+Arabic essays are supported. **TODO:** write them as separate files with `lang: "ar"`. Do not publish an empty file, a machine-translated placeholder, or an English essay labeled as Arabic.
+
+### Publish a new essay
+
+1. Create `content/blog/your-slug.mdx`. The filename, without `.mdx`, must match `slug`.
+2. Add the frontmatter below.
+3. Write the essay in Markdown, starting at `h2`. The page already renders the title as the only `h1`.
+4. Add a cover only if you have a real image. Put a 1600×900 `.webp`, `.jpg`, or `.png` in `public/images/blog/` and set `cover` to that public path.
+5. Link to a real Safha Jadida page when it helps the reader. Use the visible words as the anchor.
+6. Add the FAQ entries. They are rendered at the end of the essay and used for FAQ structured data.
+7. Set `published: true`.
+8. Run `npm run build` and deploy. A draft (`published: false`, or a filename starting with `_`) is left out of the index, the sitemap, related essays, and both RSS feeds.
+
+### Frontmatter
+
+```yaml
+---
+title: "Article title"
+description: "Article description"
+date: "2026-12-17"
+author: "Safha Jadida"
+tags:
+  - University Websites
+lang: "en"
+slug: "article-slug"
+cover: "/images/blog/article-slug.webp"
+coverAlt: "Descriptive image alternative text"
+published: true
+faqs:
+  - question: "A question a reader of this essay would actually ask?"
+    answer: >
+      The answer, in the same words the page will show.
+---
+```
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `title` | Yes | The essay title and the SEO title. |
+| `description` | Yes | The standfirst and the meta description. |
+| `date` | Yes | `YYYY-MM-DD`. Publication date. Do not invent one. |
+| `updated` | No | `YYYY-MM-DD`. Set it only when the essay itself changes. If you omit it, the page does not claim a modified date. |
+| `author` | Yes | Use `Safha Jadida` unless a real byline exists. Do not invent a person. |
+| `tags` | Yes | Title-case topics you are willing to reuse, such as `Admissions` or `Tuition Fees`. A new tag appears in the filter as soon as a published essay uses it. No component edit. |
+| `lang` | Yes | `en` or `ar`. |
+| `slug` | Yes | Lowercase words separated by hyphens. Must match the filename. |
+| `cover` | No | Local file under `/images/blog/`. Remote URLs are rejected. |
+| `coverAlt` | With `cover` | Required when `cover` is set. |
+| `published` | Yes | `true` or `false`. Only `true` is public. |
+| `faqs` | Yes for published essays | At least one question and answer. The visible FAQ and the FAQ schema are the same strings. |
+
+### What you can write in the body
+
+Markdown headings (`##` and `###`), paragraphs, lists, links, emphasis, and GitHub-flavoured tables. A blockquote is rendered as a pull quote: Newsreader italic in English, Amiri in Arabic. Use one pull quote in an essay.
+
+The body must not contain a raw `{` or `}` or a raw `<`. Those characters are treated as MDX, not as prose. Internal links that start with `/` stay on this site. External links open in a new tab.
+
+Heading ids are generated from the heading text, including Arabic. A table of contents appears when the essay has at least three `h2` or `h3` headings. The FAQ heading is added to that list.
+
+### What changes for each kind of edit
+
+| Task | Files |
+| --- | --- |
+| New English essay | `content/blog/<slug>.mdx` only. Add `public/images/blog/<slug>.webp` if there is a cover. |
+| New Arabic essay | A separate `content/blog/<slug>.mdx` with `lang: "ar"`, `published: true`, and a real translation. It appears on the Arabic toggle, in `/blog/rss-ar.xml`, and in the sitemap. It is not mixed into the English RSS feed. |
+| Update a published essay | The same `.mdx` file. Change `updated` to the day you changed the text. Do not change `date`. |
+| New topic tag | Add the tag to that essay's `tags` list. The filter picks it up. No dictionary or component change. |
+| Hide an essay | Set `published: false`, or rename the file so it starts with `_`. |
+
+### Metadata, RSS, and sitemap
+
+The article route builds the title, description, canonical URL, Open Graph, Twitter card, and `BlogPosting` JSON-LD from the frontmatter. A cover becomes the share image. There is no share image when `cover` is absent.
+
+`/blog/rss.xml` lists published English essays. `/blog/rss-ar.xml` lists published Arabic essays. An empty Arabic feed is honest: it says no Arabic essay is published yet. It does not repeat the English essays.
+
+`/sitemap.xml` includes the homepage, `/fees`, every institution page, `/blog`, and every published essay. It updates when a published file is added. Drafts are omitted.
+
+## University Tuition Intelligence
+
+Public comparison of published private-university tuition in Abu Dhabi and Dubai.
+
+- `/fees` — filter, scan, and compare.
+- `/fees/[slug]` — one institution, generated with `generateStaticParams()`. Unknown slugs 404.
+
+English and Arabic use the existing locale toggle. There is no second language routing system. Institution names, programme labels, amounts, and sources live in `src/data/institutions.ts`. Filters, grouping, estimates, and the six-month staleness rule live in `src/lib/fees/model.ts`.
+
+### Add or update an institution
+
+1. Open the official institution website. Do not take a fee from an aggregator, a planning blog, or an old PDF presented as if it were current.
+2. Copy the official tuition source URL into `feesPageUrl` and into each programme's `sourceUrl`. A programme can point at a more specific official page.
+3. Record the exact published amount. Do not round it.
+4. Set `feeBasis` to the basis the institution actually uses: `per-credit-hour`, `per-3-credit-course`, `per-year`, `programme-total`, or `not-published`.
+5. Set `vat` to `included`, `excluded`, or `not-stated`. Use `not-stated` when the page is silent. Do not guess.
+6. Set `academicYear` to the published year, such as `2026/27`. If the page does not name a year, use `not stated`. Do not invent one.
+7. Set `lastVerified` to the ISO date you checked the page (`YYYY-MM-DD`).
+8. Put programme-specific caveats in `feeNote`: a different bachelor rate, a published programme total, a VAT-inclusive alternative, or a planning-guide warning.
+
+Also set `slug`, `nameEn`, `nameAr`, `emirate` (`Abu Dhabi` or `Dubai`), and `website`. Add `programmeAr` so the Arabic UI is not an English string in an Arabic page. Keep an official English programme name in `programme`, and the Arabic label in `programmeAr`. The Arabic view shows both.
+
+`level` is only a filter: `bachelor`, `master`, `diploma`, or `phd`. When one published rate covers two qualifications, set `level` to the primary one and `additionalLevels` to the other. That is how Liwa's business diploma and bachelor share AED 1,230, and how the MHPE master/diploma share one yearly fee.
+
+Liwa's engineering bachelor rate (AED 1,660 per credit hour) is stored as its own programme, next to the Engineering & Computing / IT rate of AED 1,320. Both numbers are published. Folding 1,660 into a note would make the comparison show the wrong engineering amount.
+
+The Doctor of Medicine fee is tagged `bachelor` so it can be filtered. That tag is a catalogue classification for the register, not a claim about the degree's academic standing.
+
+### Rules that must not be "cleaned up"
+
+**Different fee bases cannot be ranked together.** AED 1,230 per credit hour is not cheaper than AED 56,250 per year. The UI groups by basis and sorts numbers only inside a group. Do not add a helper that converts credit-hour rates into annual or programme totals for sorting.
+
+**A missing fee stays unpublished.** `feeAmountAed: null` and `feeBasis: "not-published"`. Never store `0`. An institution with no public price remains in the list. An old schedule must not be shown as the current fee.
+
+**Staleness is a label, not an edit.** A row is marked "Previous year — being re-verified" when its academic year is a known past year (UAE year treated as starting in September, evaluated in UTC), or when `lastVerified` is more than six months before today. `not stated` is not treated as old. The stored amount does not change.
+
+**Estimates are secondary.** They appear only for `per-credit-hour` rows that publish `totalCredits`, as published rate × published credits. They are labeled as estimates, excluded from sorting, and they do not replace a note such as "Programme total AED 110,000." Do not reconcile a small difference between that note and the multiplication.
+
+### Correction leads
+
+"Correct your listing" opens the existing homepage contact form with `institution`, `website` (the official fees URL), and `message` (including the Safha Jadida listing URL). It does not create a second form or inbox. The admissions audit link goes to `/#top`.

@@ -1,3 +1,5 @@
+import type { EmirateName, FeeBasis, FeeLevel, VatTreatment } from "@/data/institutions";
+import type { CountForms } from "@/lib/fees/model";
 import type { PlanId } from "@/lib/submitLead";
 
 export type Locale = "en" | "ar";
@@ -116,6 +118,135 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface FeesDictionary {
+  navShort: string;
+  navLabel: string;
+  meta: {
+    indexTitle: string;
+    indexDescription: string;
+    notFoundTitle: string;
+    notFoundDescription: string;
+    institutionTitleSingleYear: string;
+    institutionTitleSingle: string;
+    institutionTitleMixedYear: string;
+    institutionTitleMixed: string;
+    institutionTitleUnpublished: string;
+    institutionDescription: string;
+    institutionDescriptionUnpublished: string;
+    mixedBasisSummary: string;
+    basisInTitle: Record<Exclude<FeeBasis, "not-published">, string>;
+  };
+  hero: {
+    eyebrow: string;
+    headlineBefore: string;
+    headlineAccent: string;
+    headlineAfter: string;
+    intro: string;
+    facts: [string, string, string];
+    guideLabel: string;
+    guideHref: string;
+  };
+  filters: {
+    legend: string;
+    emirate: string;
+    level: string;
+    search: string;
+    searchPlaceholder: string;
+    basis: string;
+    all: string;
+    reset: string;
+    groupingNote: string;
+    scrollHint: string;
+  };
+  emirates: Record<EmirateName, string>;
+  levels: Record<FeeLevel, string>;
+  basis: Record<FeeBasis, string>;
+  basisShort: Record<FeeBasis, string>;
+  basisGroupNote: Record<FeeBasis, string>;
+  vat: Record<VatTreatment, string>;
+  counts: {
+    institutions: CountForms;
+    programmes: CountForms;
+    selected: CountForms;
+    joiner: string;
+  };
+  figure: {
+    unpublished: string;
+    academicYear: string;
+    notStated: string;
+    credits: string;
+    creditsMissing: string;
+    note: string;
+    source: string;
+    verified: string;
+    stale: string;
+    estimate: string;
+    estimateCaveat: string;
+    opensNewTab: string;
+    campus: string;
+  };
+  institution: {
+    view: string;
+    compare: string;
+    compareLimit: string;
+    website: string;
+    feesPage: string;
+    back: string;
+    breadcrumbLabel: string;
+    breadcrumbHome: string;
+    programmesHeading: string;
+    correction: string;
+    correctionMessage: string;
+    tableCaption: string;
+  };
+  compare: {
+    action: string;
+    clear: string;
+    remove: string;
+    title: string;
+    intro: string;
+    close: string;
+    scrollHint: string;
+    emptyColumn: string;
+    filteredNote: string;
+      noMatches: string;
+      fieldProgramme: string;
+      fieldTuition: string;
+    fieldBasis: string;
+    fieldVat: string;
+    fieldYear: string;
+    fieldCredits: string;
+    fieldNotes: string;
+    fieldSource: string;
+    fieldVerified: string;
+  };
+  empty: {
+    title: string;
+    body: string;
+  };
+  disclaimer: {
+    lead: string;
+    points: string[];
+    affiliation: string;
+    guide: string;
+  };
+  cta: {
+    eyebrow: string;
+    heading: string;
+    action: string;
+  };
+  notFound: {
+    title: string;
+    body: string;
+    action: string;
+  };
+  detail: {
+    eyebrow: string;
+    englishName: string;
+    arabicName: string;
+  };
 }
 
 export interface Dictionary {
@@ -363,5 +494,50 @@ export interface Dictionary {
     }>;
     copyright: string;
     backToTop: string;
+    sitemapLabel: string;
   };
+  fees: FeesDictionary;
+  blog: BlogDictionary;
+}
+
+export interface BlogDictionary {
+  navShort: string;
+  navLabel: string;
+  metaTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  headline: string;
+  intro: string;
+  featured: string;
+  readingTime: string;
+  filterLabel: string;
+  allTopics: string;
+  emptyTag: string;
+  emptyArabicTitle: string;
+  emptyArabicBody: string;
+  showEnglish: string;
+  hideEnglish: string;
+  englishListNote: string;
+  language: { en: string; ar: string };
+  share: string;
+  shareLinkedIn: string;
+  shareX: string;
+  shareWhatsApp: string;
+  newTab: string;
+  toc: string;
+  related: string;
+  authorLine: string;
+  ctaHeading: string;
+  ctaBody: string;
+  ctaLabel: string;
+  englishEssayNotice: string;
+  arabicEssayNotice: string;
+  faqHeading: string;
+  published: string;
+  crumbsLabel: string;
+  crumbHome: string;
+  crumbBlog: string;
+  notFoundTitle: string;
+  notFoundBody: string;
+  notFoundAction: string;
 }

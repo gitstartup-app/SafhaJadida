@@ -29,9 +29,23 @@ export function SafhaJadidaPage() {
   const [submittedAuditUrl, setSubmittedAuditUrl] = useState<string>("");
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("homepage-preview");
   const [prefilledContactUrl, setPrefilledContactUrl] = useState<string>("");
+  const [prefilledInstitution, setPrefilledInstitution] = useState("");
+  const [prefilledMessage, setPrefilledMessage] = useState("");
 
   useEffect(() => {
     readUtmParams();
+    const params = new URLSearchParams(window.location.search);
+    const institution = params.get("institution")?.replaceAll("\0", "").trim() ?? "";
+    const website = params.get("website")?.replaceAll("\0", "").trim() ?? "";
+    const message = params.get("message")?.replaceAll("\0", "").trim() ?? "";
+    if (institution) setPrefilledInstitution(institution.slice(0, 200));
+    if (website) setPrefilledContactUrl(website.slice(0, 2048));
+    if (message) setPrefilledMessage(message.slice(0, 4000));
+    if ((institution || website || message) && window.location.hash === "#contact") {
+      window.requestAnimationFrame(() => {
+        document.getElementById("contact")?.scrollIntoView({ block: "start" });
+      });
+    }
     return () => {
       if (scanTimerRef.current !== null) {
         window.clearTimeout(scanTimerRef.current);
@@ -120,6 +134,8 @@ export function SafhaJadidaPage() {
             selectedPlan={selectedPlan}
             onPlanChange={setSelectedPlan}
             prefilledUrl={prefilledContactUrl}
+            prefilledInstitution={prefilledInstitution}
+            prefilledMessage={prefilledMessage}
           />
         </main>
 
