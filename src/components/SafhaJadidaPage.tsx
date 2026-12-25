@@ -19,8 +19,14 @@ import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/sections/Footer";
 
+function scrollToHashSection() {
+  const id = window.location.hash.replace(/^#/, "");
+  if (!id) return;
+  document.getElementById(id)?.scrollIntoView({ block: "start" });
+}
+
 export function SafhaJadidaPage() {
-  const { dict } = useLocale();
+  const { dict, locale } = useLocale();
   const auditInputRef = useRef<HTMLInputElement | null>(null);
   const scanTimerRef = useRef<number | null>(null);
 
@@ -52,6 +58,21 @@ export function SafhaJadidaPage() {
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (!window.location.hash) return;
+    scrollToHashSection();
+    const frame = window.requestAnimationFrame(() => {
+      scrollToHashSection();
+    });
+    const timer = window.setTimeout(() => {
+      scrollToHashSection();
+    }, 80);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+    };
+  }, [locale]);
 
   const handleFocusAudit = () => {
     const heroEl = document.getElementById("top");

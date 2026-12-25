@@ -26,11 +26,11 @@ export function buildRss(articles: Article[], lang: "en" | "ar"): string {
   const channel =
     lang === "ar"
       ? {
-          title: "صفحة جديدة — المدونة",
+          title: "صفحة جديدة — المقالات",
           description:
             items.length === 0
               ? "مقالات صفحة جديدة بالعربية. لا توجد مقالات عربية منشورة بعد."
-              : "مقالات صفحة جديدة بالعربية عن مواقع التعليم في الخليج.",
+              : "مقالات صفحة جديدة بالعربية عن مواقع الجامعات والقبول في الخليج.",
           link: `${SITE_URL}/blog`,
           self: `${SITE_URL}/blog/rss-ar.xml`,
           language: "ar",

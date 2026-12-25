@@ -5,6 +5,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 
 export function FaqSection() {
   const { dict } = useLocale();
@@ -77,7 +78,7 @@ export function FaqSection() {
                           {num}
                         </span>
                         <span className="text-[1.0625rem] font-medium leading-snug text-[var(--color-ink)] group-hover:text-[var(--color-teal)]">
-                          {item.question}
+                          <IsolateLatin text={item.question} enabled={/[\u0600-\u06FF]/.test(item.question)} />
                         </span>
                       </span>
 
@@ -105,7 +106,7 @@ export function FaqSection() {
                   >
                     <div>
                       <p className="pb-6 ps-8 pe-4 text-[0.9375rem] leading-[1.75] text-[var(--color-ink-secondary)]">
-                        {item.answer}
+                        <IsolateLatin text={item.answer} enabled={/[\u0600-\u06FF]/.test(item.answer)} />
                       </p>
                     </div>
                   </div>

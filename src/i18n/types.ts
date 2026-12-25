@@ -201,6 +201,7 @@ export interface FeesDictionary {
     yearVaries: string;
     unpublishedTitle: string;
     unpublishedChecked: string;
+    amountDisplay: string;
   };
   institution: {
     view: string;

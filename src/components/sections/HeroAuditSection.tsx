@@ -354,7 +354,7 @@ export function HeroAuditSection({
                   {item.label}
                 </dt>
                 <dd className="tabular-nums-strict mt-1 text-[1.25rem] sm:text-[1.4rem] font-medium ltr:tracking-[-0.02em] text-[var(--color-ink)]">
-                  <bdi dir="ltr">{item.value}</bdi>
+                  <bdi dir={/[\u0600-\u06FF]/.test(item.value) ? "rtl" : "ltr"}>{item.value}</bdi>
                 </dd>
               </div>
             ))}

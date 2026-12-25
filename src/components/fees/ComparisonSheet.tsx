@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Institution, ProgrammeFee } from "@/data/institutions";
 import type { Locale } from "@/i18n";
 import type { FeesDictionary } from "@/i18n/types";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import {
   FeeAmount,
   NoteText,
@@ -369,7 +370,9 @@ function FieldCell({
       <div className="mt-1 min-w-0 break-words text-[0.9rem] leading-snug">
         {field === "programme" ? (
           <>
-            <p className="text-[0.98rem] font-medium leading-snug text-[var(--color-ink)]">{labels.primary}</p>
+            <p className="text-[0.98rem] font-medium leading-snug text-[var(--color-ink)]">
+              <IsolateLatin text={labels.primary} enabled={locale === "ar"} />
+            </p>
             {labels.secondary ? (
               <p className="mt-1 text-start text-[0.8rem] text-[var(--color-ink-muted)]">
                 <bdi lang="en" dir="ltr" style={{ fontFamily: "var(--font-en-sans)" }}>

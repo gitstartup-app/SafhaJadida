@@ -7,6 +7,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Button } from "@/components/ui/Button";
 import { CloseCross, MenuLines } from "@/components/ui/Icons";
+import { goToHomeSection, homeSectionHref } from "@/components/sections/homeSection";
 
 interface HeaderProps {
   onFocusAudit: () => void;
@@ -68,7 +69,8 @@ export function Header({ onFocusAudit }: HeaderProps) {
           {dict.nav.items.map((item) => (
             <a
               key={item.id}
-              href={onHome ? `#${item.id}` : `/#${item.id}`}
+              href={homeSectionHref(item.id, onHome)}
+              onClick={(event) => goToHomeSection(event, item.id, onHome)}
               className="editorial-link whitespace-nowrap text-[0.8125rem] font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-ink)] xl:text-[0.875rem]"
             >
               <span className="tabular-nums-strict hidden text-[0.6875rem] font-semibold text-[var(--color-gold)] 2xl:inline">
@@ -194,8 +196,11 @@ export function Header({ onFocusAudit }: HeaderProps) {
             {dict.nav.items.map((item) => (
               <a
                 key={item.id}
-                href={onHome ? `#${item.id}` : `/#${item.id}`}
-                onClick={() => setMobileOpen(false)}
+                href={homeSectionHref(item.id, onHome)}
+                onClick={(event) => {
+                  setMobileOpen(false);
+                  goToHomeSection(event, item.id, onHome);
+                }}
                 className="flex items-center justify-between border-b border-[var(--color-rule-light)] py-3.5 text-[1rem] font-medium text-[var(--color-ink)]"
               >
                 <span>{item.label}</span>

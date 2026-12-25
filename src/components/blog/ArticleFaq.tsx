@@ -1,5 +1,6 @@
 import type { Article } from "@/lib/blog/articles";
 import { getDictionary } from "@/i18n";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 
 export function ArticleFaq({ article }: { article: Article }) {
   const copy = getDictionary(article.lang).blog;
@@ -18,8 +19,12 @@ export function ArticleFaq({ article }: { article: Article }) {
       <div className="mt-6 flex flex-col gap-6">
         {article.faqs.map((faq) => (
           <div key={faq.question}>
-            <h3 className="text-[1.125rem] font-semibold leading-snug">{faq.question}</h3>
-            <p className="mt-2 max-w-[66ch] text-[1.02rem] leading-relaxed text-[var(--color-ink-secondary)]">{faq.answer}</p>
+            <h3 className="text-[1.125rem] font-semibold leading-snug">
+              <IsolateLatin text={faq.question} enabled={article.lang === "ar"} />
+            </h3>
+            <p className="mt-2 max-w-[66ch] text-[1.02rem] leading-relaxed text-[var(--color-ink-secondary)]">
+              <IsolateLatin text={faq.answer} enabled={article.lang === "ar"} />
+            </p>
           </div>
         ))}
       </div>

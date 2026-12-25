@@ -4,6 +4,8 @@
 
 Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Next.js App Router, TypeScript (`strict: true`), and Tailwind CSS following the approved creative direction in [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md) — **The Architectural Folio (`الورقة المعمارية`)**.
 
+Arabic editorial rewrite rules and the Phase 1 content inventory live in [`docs/ARABIC_EDITORIAL.md`](docs/ARABIC_EDITORIAL.md) and [`docs/ARABIC_CONTENT_AUDIT.md`](docs/ARABIC_CONTENT_AUDIT.md). Do not rewrite Arabic copy without those two files.
+
 ---
 
 ## Creative & Design System Highlights

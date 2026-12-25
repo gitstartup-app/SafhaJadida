@@ -7,6 +7,7 @@ import type { TocItem } from "@/lib/blog/headings";
 import { formatArticleDate, formatReadingTime } from "@/lib/blog/format";
 import { buildShareLinks } from "@/lib/blog/share";
 import { getDictionary } from "@/i18n";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { usePageMeta } from "@/components/fees/usePageMeta";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -71,9 +72,11 @@ export function ArticleFrame({
         <header lang={article.lang} dir={article.lang === "ar" ? "rtl" : "ltr"} className="mt-8 max-w-[44rem]">
           <p className="type-micro text-[var(--color-teal)]">{essay.language[article.lang]}</p>
           <h1 lang={article.lang} className="essay-title type-display-lg mt-3 text-balance">
-            {article.title}
+            <IsolateLatin text={article.title} enabled={article.lang === "ar"} />
           </h1>
-          <p className="type-lead mt-4 text-[var(--color-ink-secondary)]">{article.description}</p>
+          <p className="type-lead mt-4 text-[var(--color-ink-secondary)]">
+            <IsolateLatin text={article.description} enabled={article.lang === "ar"} />
+          </p>
           <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--color-rule-light)] pt-4 text-[0.875rem]">
             <span>
               <span className="type-micro text-[var(--color-gold)]">{essay.published}</span>{" "}
@@ -82,7 +85,7 @@ export function ArticleFrame({
             <span aria-hidden="true" className="text-[var(--color-gold)]">
               ·
             </span>
-            <span>{formatReadingTime(essay.readingTime, article.readingMinutes)}</span>
+            <span>{formatReadingTime(essay.readingTime, article.readingMinutes, article.lang)}</span>
             <span aria-hidden="true" className="text-[var(--color-gold)]">
               ·
             </span>
@@ -143,7 +146,7 @@ export function ArticleFrame({
               <TableOfContents items={toc} label={copy.toc} lang={article.lang} />
             </div>
           ) : null}
-          <div className={toc.length > 0 ? "lg:col-span-8 lg:col-start-5" : "max-w-[44rem]"}>{children}</div>
+          <div className={toc.length > 0 ? "min-w-0 lg:col-span-8 lg:col-start-5" : "min-w-0 max-w-[44rem]"}>{children}</div>
         </div>
 
         {related.length > 0 ? (
@@ -160,11 +163,11 @@ export function ArticleFrame({
                       href={`/blog/${item.slug}`}
                       className="text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] decoration-1 underline-offset-[5px] hover:decoration-[var(--color-teal)]"
                     >
-                      {item.title}
+                      <IsolateLatin text={item.title} enabled={item.lang === "ar"} />
                     </Link>
                   </h3>
                   <p className="mt-2 max-w-[48rem] text-[0.95rem] leading-relaxed text-[var(--color-ink-secondary)]">
-                    {item.description}
+                    <IsolateLatin text={item.description} enabled={item.lang === "ar"} />
                   </p>
                 </li>
               ))}

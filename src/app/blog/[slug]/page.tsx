@@ -9,7 +9,7 @@ import { FeesShell } from "@/components/fees/FeesShell";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getDictionary } from "@/i18n";
 import { getPublishedArticle, getPublishedSummaries, pairedArticle, toSummary, type Article } from "@/lib/blog/articles";
-import { rehypeHeadingIds } from "@/lib/blog/headings";
+import { rehypeHeadingIds, rehypeIsolateLatin } from "@/lib/blog/headings";
 import { articleMetadata } from "@/lib/blog/metadata";
 import { relatedArticles } from "@/lib/blog/related";
 import { articleJsonLd } from "@/lib/blog/schema";
@@ -38,7 +38,8 @@ async function renderBody(article: Article) {
         blockJS: true,
         mdxOptions: {
           remarkPlugins: [remarkGfm],
-          rehypePlugins: [rehypeHeadingIds],
+          rehypePlugins:
+            article.lang === "ar" ? [rehypeHeadingIds, rehypeIsolateLatin] : [rehypeHeadingIds],
         },
       },
     });

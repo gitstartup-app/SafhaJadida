@@ -242,7 +242,7 @@ export const institutions: Institution[] = [
         totalCredits: 30,
         vat: "not-stated",
         feeNote: "Programme total AED 110,000.",
-        feeNoteAr: "إجمالي رسوم البرنامج 110,000 درهم إماراتي.",
+        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
         sourceUrl:
           "https://adsm.ac.ae/wp-content/uploads/2026/10/ADSM_Catalog_AY-2026-2027_v7.0.pdf",
         academicYear: "2026/27",
@@ -256,7 +256,7 @@ export const institutions: Institution[] = [
         totalCredits: 36,
         vat: "not-stated",
         feeNote: "Programme total AED 110,000.",
-        feeNoteAr: "إجمالي رسوم البرنامج 110,000 درهم إماراتي.",
+        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
         sourceUrl:
           "https://adsm.ac.ae/wp-content/uploads/2026/10/ADSM_Catalog_AY-2026-2027_v7.0.pdf",
         academicYear: "2026/27",
@@ -397,7 +397,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Fees not published — enquire with admissions.",
-        feeNoteAr: "الرسوم غير منشورة — يُرجى الاستفسار من القبول والتسجيل.",
+        feeNoteAr: "الرسوم غير منشورة. استفسروا من مكتب القبول.",
         sourceUrl: "https://westforduniversitycollege.com",
         academicYear: yearNotStated,
       }),
@@ -409,7 +409,7 @@ export const institutions: Institution[] = [
         feeBasis: "not-published",
         vat: "not-stated",
         feeNote: "Fees not published — enquire with admissions.",
-        feeNoteAr: "الرسوم غير منشورة — يُرجى الاستفسار من القبول والتسجيل.",
+        feeNoteAr: "الرسوم غير منشورة. استفسروا من مكتب القبول.",
         sourceUrl: "https://westforduniversitycollege.com",
         academicYear: yearNotStated,
       }),
@@ -461,7 +461,7 @@ export const institutions: Institution[] = [
     programmes: [
       programme({
         programme: "Doctor of Medicine (MD)",
-        programmeAr: "دكتور في الطب (MD)",
+        programmeAr: "برنامج MD",
         level: "bachelor",
         feeAmountAed: 126000,
         feeBasis: "per-year",

@@ -1,7 +1,9 @@
 import { institutions, type Institution } from "@/data/institutions";
 import type { FeesDictionary } from "@/i18n/types";
+import { ar } from "@/i18n/ar";
 import { en } from "@/i18n/en";
 import {
+  formatCount,
   formatVerifiedDate,
   institutionTitleModel,
   publishedCount,
@@ -16,6 +18,13 @@ const feesMeta = en.fees.meta;
 function basisPhrase(model: InstitutionTitleModel, meta: FeesDictionary["meta"]): string {
   if (!model.basis) return "";
   return meta.basisInTitle[model.basis];
+}
+
+function programmeCountLabel(template: string, count: number): string {
+  if (/[\u0600-\u06FF]/.test(template)) {
+    return formatCount("ar", count, ar.fees.counts.programmes);
+  }
+  return String(count);
 }
 
 export function localizedInstitutionTitle(
@@ -66,7 +75,7 @@ export function localizedInstitutionDescription(
   return meta.institutionDescription
     .replaceAll("{name}", displayName)
     .replaceAll("{emirate}", emirateLabel)
-    .replaceAll("{count}", String(publishedCount(institution)))
+    .replaceAll("{count}", programmeCountLabel(meta.institutionDescription, publishedCount(institution)))
     .replaceAll("{basis}", basisSummary)
     .replaceAll("{date}", verifiedDate);
 }

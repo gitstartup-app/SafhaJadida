@@ -24,6 +24,7 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
   const { locale, dict } = useLocale();
   const copy = dict.fees;
   const name = institutionName(institution, locale);
+  const otherName = locale === "ar" ? institution.nameEn : institution.nameAr;
   const emirate = copy.emirates[institution.emirate];
   const model = institutionTitleModel(institution);
   const basisSummary =
@@ -65,12 +66,16 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
           />
           <p className="type-micro mt-5 text-[var(--color-teal)]">{copy.detail.eyebrow}</p>
           <h1 className="type-display-lg mt-3 max-w-[14em] text-balance">
-            <bdi lang="en" dir="ltr">
-              {institution.nameEn}
+            <bdi lang={locale === "ar" ? "ar" : "en"} dir={locale === "ar" ? "rtl" : "ltr"}>
+              {name}
             </bdi>
           </h1>
-          <p lang="ar" dir="rtl" className="institution-ar-name mt-1.5 max-w-[18em] text-[var(--color-ink-secondary)]">
-            {institution.nameAr}
+          <p
+            lang={locale === "ar" ? "en" : "ar"}
+            dir={locale === "ar" ? "ltr" : "rtl"}
+            className="institution-ar-name mt-1.5 max-w-[18em] text-[var(--color-ink-secondary)]"
+          >
+            {otherName}
           </p>
           <p className="mt-4 text-[0.95rem] font-medium">{emirate}</p>
           {campuses.length === 1 ? (

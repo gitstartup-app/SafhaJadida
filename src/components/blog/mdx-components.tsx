@@ -4,7 +4,7 @@ import type { ArticleLang } from "@/lib/blog/articles";
 
 const newTabLabel: Record<ArticleLang, string> = {
   en: "opens in a new tab",
-  ar: "يفتح في علامة تبويب جديدة",
+  ar: "يُفتح في علامة تبويب جديدة",
 };
 
 export function createMdxComponents(lang: ArticleLang) {

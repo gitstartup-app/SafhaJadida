@@ -65,3 +65,48 @@ export function rehypeHeadingIds() {
     visit(tree);
   };
 }
+
+const LATIN_RUN = /(?:[A-Za-z][A-Za-z0-9+._:-]*|\d{4}\/\d{2,4}|\/[A-Za-z0-9._/-]+)/g;
+
+function isolateLatinInText(value: string): HastNode[] {
+  const nodes: HastNode[] = [];
+  let lastIndex = 0;
+  for (const match of value.matchAll(LATIN_RUN)) {
+    const index = match.index ?? 0;
+    if (index > lastIndex) {
+      nodes.push({ type: "text", value: value.slice(lastIndex, index) });
+    }
+    nodes.push({
+      type: "element",
+      tagName: "bdi",
+      properties: { dir: "ltr" },
+      children: [{ type: "text", value: match[0] }],
+    });
+    lastIndex = index + match[0].length;
+  }
+  if (lastIndex < value.length) {
+    nodes.push({ type: "text", value: value.slice(lastIndex) });
+  }
+  return nodes.length > 0 ? nodes : [{ type: "text", value }];
+}
+
+/** Wraps Latin identifiers and slash years so Arabic punctuation does not scramble around them. */
+export function rehypeIsolateLatin() {
+  return (tree: HastNode) => {
+    const visit = (node: HastNode) => {
+      if (!node.children) return;
+      if (node.tagName === "code" || node.tagName === "bdi" || node.tagName === "script") return;
+      const next: HastNode[] = [];
+      for (const child of node.children) {
+        if (child.type === "text" && child.value) {
+          next.push(...isolateLatinInText(child.value));
+        } else {
+          visit(child);
+          next.push(child);
+        }
+      }
+      node.children = next;
+    };
+    visit(tree);
+  };
+}

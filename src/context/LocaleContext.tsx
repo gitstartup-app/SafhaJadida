@@ -13,6 +13,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { getDictionary, type Dictionary, type Locale } from "@/i18n";
+import { applyDocumentMeta } from "@/components/fees/usePageMeta";
 
 export const LOCALE_STORAGE_KEY = "safha-jadida-locale";
 
@@ -53,13 +54,7 @@ function applyDocumentLocale(next: Locale, persist: boolean) {
 
   if (isHomePath()) {
     const nextDict = getDictionary(next);
-    document.title = nextDict.meta.title;
-    const metaDesc = document.querySelector<HTMLMetaElement>(
-      'meta[name="description"]'
-    );
-    if (metaDesc) {
-      metaDesc.content = nextDict.meta.description;
-    }
+    applyDocumentMeta(nextDict.meta.title, nextDict.meta.description);
   }
 
   if (!persist) return;
@@ -109,27 +104,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // Next.js metadata can rewrite document.title after hydration. Re-assert the active locale.
   useEffect(() => {
     const active = localeRef.current;
-    const title = getDictionary(active).meta.title;
+    const dict = getDictionary(active);
     const apply = () => {
       document.documentElement.lang = active;
       document.documentElement.dir = active === "ar" ? "rtl" : "ltr";
       if (!isHomePath()) return;
-      if (document.title !== title) document.title = title;
+      applyDocumentMeta(dict.meta.title, dict.meta.description);
     };
     apply();
-    let inner = 0;
-    const outer = window.requestAnimationFrame(() => {
-      apply();
-      inner = window.requestAnimationFrame(apply);
-    });
-    const soon = window.setTimeout(apply, 0);
-    const later = window.setTimeout(apply, 120);
-    return () => {
-      window.cancelAnimationFrame(outer);
-      if (inner) window.cancelAnimationFrame(inner);
-      window.clearTimeout(soon);
-      window.clearTimeout(later);
-    };
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { childList: true, characterData: true, subtree: true });
+    return () => observer.disconnect();
   }, [locale]);
 
   const registerLocaleRedirect = useCallback((handler: (next: Locale) => string | null) => {

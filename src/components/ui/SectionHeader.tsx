@@ -1,3 +1,9 @@
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
+
+function isolated(text: string) {
+  return <IsolateLatin text={text} enabled={/[\u0600-\u06FF]/.test(text)} />;
+}
+
 interface SectionHeaderProps {
   folio: string;
   eyebrow: string;
@@ -43,22 +49,18 @@ export function SectionHeader({
           aria-hidden="true"
           className="h-[1px] w-7 bg-[var(--color-gold)]"
         />
-        <span className={`type-micro ${kickerColor}`}>{eyebrow}</span>
+        <span className={`type-micro ${kickerColor}`}>{isolated(eyebrow)}</span>
       </div>
 
       <h2 className="type-display-lg max-w-[16em] text-pretty">
-        {headlineBefore}
-        <span
-          className={`editorial-emphasis ${accentColor}`}
-        >
-          {headlineAccent}
-        </span>
-        {headlineAfter}
+        {isolated(headlineBefore)}
+        <span className={`editorial-emphasis ${accentColor}`}>{isolated(headlineAccent)}</span>
+        {isolated(headlineAfter)}
       </h2>
 
       {description ? (
         <p className={`type-lead mt-5 max-w-[58ch] ${descColor}`}>
-          {description}
+          {isolated(description)}
         </p>
       ) : null}
     </header>

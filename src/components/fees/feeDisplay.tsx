@@ -3,6 +3,7 @@
 import type { Institution, ProgrammeFee } from "@/data/institutions";
 import type { FeesDictionary } from "@/i18n/types";
 import type { Locale } from "@/i18n";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import {
   correctionHref,
   formatAed,
@@ -93,6 +94,36 @@ export function FeeBar({
   );
 }
 
+export function DisplayedFeeAmount({
+  amount,
+  copy,
+  className = "",
+}: {
+  amount: number;
+  copy: FeesDictionary;
+  className?: string;
+}) {
+  const formatted = formatAed(amount);
+  const template = copy.figure.amountDisplay;
+  if (template.includes("AED")) {
+    return (
+      <bdi dir="ltr" className={`tabular-nums-strict ${className}`.trim()} style={{ fontFamily: "var(--font-en-sans)" }}>
+        {template.replaceAll("{amount}", formatted)}
+      </bdi>
+    );
+  }
+
+  const [, suffix = ""] = template.split("{amount}");
+  return (
+    <span className={`inline-flex items-baseline gap-1.5 ${className}`.trim()}>
+      <bdi dir="ltr" className="tabular-nums-strict" style={{ fontFamily: "var(--font-en-sans)" }}>
+        {formatted}
+      </bdi>
+      <span>{suffix.trim()}</span>
+    </span>
+  );
+}
+
 export function FeeAmount({
   programme,
   copy,
@@ -118,13 +149,8 @@ export function FeeAmount({
   return (
     <div className="flex flex-col items-start gap-2">
       <p className="flex w-full justify-start">
-        <span
-          dir="ltr"
-          className="inline-flex items-baseline gap-1.5 text-[1.35rem] font-medium leading-none text-[var(--color-ink)]"
-        >
-          <bdi className="tabular-nums-strict" style={{ fontFamily: "var(--font-en-sans)" }}>
-            AED {formatAed(programme.feeAmountAed)}
-          </bdi>
+        <span className="inline-flex items-baseline gap-1.5 text-[1.35rem] font-medium leading-none text-[var(--color-ink)]">
+          <DisplayedFeeAmount amount={programme.feeAmountAed} copy={copy} />
           <span className="text-[0.92rem] font-normal text-[var(--color-ink-secondary)]">
             / {copy.basisShort[programme.feeBasis]}
           </span>
@@ -134,13 +160,19 @@ export function FeeAmount({
       {estimate ? (
         <div className="fee-estimate max-w-[46ch] text-[0.84rem] leading-relaxed text-[var(--color-ink-secondary)]">
           <p>
-            {copy.figure.estimate
-              .replaceAll("{total}", formatAed(estimate.total))
-              .replaceAll("{rate}", formatAed(estimate.rate))
-              .replaceAll("{credits}", String(estimate.credits))}
+            <IsolateLatin
+              enabled={/[\u0600-\u06FF]/.test(copy.figure.estimate)}
+              text={copy.figure.estimate
+                .replaceAll("{total}", formatAed(estimate.total))
+                .replaceAll("{rate}", formatAed(estimate.rate))
+                .replaceAll("{credits}", String(estimate.credits))}
+            />
           </p>
           <p className="mt-1">
-            {copy.figure.estimateCaveat.replaceAll("{vat}", copy.vat[programme.vat])}
+            <IsolateLatin
+              enabled={/[\u0600-\u06FF]/.test(copy.figure.estimateCaveat)}
+              text={copy.figure.estimateCaveat.replaceAll("{vat}", copy.vat[programme.vat])}
+            />
           </p>
         </div>
       ) : null}
@@ -172,6 +204,9 @@ export function NoteText({ note }: { note: string }) {
         {note}
       </bdi>
     );
+  }
+  if (latin && arabic) {
+    return <IsolateLatin text={note} enabled />;
   }
   return <bdi>{note}</bdi>;
 }
@@ -304,7 +339,7 @@ export function ProgrammeTable({
                       className="block text-[0.98rem] text-[var(--color-ink)]"
                       {...(names.secondary ? {} : { dir: "ltr" as const, lang: "en" })}
                     >
-                      {names.primary}
+                      <IsolateLatin text={names.primary} enabled={locale === "ar" && Boolean(names.secondary)} />
                     </span>
                     {names.secondary ? (
                       <span

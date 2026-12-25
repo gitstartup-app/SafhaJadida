@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { TocItem } from "@/lib/blog/headings";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 
 export function TableOfContents({
   items,
@@ -48,7 +49,7 @@ export function TableOfContents({
                 current ? "font-semibold text-[var(--color-teal)]" : "text-[var(--color-ink-secondary)]"
               }`}
             >
-              {item.text}
+              <IsolateLatin text={item.text} enabled={lang === "ar"} />
             </a>
           </li>
         );
@@ -76,7 +77,7 @@ export function TableOfContents({
                     current ? "font-semibold text-[var(--color-teal)]" : "text-[var(--color-ink-secondary)]"
                   }`}
                 >
-                  {item.text}
+                  <IsolateLatin text={item.text} enabled={lang === "ar"} />
                 </a>
               </li>
             );

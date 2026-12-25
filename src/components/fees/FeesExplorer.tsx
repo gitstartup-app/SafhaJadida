@@ -15,7 +15,6 @@ import {
   EMPTY_FILTERS,
   fill,
   filtersActive,
-  formatAed,
   formatCount,
   formatVerifiedDate,
   groupMatchesByBasis,
@@ -38,6 +37,7 @@ import type { FeesDictionary } from "@/i18n/types";
 import type { Locale } from "@/i18n";
 import {
   CorrectionLink,
+  DisplayedFeeAmount,
   FeeBar,
   ProgrammeTable,
   SecondaryInstitutionName,
@@ -50,6 +50,7 @@ import {
 } from "@/components/fees/feeDisplay";
 import { ComparisonSheet } from "@/components/fees/ComparisonSheet";
 import { usePageMeta } from "@/components/fees/usePageMeta";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 
 const EMIRATES: Array<EmirateFilter> = ["all", "Abu Dhabi", "Dubai"];
 const LEVELS: Array<LevelFilter> = ["all", "bachelor", "master", "diploma", "phd"];
@@ -180,9 +181,7 @@ export function FeesExplorer() {
         <div className="folio-container py-8 sm:py-10">
           <p className="type-micro text-[var(--color-teal)]">{copy.hero.eyebrow}</p>
           <h1 className="type-display-lg mt-3 max-w-[16em] text-balance">
-            {copy.hero.headlineBefore}
-            <em className="editorial-emphasis">{copy.hero.headlineAccent}</em>
-            {copy.hero.headlineAfter}
+            {copy.hero.headlineBefore}<em className="editorial-emphasis">{copy.hero.headlineAccent}</em>{copy.hero.headlineAfter}
           </h1>
           <p className="type-lead mt-4 max-w-[46rem] text-[var(--color-ink-secondary)]">{copy.hero.intro}</p>
           <p className="mt-4">
@@ -608,7 +607,11 @@ function InstitutionCard({
             </div>
           ) : (
             <div>
-              {context ? <p className="text-[0.92rem] font-medium text-[var(--color-ink)]">{context}</p> : null}
+              {context ? (
+                <p className="text-[0.92rem] font-medium text-[var(--color-ink)]">
+                  <IsolateLatin text={context} enabled={locale === "ar"} />
+                </p>
+              ) : null}
               {headlines.length > 0 ? (
                 <div className="mt-4 grid gap-5 sm:grid-cols-2">
                   {headlines.map((headline) => (
@@ -675,18 +678,14 @@ function HeadlineFigure({
   return (
     <div className="min-w-0">
       <p className="type-micro text-[var(--color-teal)]">{title}</p>
-      <p className="mt-2">
-        <bdi
-          dir="ltr"
-          className="text-[1.7rem] font-medium leading-none tabular-nums-strict text-[var(--color-ink)]"
-          style={{ fontFamily: "var(--font-en-sans)" }}
-        >
-          AED {formatAed(headline.amount)}
-        </bdi>
+      <p className="mt-2 text-[1.7rem] font-medium leading-none text-[var(--color-ink)]">
+        <DisplayedFeeAmount amount={headline.amount} copy={copy} />
       </p>
       <p className="mt-2 text-[0.95rem] font-medium">{copy.basis[headline.programme.feeBasis]}</p>
       <p className="mt-1 text-[0.84rem] text-[var(--color-ink-secondary)]">{copy.vat[headline.programme.vat]}</p>
-      <p className="mt-2 text-[0.9rem] leading-snug">{labels.primary}</p>
+      <p className="mt-2 text-[0.9rem] leading-snug">
+        <IsolateLatin text={labels.primary} enabled={locale === "ar"} />
+      </p>
       {labels.secondary ? (
         <p lang="en" dir="ltr" className="mt-1 text-[0.78rem] text-[var(--color-ink-muted)]" style={{ fontFamily: "var(--font-en-sans)" }}>
           {labels.secondary}

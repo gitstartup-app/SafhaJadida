@@ -54,7 +54,7 @@ function EssayMeta({
       <p className="flex flex-wrap gap-x-3 gap-y-1">
         <time dateTime={article.date}>{formatArticleDate(article.date, locale)}</time>
         <span aria-hidden="true">·</span>
-        <span>{formatReadingTime(dict.blog.readingTime, article.readingMinutes)}</span>
+        <span>{formatReadingTime(dict.blog.readingTime, article.readingMinutes, locale)}</span>
         <span aria-hidden="true">·</span>
         <span>{languageLabel}</span>
       </p>

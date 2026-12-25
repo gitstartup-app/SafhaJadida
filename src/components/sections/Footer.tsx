@@ -10,6 +10,8 @@ import {
   LinkedInMark,
   TikTokMark,
 } from "@/components/ui/Icons";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
+import { goToHomeSection, homeSectionHref } from "@/components/sections/homeSection";
 
 const socialIcons = {
   instagram: InstagramMark,
@@ -34,7 +36,7 @@ export function Footer() {
           <div className="md:col-span-5">
             <BrandMark variant="dark" />
             <p className="mt-5 max-w-[44ch] text-[0.9rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
-              {dict.footer.colophon}
+              <IsolateLatin text={dict.footer.colophon} enabled={locale === "ar"} />
             </p>
             <div className="mt-6">
               <p className="type-micro text-[var(--color-gold)]">
@@ -143,7 +145,8 @@ export function Footer() {
               {dict.nav.items.map((item) => (
                 <li key={item.id}>
                   <a
-                    href={onHome ? `#${item.id}` : `/#${item.id}`}
+                    href={homeSectionHref(item.id, onHome)}
+                    onClick={(event) => goToHomeSection(event, item.id, onHome)}
                     className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
                   >
                     <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
@@ -178,7 +181,9 @@ export function Footer() {
                       aria-hidden="true"
                       className="h-1 w-1 bg-[var(--color-mint)]"
                     />
-                    <span>{std}</span>
+                    <span>
+                      <IsolateLatin text={std} enabled={locale === "ar"} />
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -188,7 +193,9 @@ export function Footer() {
 
         {/* Bottom Copyright & Return Rule */}
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-6 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
-          <p>{dict.footer.copyright}</p>
+          <p>
+            <IsolateLatin text={dict.footer.copyright} enabled={locale === "ar"} />
+          </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href="/sitemap.xml"
