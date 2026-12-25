@@ -74,14 +74,33 @@ export function ArticleFrame({
           <h1 lang={article.lang} className="essay-title type-display-lg mt-3 text-balance">
             <IsolateLatin text={article.title} enabled={article.lang === "ar"} />
           </h1>
-          <p className="type-lead mt-4 text-[var(--color-ink-secondary)]">
+          {article.lang === "ar" ? (
+            <p className="type-micro mt-4 text-[var(--color-gold)]">{essay.descriptionLabel}</p>
+          ) : null}
+          <p className={`type-lead text-[var(--color-ink-secondary)] ${article.lang === "ar" ? "mt-2" : "mt-4"}`}>
             <IsolateLatin text={article.description} enabled={article.lang === "ar"} />
           </p>
-          <p className="mt-6 flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--color-rule-light)] pt-4 text-[0.875rem]">
+          {article.lang === "ar" ? (
+            <p className="type-micro mt-6 border-t border-[var(--color-rule-light)] pt-4 text-[var(--color-gold)]">
+              {essay.additionalDetails}
+            </p>
+          ) : null}
+          <p className={`flex flex-wrap gap-x-3 gap-y-1 text-[0.875rem] ${article.lang === "ar" ? "mt-2" : "mt-6 border-t border-[var(--color-rule-light)] pt-4"}`}>
             <span>
               <span className="type-micro text-[var(--color-gold)]">{essay.published}</span>{" "}
               <time dateTime={article.date}>{formatArticleDate(article.date, article.lang)}</time>
             </span>
+            {article.updated ? (
+              <>
+                <span aria-hidden="true" className="text-[var(--color-gold)]">
+                  ·
+                </span>
+                <span>
+                  <span className="type-micro text-[var(--color-gold)]">{essay.updated}</span>{" "}
+                  <time dateTime={article.updated}>{formatArticleDate(article.updated, article.lang)}</time>
+                </span>
+              </>
+            ) : null}
             <span aria-hidden="true" className="text-[var(--color-gold)]">
               ·
             </span>

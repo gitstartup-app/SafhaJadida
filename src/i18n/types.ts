@@ -562,6 +562,11 @@ export interface BlogDictionary {
   tagsLabel: string;
   faqHeading: string;
   published: string;
+  updated: string;
+  descriptionLabel: string;
+  additionalDetails: string;
+  faqQuestionLabel: string;
+  faqAnswerLabel: string;
   crumbsLabel: string;
   crumbHome: string;
   crumbBlog: string;
