@@ -481,7 +481,9 @@ export const en: Dictionary = {
         id: "renewal-sprint",
         folio: "TIER 03",
         name: "Website Renewal Sprint",
-        price: "From AED 15,000",
+        price: "Quoted by scope",
+        priceNote:
+          "Priced after your free audit — by programme count, languages, and migration scope",
         summary:
           "Complete architectural renewal of your institutional website — engineered for admissions conversion, bilingual excellence, and seamless zero-downtime launch.",
         turnaround: "3–4 weeks fixed delivery",
@@ -643,7 +645,7 @@ export const en: Dictionary = {
       planOptions: {
         "free-audit": "Free Instant Audit — AED 0",
         "homepage-preview": "Homepage Transformation Preview — AED 499 (Recommended)",
-        "renewal-sprint": "Website Renewal Sprint — From AED 15,000",
+        "renewal-sprint": "Website Renewal Sprint — Quoted by scope",
         "care-plan": "Care Plan — AED 999 / month",
       },
       messageLabel: "Admissions goals or context",

@@ -148,7 +148,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           </div>
         </article>
 
-        {/* Tier 03: Website Renewal Sprint — From AED 15,000 (5 Cols, Executive Flagship Dossier) */}
+        {/* Tier 03: Website Renewal Sprint — Quoted by scope (5 Cols, Executive Flagship Dossier) */}
         <article className="lg:col-span-5 flex flex-col justify-between border-t-2 border-[var(--color-gold)] py-8 lg:border-s lg:border-t-2 lg:ps-8 lg:py-2">
           <div>
             <div className="flex items-center justify-between border-b border-[var(--color-rule-light)] pb-3.5">
@@ -164,9 +164,14 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               {sprintTier.name}
             </h3>
 
-            <p className="tabular-nums-strict mt-3 text-[2.2rem] sm:text-[2.4rem] font-light tracking-[-0.03em] text-[var(--color-ink)]">
+            <p className="mt-3 text-[2.2rem] sm:text-[2.4rem] font-light tracking-[-0.03em] text-[var(--color-ink)]">
               {sprintTier.price}
             </p>
+            {sprintTier.priceNote ? (
+              <p className="mt-1 text-[0.8125rem] font-semibold text-[var(--color-teal)]">
+                {sprintTier.priceNote}
+              </p>
+            ) : null}
 
             <p className="mt-4 text-[0.90625rem] leading-relaxed text-[var(--color-ink-secondary)]">
               {sprintTier.summary}

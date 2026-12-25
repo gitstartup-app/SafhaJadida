@@ -96,6 +96,7 @@ export interface PricingTier {
   folio: string;
   name: string;
   price: string;
+  priceNote?: string;
   cadence?: string;
   recommended?: boolean;
   recommendedBadge?: string;

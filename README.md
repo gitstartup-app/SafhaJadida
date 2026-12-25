@@ -25,7 +25,7 @@ Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Nex
   3. `AuditResultsSection.tsx` — Transparently labeled **Sample Report** (anonymized UAE university audit: `41/100` overall, 5 pillar gauges, 5 key findings, and email gate).
   4. `TransformationPreviewSection.tsx` — **The Scored Reveal**: interactive mouse/touch/keyboard/range before-and-after university website comparison with inline `EN | عربي` specimen switcher and live telemetry ledger.
   5. `ProofImpactSection.tsx` — Monolithic Dark Teal impact chapter with tabular KPI shifts, custom architectural SVG schematic, and Gulf institutional outcome dossiers.
-  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Website Renewal Sprint — From AED 15,000`, and horizontal `Care Plan — AED 999/month`).
+  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Website Renewal Sprint — Quoted by scope`, and horizontal `Care Plan — AED 999/month`).
   7. `ProcessSection.tsx` — Connected 4-stage blueprint (`Audit → Preview → Renewal Sprint → Care Plan`) with deliverables and IT load transparency.
   8. `FaqSection.tsx` — Accessible hairline-ruled accordion addressing leadership and IT concerns.
   9. `ContactSection.tsx` — Validated institutional inquiry dossier with automatic plan preselection from pricing CTAs and cleanly isolated `submitLead()` boundary.

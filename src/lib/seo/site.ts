@@ -76,8 +76,8 @@ export function siteJsonLd() {
             {
               "@type": "Offer",
               name: "Website Renewal Sprint",
-              price: "15000",
-              priceCurrency: "AED",
+              description:
+                "Quoted by scope. Priced after your free audit — by programme count, languages, and migration scope.",
             },
             {
               "@type": "Offer",
