@@ -172,7 +172,6 @@ body {
 
 .heading-stop {
   font-style: normal;
-  unicode-bidi: isolate;
   vertical-align: baseline;
 }
 

@@ -185,7 +185,7 @@ function AfterSpecimen({
                     : "var(--font-en-sans)",
               }}
             >
-              {copy.headlineStart}
+              {copy.headlineStart.endsWith(" ") ? copy.headlineStart : `${copy.headlineStart} `}
               <span
                 className="text-[var(--color-teal)]"
                 style={

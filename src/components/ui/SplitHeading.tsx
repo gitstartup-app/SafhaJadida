@@ -12,6 +12,11 @@ interface SplitHeadingProps {
   accentWrapper?: "span" | "em";
 }
 
+export function splitHeadingName(before: string, accent: string, after = "") {
+  const words = [before.trim(), accent.trim()].filter(Boolean).join(" ");
+  return `${words}${after.trim()}`;
+}
+
 export function SplitHeading({
   before,
   accent,
@@ -26,8 +31,7 @@ export function SplitHeading({
 
   return (
     <>
-      {beforeText ? isolated(beforeText) : null}
-      {beforeText && accentText ? " " : null}
+      {beforeText ? isolated(accentText ? `${beforeText} ` : beforeText) : null}
       {accentText ? (
         <AccentTag className={accentClassName}>{isolated(accentText)}</AccentTag>
       ) : null}

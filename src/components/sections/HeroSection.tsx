@@ -33,9 +33,11 @@ export function HeroSection({ onFocusAudit }: HeroSectionProps) {
           <span>{isolated(dict.hero.eyebrow)}</span>
         </p>
 
-        <h1 className="type-display-xl mt-4 max-w-[16em] overflow-visible text-[var(--color-ink)]">
-          <span className="block">{isolated(dict.hero.headlineBefore.trim())}</span>
-          {" "}
+        <h1
+          className="type-display-xl mt-4 max-w-[16em] overflow-visible text-[var(--color-ink)]"
+          aria-label={`${dict.hero.headlineBefore.trim()} ${dict.hero.headlineAccent.trim()}${dict.hero.headlineAfter}`}
+        >
+          <span className="block">{isolated(`${dict.hero.headlineBefore.trim()} `)}</span>
           <span className="editorial-emphasis mt-[0.08em] block overflow-visible text-[var(--color-teal)]">
             {isolated(dict.hero.headlineAccent)}
             {dict.hero.headlineAfter ? (

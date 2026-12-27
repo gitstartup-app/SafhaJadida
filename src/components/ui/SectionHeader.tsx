@@ -1,5 +1,5 @@
 import { IsolateLatin } from "@/components/blog/IsolateLatin";
-import { SplitHeading } from "@/components/ui/SplitHeading";
+import { SplitHeading, splitHeadingName } from "@/components/ui/SplitHeading";
 
 function isolated(text: string) {
   return <IsolateLatin text={text} enabled={/[\u0600-\u06FF]/.test(text)} />;
@@ -49,7 +49,10 @@ export function SectionHeader({
         <span className={`type-micro ${kickerColor}`}>{isolated(eyebrow)}</span>
       </div>
 
-      <h2 className="type-display-lg max-w-[16em] text-pretty">
+      <h2
+        className="type-display-lg max-w-[16em] text-pretty"
+        aria-label={splitHeadingName(headlineBefore, headlineAccent, headlineAfter)}
+      >
         <SplitHeading
           before={headlineBefore}
           accent={headlineAccent}
