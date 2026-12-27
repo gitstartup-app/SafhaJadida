@@ -178,6 +178,7 @@ function AfterSpecimen({
 
             <p
               className="mt-2.5 text-[21px] sm:text-[26px] leading-[1.15] text-[var(--color-ink)]"
+              aria-label={`${copy.headlineStart.trim()} ${copy.headlineAccent.trim()}`}
               style={{
                 fontFamily:
                   specimenDir === "rtl"
@@ -185,22 +186,24 @@ function AfterSpecimen({
                     : "var(--font-en-sans)",
               }}
             >
-              {copy.headlineStart.endsWith(" ") ? copy.headlineStart : `${copy.headlineStart} `}
-              <span
-                className="text-[var(--color-teal)]"
-                style={
-                  specimenDir === "rtl"
-                    ? {
-                        fontFamily: "var(--font-ar-display)",
-                        fontWeight: 700,
-                      }
-                    : {
-                        fontFamily: "var(--font-en-serif)",
-                        fontStyle: "italic",
-                      }
-                }
-              >
-                {copy.headlineAccent}
+              <span aria-hidden="true">
+                {copy.headlineStart.endsWith(" ") ? copy.headlineStart : `${copy.headlineStart} `}
+                <span
+                  className="text-[var(--color-teal)]"
+                  style={
+                    specimenDir === "rtl"
+                      ? {
+                          fontFamily: "var(--font-ar-display)",
+                          fontWeight: 700,
+                        }
+                      : {
+                          fontFamily: "var(--font-en-serif)",
+                          fontStyle: "italic",
+                        }
+                  }
+                >
+                  {copy.headlineAccent}
+                </span>
               </span>
             </p>
 

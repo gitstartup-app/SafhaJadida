@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "re
 import Link from "next/link";
 import { institutions, type EmirateName, type FeeBasis, type FeeLevel, type ProgrammeFee } from "@/data/institutions";
 import { Button } from "@/components/ui/Button";
-import { SplitHeading } from "@/components/ui/SplitHeading";
+import { SplitHeading, splitHeadingName } from "@/components/ui/SplitHeading";
 import { ChevronDown } from "@/components/ui/Icons";
 import { archInputClasses } from "@/components/ui/FormField";
 import { useLocale } from "@/context/LocaleContext";
@@ -182,14 +182,23 @@ export function FeesExplorer() {
       <header id="top" data-folio="FI" data-surface="light" className="border-b border-[var(--color-rule-light)]">
         <div className="folio-container py-8 sm:py-10">
           <p className="type-micro text-[var(--color-teal)]">{copy.hero.eyebrow}</p>
-          <h1 className="type-display-lg mt-3 max-w-[16em] text-balance">
-            <SplitHeading
-              before={copy.hero.headlineBefore}
-              accent={copy.hero.headlineAccent}
-              after={copy.hero.headlineAfter}
-              accentClassName="editorial-emphasis"
-              accentWrapper="em"
-            />
+          <h1
+            className="type-display-lg mt-3 max-w-[16em] text-balance"
+            aria-label={splitHeadingName(
+              copy.hero.headlineBefore,
+              copy.hero.headlineAccent,
+              copy.hero.headlineAfter,
+            )}
+          >
+            <span aria-hidden="true">
+              <SplitHeading
+                before={copy.hero.headlineBefore}
+                accent={copy.hero.headlineAccent}
+                after={copy.hero.headlineAfter}
+                accentClassName="editorial-emphasis"
+                accentWrapper="em"
+              />
+            </span>
           </h1>
           <p className="type-lead mt-4 max-w-[46rem] text-[var(--color-ink-secondary)]">{copy.hero.intro}</p>
           <p className="mt-4">

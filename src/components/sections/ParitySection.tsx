@@ -112,12 +112,14 @@ export function ParitySection({
           className="type-display-lg max-w-[18em] text-pretty"
           aria-label={splitHeadingName(copy.headlineBefore, copy.headlineAccent, copy.headlineAfter)}
         >
-          <SplitHeading
-            before={copy.headlineBefore}
-            accent={copy.headlineAccent}
-            after={copy.headlineAfter}
-            accentClassName="editorial-emphasis text-[var(--color-teal)]"
-          />
+          <span aria-hidden="true">
+            <SplitHeading
+              before={copy.headlineBefore}
+              accent={copy.headlineAccent}
+              after={copy.headlineAfter}
+              accentClassName="editorial-emphasis text-[var(--color-teal)]"
+            />
+          </span>
         </h2>
         <p className="type-lead mt-5 max-w-[62ch] text-[var(--color-ink-secondary)]">
           {isolated(copy.description)}

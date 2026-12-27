@@ -31,11 +31,19 @@ export function SplitHeading({
 
   return (
     <>
-      {beforeText ? isolated(accentText ? `${beforeText} ` : beforeText) : null}
-      {accentText ? (
-        <AccentTag className={accentClassName}>{isolated(accentText)}</AccentTag>
+      {beforeText ? (
+        <span aria-hidden="true">{isolated(accentText ? `${beforeText} ` : beforeText)}</span>
       ) : null}
-      {afterText ? <span className="heading-stop">{isolated(afterText)}</span> : null}
+      {accentText ? (
+        <AccentTag className={accentClassName} aria-hidden="true">
+          {isolated(accentText)}
+        </AccentTag>
+      ) : null}
+      {afterText ? (
+        <span className="heading-stop" aria-hidden="true">
+          {isolated(afterText)}
+        </span>
+      ) : null}
     </>
   );
 }

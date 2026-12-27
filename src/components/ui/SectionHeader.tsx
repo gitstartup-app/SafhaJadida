@@ -53,12 +53,14 @@ export function SectionHeader({
         className="type-display-lg max-w-[16em] text-pretty"
         aria-label={splitHeadingName(headlineBefore, headlineAccent, headlineAfter)}
       >
-        <SplitHeading
-          before={headlineBefore}
-          accent={headlineAccent}
-          after={headlineAfter}
-          accentClassName={`editorial-emphasis ${accentColor}`}
-        />
+        <span aria-hidden="true">
+          <SplitHeading
+            before={headlineBefore}
+            accent={headlineAccent}
+            after={headlineAfter}
+            accentClassName={`editorial-emphasis ${accentColor}`}
+          />
+        </span>
       </h2>
 
       {description ? (

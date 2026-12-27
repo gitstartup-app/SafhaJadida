@@ -141,12 +141,12 @@ export function Footer() {
               </p>
               <ul className="mt-2.5 flex flex-col gap-1.5 text-[0.84rem] text-[var(--color-paper-on-dark-muted)]">
                 {dict.footer.standards.map((std) => (
-                  <li key={std} className="flex items-center gap-2">
+                  <li key={std} className="flex items-center gap-2" aria-label={std}>
                     <span
                       aria-hidden="true"
                       className="h-1 w-1 bg-[var(--color-mint)]"
                     />
-                    <span>
+                    <span aria-hidden="true">
                       <IsolateLatin text={std} enabled={locale === "ar"} />
                     </span>
                   </li>
@@ -158,8 +158,10 @@ export function Footer() {
 
         {/* Bottom Copyright & Return Rule */}
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-5 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
-          <p>
-            <IsolateLatin text={dict.footer.copyright} enabled={locale === "ar"} />
+          <p aria-label={dict.footer.copyright}>
+            <span aria-hidden="true">
+              <IsolateLatin text={dict.footer.copyright} enabled={locale === "ar"} />
+            </span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <div

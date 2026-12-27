@@ -88,7 +88,9 @@ export function AgentSection() {
               </div>
               <div className="me-6 rounded-[var(--radius-arch)] border border-[var(--color-rule-light)] bg-[var(--color-paper)] p-3">
                 <p className="text-[0.7rem] font-semibold text-[var(--color-teal)]">{copy.agentLabel}</p>
-                <p className="mt-1">{isolated(copy.published.answerLead)}</p>
+                <p className="mt-1" aria-label={copy.published.answerLead}>
+                  <span aria-hidden="true">{isolated(copy.published.answerLead)}</span>
+                </p>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-[0.78rem]">
                   <div>
                     <dt className="text-[var(--color-ink-muted)]">{specimenParity.amountLabel}</dt>

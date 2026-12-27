@@ -1,6 +1,7 @@
 interface BrandMarkProps {
   variant?: "light" | "dark";
   compact?: boolean;
+  "aria-hidden"?: boolean;
 }
 
 /**
@@ -12,6 +13,7 @@ interface BrandMarkProps {
 export function BrandMark({
   variant = "light",
   compact = false,
+  "aria-hidden": ariaHidden,
 }: BrandMarkProps) {
   const isDark = variant === "dark";
   const primaryText = isDark
@@ -25,7 +27,7 @@ export function BrandMark({
   const frontSheetStroke = isDark ? "#f8f3e6" : "#14202b";
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="inline-flex items-center gap-3 select-none" aria-hidden={ariaHidden || undefined}>
       <svg
         width={compact ? 28 : 32}
         height={compact ? 28 : 32}

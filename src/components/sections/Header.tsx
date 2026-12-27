@@ -58,7 +58,7 @@ export function Header({ onFocusAudit }: HeaderProps) {
           className="inline-flex items-center focus-visible:outline-offset-4"
           aria-label={`${dict.brand.nameEn} — ${dict.brand.nameAr}`}
         >
-          <BrandMark variant="light" compact />
+          <BrandMark variant="light" compact aria-hidden />
         </a>
 
         {/* Desktop Editorial Navigation */}
