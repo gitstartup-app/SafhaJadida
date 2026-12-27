@@ -52,7 +52,7 @@ export const metadata: Metadata = {
   },
   description: POSITIONING.en.description,
   keywords: [
-    "AI-native education platform Gulf",
+    "AI platform for education in the Gulf",
     "Gulf university college school platform",
     "Arabic English institutional website",
     "verified admissions facts Gulf education",
@@ -98,8 +98,8 @@ const localeInitScript = `
   try {
     var saved = window.localStorage.getItem("safha-jadida-locale");
     var titles = {
-      en: "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
-      ar: "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج"
+      en: "Safha Jadida (صفحة جديدة) — The AI platform for education in the Gulf.",
+      ar: "صفحة جديدة | منصة الذكاء الاصطناعي للتعليم في الخليج"
     };
     var path = window.location.pathname;
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);

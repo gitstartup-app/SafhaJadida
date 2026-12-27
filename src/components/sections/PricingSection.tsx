@@ -58,9 +58,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       </ol>
 
       {/* Primary Asymmetric Engagement Ledger (Not 3 Identical Floating SaaS Cards) */}
-      <div className="mt-12 grid grid-cols-1 border-t border-[var(--color-rule-strong)] lg:grid-cols-12 lg:items-stretch">
+      <div className="mt-12 grid grid-cols-1 items-stretch border-t border-[var(--color-rule-strong)] lg:grid-cols-12">
         {/* Tier 01: Free Instant Audit — AED 0 */}
-        <article className="lg:col-span-3 flex flex-col justify-between border-b border-[var(--color-rule-light)] py-8 lg:border-b-0 lg:border-e lg:pe-7 lg:py-2">
+        <article className="flex h-full flex-col border-b border-[var(--color-rule-light)] py-8 lg:col-span-3 lg:border-b-0 lg:border-e lg:pe-7 lg:py-7">
           <div>
             <div className="border-b border-[var(--color-rule-light)] pb-3" />
 
@@ -92,7 +92,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </ul>
           </div>
 
-          <div className="mt-7 pt-2">
+          <div className="mt-auto pt-7">
             <Button
               variant="secondary"
               size="md"
@@ -106,7 +106,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
         </article>
 
         {/* Tier 02: Homepage Transformation Preview — AED 499 (RECOMMENDED FIRST STEP — 4 Cols, Elevated Architectural Plate) */}
-        <article className="lg:col-span-4 relative my-6 flex flex-col justify-between rounded-[var(--radius-arch)] border-2 border-[var(--color-teal)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-sheet)] overflow-hidden lg:mx-5">
+        <article className="relative my-6 flex h-full flex-col rounded-[var(--radius-arch)] border-2 border-[var(--color-teal)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-sheet)] overflow-hidden lg:col-span-4 lg:mx-5 lg:my-0">
           <div className="h-1 w-full bg-[var(--color-gold)]" />
 
           <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
@@ -147,7 +147,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </ul>
             </div>
 
-            <div className="mt-8 pt-2">
+            <div className="mt-auto pt-8">
               <Button
                 variant="primary"
                 size="lg"
@@ -162,7 +162,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
         </article>
 
         {/* Tier 03: Platform Launch — Quoted by scope */}
-        <article className="lg:col-span-5 flex flex-col justify-between border-t-2 border-[var(--color-gold)] py-8 lg:border-s lg:border-t-2 lg:ps-8 lg:py-2">
+        <article className="flex h-full flex-col border-t-2 border-[var(--color-gold)] py-8 lg:col-span-5 lg:border-s lg:border-t-2 lg:ps-8 lg:py-7">
           <div>
             <div className="flex items-center justify-end border-b border-[var(--color-rule-light)] pb-3.5">
               <span className="text-[0.75rem] font-semibold text-[var(--color-ink-muted)]">
@@ -200,7 +200,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </ul>
           </div>
 
-          <div className="mt-8 pt-2">
+          <div className="mt-auto pt-8">
             <Button
               variant="secondary"
               size="lg"
@@ -215,32 +215,30 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       </div>
 
       {/* Ongoing Institutional Stewardship Band: Care Plan — AED 999/month */}
-      <article className="mt-6 rounded-[var(--radius-arch)] border border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] p-6 sm:p-8 text-[var(--color-paper)]">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+      <article className="mt-6 rounded-[var(--radius-arch)] border border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] p-6 text-[var(--color-paper)] sm:p-8">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5">
               <span className="h-[1px] w-6 bg-[var(--color-gold)]" />
             </div>
 
-            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h3 className="text-[1.45rem] font-medium text-[var(--color-paper)]">
-                {isolated(carePlan.name)}
-              </h3>
-              <span className="tabular-nums-strict text-[1.65rem] font-light text-[var(--color-mint)]">
-                {isolated(
-                  carePlan.cadence
-                    ? `${carePlan.price} ${carePlan.cadence}`
-                    : carePlan.price,
-                )}
-              </span>
-            </div>
+            <h3 className="mt-3 text-[1.45rem] font-medium text-[var(--color-paper)]">
+              {isolated(carePlan.name)}
+            </h3>
+            <p className="tabular-nums-strict mt-1 text-[1.65rem] font-light text-[var(--color-mint)]">
+              {isolated(
+                carePlan.cadence
+                  ? `${carePlan.price} ${carePlan.cadence}`
+                  : carePlan.price,
+              )}
+            </p>
 
             <p className="mt-2.5 text-[0.9rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
               {isolated(carePlan.summary)}
             </p>
           </div>
 
-          <ul className="lg:col-span-5 grid grid-cols-1 gap-2.5 text-[0.875rem] text-[var(--color-paper)] sm:grid-cols-2 lg:border-s lg:border-[var(--color-rule-dark)] lg:ps-6">
+          <ul className="grid grid-cols-1 gap-2.5 text-[0.875rem] text-[var(--color-paper)] sm:grid-cols-2 lg:col-span-5 lg:border-s lg:border-[var(--color-rule-dark)] lg:ps-6">
             {carePlan.features.map((feat) => (
               <li key={feat} className="flex items-start gap-2.5">
                 <CheckTick
@@ -252,7 +250,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             ))}
           </ul>
 
-          <div className="lg:col-span-2 flex flex-col items-start lg:items-end gap-2">
+          <div className="flex flex-col items-stretch gap-2 lg:col-span-2 lg:items-end">
             <Button
               variant="onDarkPrimary"
               size="md"

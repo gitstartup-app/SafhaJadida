@@ -20,7 +20,10 @@ function walk(
       issues.push({ path, problem: "type-mismatch" });
       return;
     }
-    const allowEmpty = path === "faq.description";
+    const allowEmpty =
+      path === "faq.description" ||
+      path === "hero.headlineAfter" ||
+      path === "contact.headlineAfter";
     if (!allowEmpty && enValue.trim().length === 0) issues.push({ path: `${path}#en`, problem: "empty" });
     if (!allowEmpty && arValue.trim().length === 0) issues.push({ path: `${path}#ar`, problem: "empty" });
     return;

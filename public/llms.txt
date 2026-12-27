@@ -1,12 +1,12 @@
 # Safha Jadida — صفحة جديدة
 
-> The AI-native education platform for Gulf universities, colleges and schools.
+> The AI platform for education in the Gulf.
 >
-> منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج.
+> منصة الذكاء الاصطناعي للتعليم في الخليج
 
 ## Brand identity
 
-Safha Jadida (صفحة جديدة) is the AI-native education platform for universities, colleges, and schools across the Gulf.
+Safha Jadida (صفحة جديدة) is the AI platform for education for universities, colleges, and schools across the Gulf.
 
 Arabic at full quality. English for your team. Arabic and English share the same institutional facts.
 
@@ -14,7 +14,7 @@ The platform has three parts:
 
 - Institutional website: programmes, fees, deadlines and scholarships, fast and bilingual.
 - Admissions agent: answers parents and students from verified institutional facts, with a source, and refuses to invent unpublished information.
-- Teacher and student assistance: works from institution-approved educational material, with teacher review of generated content.
+- Smart AI assistant for teachers and students: works from institution-approved educational material, with teacher review of generated content.
 
 The founding cohort is a first group of institutions across the Gulf.
 

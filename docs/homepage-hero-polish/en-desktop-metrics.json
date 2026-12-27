@@ -1,0 +1,40 @@
+{
+  "agentLeft": {
+    "top": 2615,
+    "height": 195
+  },
+  "agentChat": {
+    "top": 2345,
+    "height": 735
+  },
+  "cards": [
+    {
+      "name": "Free Instant Audit",
+      "btnBottom": 5428,
+      "cardBottom": 5456,
+      "cardHeight": 651
+    },
+    {
+      "name": "Homepage Preview",
+      "btnBottom": 5426,
+      "cardBottom": 5456,
+      "cardHeight": 651
+    },
+    {
+      "name": "Platform Launch",
+      "btnBottom": 5428,
+      "cardBottom": 5456,
+      "cardHeight": 651
+    },
+    {
+      "name": "Care Plan",
+      "btnBottom": 5603,
+      "cardBottom": 5679,
+      "cardHeight": 199
+    }
+  ],
+  "careWidth": 519,
+  "pricingWidth": 1384,
+  "diagnosticHeading": "H2",
+  "bodyTextHasMerged": false
+}

@@ -27,7 +27,9 @@ export function HeroSection({ onFocusAudit }: HeroSectionProps) {
       <div className="folio-container">
         <p className="type-micro flex items-center gap-3 text-[var(--color-teal)]">
           <span className="tabular-nums-strict">{dict.hero.folio}</span>
+          {" "}
           <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
+          {" "}
           <span>{isolated(dict.hero.eyebrow)}</span>
         </p>
 
@@ -35,7 +37,9 @@ export function HeroSection({ onFocusAudit }: HeroSectionProps) {
           <span className="block">{isolated(dict.hero.headlineBefore.trim())}</span>
           <span className="editorial-emphasis mt-[0.08em] block overflow-visible text-[var(--color-teal)]">
             {isolated(dict.hero.headlineAccent)}
-            {dict.hero.headlineAfter}
+            {dict.hero.headlineAfter ? (
+              <span className="heading-stop">{dict.hero.headlineAfter}</span>
+            ) : null}
           </span>
         </h1>
 

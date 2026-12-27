@@ -30,8 +30,8 @@ export function Footer() {
       data-surface="dark"
       className="border-t border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] text-[var(--color-paper)]"
     >
-      <div className="folio-container py-14 sm:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div className="folio-container py-10 sm:py-12">
+        <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-10">
           {/* Colophon & Bilingual Mark (5 Cols) */}
           <div className="md:col-span-5">
             <BrandMark variant="dark" />
@@ -76,40 +76,6 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="mt-6 flex items-center gap-3">
-              <div
-                dir="ltr"
-                role="group"
-                aria-label={dict.nav.languageSwitchLabel}
-                className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-dark-strong)] p-0.5"
-              >
-                <button
-                  type="button"
-                  onClick={() => setLocale("en")}
-                  aria-pressed={locale === "en"}
-                  className={`min-h-11 min-w-11 px-3 text-[0.78rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
-                    locale === "en"
-                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
-                      : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
-                  }`}
-                >
-                  EN
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setLocale("ar")}
-                  aria-pressed={locale === "ar"}
-                  lang="ar"
-                  className={`min-h-11 min-w-11 px-3 text-[0.84rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
-                    locale === "ar"
-                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
-                      : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
-                  }`}
-                >
-                  عربي
-                </button>
-              </div>
-            </div>
           </div>
 
           {/* Navigation Anchors (3 Cols) */}
@@ -189,11 +155,43 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright & Return Rule */}
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-6 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-[var(--color-rule-dark)] pt-5 text-[0.8125rem] text-[var(--color-paper-on-dark-subtle)] sm:flex-row sm:items-center">
           <p>
             <IsolateLatin text={dict.footer.copyright} enabled={locale === "ar"} />
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <div
+              dir="ltr"
+              role="group"
+              aria-label={dict.nav.languageSwitchLabel}
+              className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-dark-strong)] p-0.5"
+            >
+              <button
+                type="button"
+                onClick={() => setLocale("en")}
+                aria-pressed={locale === "en"}
+                className={`min-h-11 min-w-11 px-3 text-[0.78rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                  locale === "en"
+                    ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
+                    : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale("ar")}
+                aria-pressed={locale === "ar"}
+                lang="ar"
+                className={`min-h-11 min-w-11 px-3 text-[0.84rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                  locale === "ar"
+                    ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
+                    : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
+                }`}
+              >
+                عربي
+              </button>
+            </div>
             <a
               href="/sitemap.xml"
               className="font-medium text-[var(--color-mint)] hover:text-[var(--color-paper)]"

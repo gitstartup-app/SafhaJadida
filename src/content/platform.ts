@@ -126,33 +126,33 @@ export const OFFER_COPY: Record<Locale, Record<OfferId, OfferCopy>> = {
 export const POSITIONING = {
   en: {
     title:
-      "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
+      "Safha Jadida (صفحة جديدة) — The AI platform for education in the Gulf.",
     description:
-      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
-    ogTitle: "Safha Jadida — The AI-native education platform for Gulf institutions",
+      "A bilingual website that turns visitors into students, an admissions agent that answers from verified facts, and a smart AI assistant for teachers and students — Arabic and English, equal in every detail.",
+    ogTitle: "Safha Jadida — The AI platform for education in the Gulf",
     ogDescription:
-      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
+      "A bilingual website that turns visitors into students, an admissions agent that answers from verified facts, and a smart AI assistant for teachers and students — Arabic and English, equal in every detail.",
     twitterTitle:
-      "Safha Jadida (صفحة جديدة) — AI-native education platform for the Gulf",
+      "Safha Jadida (صفحة جديدة) — The AI platform for education in the Gulf",
     twitterDescription:
-      "The AI-native education platform for Gulf universities, colleges and schools. Arabic and English at full quality.",
+      "The AI platform for education in the Gulf. Arabic and English, equal in every detail.",
     organizationDescription:
-      "AI-native education platform for universities, colleges, and schools across the Gulf. A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students.",
+      "The AI platform for education in the Gulf. A bilingual website that turns visitors into students, an admissions agent that answers from verified facts, and a smart AI assistant for teachers and students.",
     softwareName: "Safha Jadida",
     softwareDescription:
-      "AI-native education platform for Gulf universities, colleges and schools. Fast bilingual website, admissions agent, and teacher and student assistance.",
+      "The AI platform for education in the Gulf. Fast bilingual website, admissions agent, and smart AI assistant for teachers and students.",
   },
   ar: {
     title:
-      "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج",
+      "صفحة جديدة | منصة الذكاء الاصطناعي للتعليم في الخليج",
     description:
-      "موقع سريع بالعربية والإنجليزية، ووكيل قبول يجيب من حقائق موثّقة، ومساندة للمعلمين والطلاب — منصة واحدة، بالعربية والإنجليزية بجودة كاملة.",
-    ogTitle: "صفحة جديدة — منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج",
+      "موقع ثنائي اللغة يحوّل الزوار إلى طلاب، ووكيل قبول يجيب من معلومات موثّقة، ومساعد ذكاء اصطناعي ذكي للمعلمين والطلاب — بالعربية والإنجليزية، متساويتان في كل تفصيلة.",
+    ogTitle: "صفحة جديدة — منصة الذكاء الاصطناعي للتعليم في الخليج",
     ogDescription:
-      "موقع سريع بالعربية والإنجليزية، ووكيل قبول يجيب من حقائق موثّقة، ومساندة للمعلمين والطلاب — منصة واحدة، بالعربية والإنجليزية بجودة كاملة.",
-    twitterTitle: "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج",
+      "موقع ثنائي اللغة يحوّل الزوار إلى طلاب، ووكيل قبول يجيب من معلومات موثّقة، ومساعد ذكاء اصطناعي ذكي للمعلمين والطلاب — بالعربية والإنجليزية، متساويتان في كل تفصيلة.",
+    twitterTitle: "صفحة جديدة | منصة الذكاء الاصطناعي للتعليم في الخليج",
     twitterDescription:
-      "منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج. العربية والإنجليزية بجودة كاملة.",
+      "منصة الذكاء الاصطناعي للتعليم في الخليج. العربية والإنجليزية، متساويتان في كل تفصيلة.",
   },
 } as const;
 
@@ -163,8 +163,8 @@ export const TERMINOLOGY = {
     homepagePreview: "Homepage Preview",
     carePlan: "Care Plan",
     admissionsAgent: "Admissions Agent",
-    teacherStudentAssistance: "Teacher and Student Assistance",
-    aiNativePlatform: "AI-native education platform",
+    teacherStudentAssistance: "Smart AI assistant for teachers and students",
+    aiNativePlatform: "AI platform for education",
     structuredFacts: "structured facts",
     verifiedFacts: "verified facts",
     bilingualParity: "Arabic-English parity",
@@ -178,8 +178,8 @@ export const TERMINOLOGY = {
     homepagePreview: "معاينة الصفحة الرئيسية",
     carePlan: "خطة الرعاية",
     admissionsAgent: "وكيل القبول",
-    teacherStudentAssistance: "مساعدة المعلم والطالب",
-    aiNativePlatform: "منصة تعليمية وُلدت في عصر الذكاء الاصطناعي",
+    teacherStudentAssistance: "مساعد ذكاء اصطناعي ذكي للمعلمين والطلاب",
+    aiNativePlatform: "منصة الذكاء الاصطناعي للتعليم",
     structuredFacts: "حقائق منظّمة",
     verifiedFacts: "حقائق موثّقة",
     bilingualParity: "تطابق المحتوى العربي والإنجليزي",

@@ -103,7 +103,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
       headlineAccent: "Three ways it works for you",
       headlineAfter: ".",
       description:
-        "Website, admissions agent, and teacher and student assistance — one bilingual system.",
+        "Website, admissions agent, and smart AI assistant for teachers and students — one bilingual system.",
       items: [
         {
           id: "website",
@@ -129,7 +129,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
         },
         {
           id: "assistance",
-          title: "Teacher and student assistance",
+          title: "Smart AI assistant for teachers and students",
           description:
             "Works from your approved material. Teachers approve. Students understand.",
           bullets: [
@@ -228,7 +228,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
       headlineBefore: "منصة واحدة، ",
       headlineAccent: "تعمل لصالحكم بثلاث طرق",
       headlineAfter: ".",
-      description: "الموقع، ووكيل القبول، ومساعدة المعلم والطالب — نظام واحد ثنائي اللغة.",
+      description: "الموقع، ووكيل القبول، ومساعد ذكاء اصطناعي ذكي للمعلمين والطلاب — نظام واحد ثنائي اللغة.",
       items: [
         {
           id: "website",
@@ -254,7 +254,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
         },
         {
           id: "assistance",
-          title: "مساعدة المعلم والطالب",
+          title: "مساعد ذكاء اصطناعي ذكي للمعلمين والطلاب",
           description: "يعمل من موادكم المعتمدة. المعلم يعتمد، والطالب يفهم.",
           bullets: [
             "موادكم المعتمدة فقط",

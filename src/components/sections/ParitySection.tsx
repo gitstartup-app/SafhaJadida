@@ -102,7 +102,9 @@ export function ParitySection({
       <header>
         <div className="mb-4 flex items-center gap-3">
           <span className="type-micro tabular-nums-strict text-[var(--color-teal)]">{copy.folio}</span>
+          {" "}
           <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
+          {" "}
           <span className="type-micro text-[var(--color-teal)]">{isolated(copy.eyebrow)}</span>
         </div>
         <h2 className="type-display-lg max-w-[18em] text-pretty">
@@ -110,7 +112,7 @@ export function ParitySection({
           <span className="editorial-emphasis text-[var(--color-teal)]">
             {isolated(copy.headlineAccent)}
           </span>
-          {isolated(copy.headlineAfter)}
+          {copy.headlineAfter ? <span className="heading-stop">{isolated(copy.headlineAfter)}</span> : null}
         </h2>
         <p className="type-lead mt-5 max-w-[62ch] text-[var(--color-ink-secondary)]">
           {isolated(copy.description)}
@@ -151,19 +153,27 @@ export function ParitySection({
         </p>
       </div>
 
-      <div id="audit" data-folio={dict.proof.folio} className="mt-10 max-w-[42rem]">
-        <div className="mb-4 flex items-center gap-3">
-          <span className="type-micro tabular-nums-strict text-[var(--color-teal)]">{dict.proof.folio}</span>
-          <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
-          <span className="type-micro text-[var(--color-teal)]">{isolated(dict.proof.auditEyebrow)}</span>
+      <div
+        id="audit"
+        data-folio={dict.proof.folio}
+        className="mt-10 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
+      >
+        <div className="lg:col-span-5">
+          <div className="mb-4 flex items-center gap-3">
+            <span className="type-micro tabular-nums-strict text-[var(--color-teal)]">{dict.proof.folio}</span>
+            {" "}
+            <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
+            {" "}
+            <span className="type-micro text-[var(--color-teal)]">{isolated(dict.proof.auditEyebrow)}</span>
+          </div>
+          <h2 className="type-display-lg max-w-[16em] text-pretty text-[var(--color-ink)]">
+            {isolated(dict.proof.auditHeading)}
+          </h2>
+          <p className="type-lead mt-4 max-w-[42ch] text-[var(--color-ink-secondary)]">
+            {isolated(dict.proof.auditBody)}
+          </p>
         </div>
-        <p className="text-[1.05rem] font-medium text-[var(--color-ink)]">
-          {isolated(dict.proof.auditHeading)}
-        </p>
-        <p className="mt-2 max-w-[42ch] text-[0.95rem] leading-relaxed text-[var(--color-ink-secondary)]">
-          {isolated(dict.proof.auditBody)}
-        </p>
-        <div className="mt-5">
+        <div className="lg:col-span-7">
           <HeroAuditSection
             inputRef={auditInputRef}
             auditPhase={auditPhase}

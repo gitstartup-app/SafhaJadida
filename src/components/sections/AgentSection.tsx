@@ -35,8 +35,8 @@ export function AgentSection() {
         description={page.description}
       />
 
-      <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5 lg:pt-2">
           <ul className="flex flex-col gap-4">
             {page.differentiators.map((item) => (
               <li

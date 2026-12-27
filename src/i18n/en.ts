@@ -18,7 +18,7 @@ export const en: Dictionary = {
   brand: {
     nameEn: "Safha Jadida",
     nameAr: "صفحة جديدة",
-    tagline: "The AI-native platform for education in the Gulf.",
+    tagline: "The AI platform for education in the Gulf.",
   },
   nav: {
     items: [
@@ -39,14 +39,14 @@ export const en: Dictionary = {
   },
   hero: {
     folio: "01",
-    eyebrow: "For universities, colleges & schools in the Gulf",
-    headlineBefore: "The AI-native platform for ",
+    eyebrow: "For Gulf universities, colleges and schools",
+    headlineBefore: "The AI platform for ",
     headlineAccent: "education in the Gulf",
     headlineAfter: ".",
     description:
-      "A bilingual website that enrols, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English equal in every detail.",
+      "A bilingual website that turns visitors into students, an admissions agent that answers from verified facts, and a smart AI assistant for teachers and students — Arabic and English, equal in every detail.",
     primaryCta: "Get the free audit",
-    secondaryCta: "See the platform ↓",
+    secondaryCta: "Explore the platform",
     exploreCta: "View engagement plans",
     proofStrip: [
       { value: "Arabic = English.", label: "One verified record" },
@@ -646,7 +646,7 @@ export const en: Dictionary = {
         id: "what-is-safha",
         question: "What is Safha Jadida?",
         answer:
-          "The AI-native education platform for Gulf universities, colleges and schools: a bilingual website that enrols, an admissions agent that answers from verified facts, and assistance for teachers and students.",
+          "The AI platform for education in the Gulf: a bilingual website that turns visitors into students, an admissions agent that answers from verified facts, and a smart AI assistant for teachers and students.",
       },
       {
         id: "downtime",
@@ -676,7 +676,7 @@ export const en: Dictionary = {
         id: "ai-invent",
         question: "Does the AI invent curriculum or answers?",
         answer:
-          "No. Teacher and student assistance works only from your approved material, with teacher review. The admissions agent refuses facts that are not published.",
+          "No. The smart AI assistant for teachers and students works only from your approved material, with teacher review. The admissions agent refuses facts that are not published.",
       },
     ],
   },
@@ -758,7 +758,7 @@ export const en: Dictionary = {
   footer: {
     folio: "08",
     colophon:
-      "The AI-native platform for education in the Gulf.",
+      "The AI platform for education in the Gulf.",
     navigationHeading: "Navigation",
     presenceHeading: "Gulf Presence",
     cities: "Dubai · Abu Dhabi · Riyadh · Doha",

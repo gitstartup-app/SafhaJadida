@@ -1,0 +1,40 @@
+{
+  "agentLeft": {
+    "top": 2529,
+    "height": 203
+  },
+  "agentChat": {
+    "top": 2262,
+    "height": 739
+  },
+  "cards": [
+    {
+      "name": "التشخيص الفوري المجاني",
+      "btnBottom": 5315,
+      "cardBottom": 5343,
+      "cardHeight": 601
+    },
+    {
+      "name": "معاينة الصفحة الرئيسية",
+      "btnBottom": 5313,
+      "cardBottom": 5343,
+      "cardHeight": 601
+    },
+    {
+      "name": "إطلاق المنصة",
+      "btnBottom": 5315,
+      "cardBottom": 5343,
+      "cardHeight": 601
+    },
+    {
+      "name": "خطة الرعاية",
+      "btnBottom": 5495,
+      "cardBottom": 5574,
+      "cardHeight": 207
+    }
+  ],
+  "careWidth": 519,
+  "pricingWidth": 1384,
+  "diagnosticHeading": "H2",
+  "bodyTextHasMerged": false
+}

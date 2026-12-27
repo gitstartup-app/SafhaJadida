@@ -170,6 +170,17 @@ body {
   letter-spacing: 0 !important;
 }
 
+.heading-stop {
+  font-style: normal;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+}
+
+[dir="rtl"] .heading-stop {
+  font-family: var(--font-ar-display);
+  font-style: normal;
+}
+
 /* Editorial Link Underline Draw */
 .editorial-link {
   position: relative;
