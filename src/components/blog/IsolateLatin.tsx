@@ -26,13 +26,29 @@ export function IsolateLatin({ text, enabled }: { text: string; enabled: boolean
   if (lastIndex < spaced.length) parts.push(spaced.slice(lastIndex));
   if (parts.length === 0) return spaced;
 
-  return parts.map((part, partIndex) =>
-    typeof part === "string" ? (
-      part
-    ) : (
-      <bdi key={`${part.index}-${part.latin}-${partIndex}`} dir="ltr">
-        {part.latin}
-      </bdi>
-    ),
+  const nodes: Array<string | ReturnType<typeof latinNode>> = [];
+  parts.forEach((part, partIndex) => {
+    const prev = parts[partIndex - 1];
+    if (prev) {
+      const prevText = typeof prev === "string" ? prev : prev.latin;
+      const nextText = typeof part === "string" ? part : part.latin;
+      if (prevText && nextText && !/\s$/.test(prevText) && !/^\s/.test(nextText)) {
+        nodes.push(" ");
+      }
+    }
+    nodes.push(
+      typeof part === "string"
+        ? part
+        : latinNode(part.latin, `${part.index}-${part.latin}-${partIndex}`),
+    );
+  });
+  return nodes;
+}
+
+function latinNode(latin: string, key: string) {
+  return (
+    <bdi key={key} dir="ltr">
+      {latin}
+    </bdi>
   );
 }

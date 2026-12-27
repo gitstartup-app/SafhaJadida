@@ -5,6 +5,7 @@ import {
   Newsreader,
   Public_Sans,
 } from "next/font/google";
+import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -13,6 +14,11 @@ import { LocaleProvider } from "@/context/LocaleContext";
 import { siteJsonLd } from "@/lib/seo/site";
 import { POSITIONING } from "@/content/platform";
 import { SITE_URL } from "@/lib/site";
+import {
+  LOCALE_STORAGE_KEY,
+  localeDir,
+  parseLocale,
+} from "@/i18n/localePreference";
 import "./globals.css";
 
 const publicSans = Public_Sans({
@@ -96,7 +102,14 @@ export const viewport: Viewport = {
 const localeInitScript = `
 (function(){
   try {
-    var saved = window.localStorage.getItem("safha-jadida-locale");
+    var key = "safha-jadida-locale";
+    var stored = null;
+    try { stored = window.localStorage.getItem(key); } catch (e) {}
+    var cookieMatch = document.cookie.match(/(?:^|; )safha-jadida-locale=([^;]*)/);
+    var cookie = cookieMatch ? decodeURIComponent(cookieMatch[1]) : null;
+    var saved = (stored === "ar" || stored === "en") ? stored : ((cookie === "ar" || cookie === "en") ? cookie : null);
+    var html = document.documentElement;
+    var ssr = html.getAttribute("data-ssr-locale") || html.lang || "en";
     var titles = {
       en: "Safha Jadida (صفحة جديدة) — The AI platform for education in the Gulf.",
       ar: "صفحة جديدة | منصة الذكاء الاصطناعي للتعليم في الخليج"
@@ -104,26 +117,37 @@ const localeInitScript = `
     var path = window.location.pathname;
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);
     var isHome = path === "/" || path === "";
-    if (saved === "ar") {
-      document.documentElement.lang = "ar";
-      document.documentElement.dir = "rtl";
-      if (isHome) document.title = titles.ar;
-    } else if (saved === "en") {
-      document.documentElement.lang = "en";
-      document.documentElement.dir = "ltr";
-      if (isHome) document.title = titles.en;
+    if (saved === "ar" || saved === "en") {
+      html.lang = saved;
+      html.dir = saved === "ar" ? "rtl" : "ltr";
+      try { window.localStorage.setItem(key, saved); } catch (e) {}
+      document.cookie = key + "=" + saved + ";path=/;max-age=31536000;samesite=lax";
+      if (isHome) document.title = titles[saved];
+      if (saved !== ssr) {
+        var synced = false;
+        try { synced = window.sessionStorage.getItem("safha-jadida-locale-sync") === saved; } catch (e) {}
+        if (!synced) {
+          try { window.sessionStorage.setItem("safha-jadida-locale-sync", saved); } catch (e) {}
+          window.location.reload();
+        }
+      } else {
+        try { window.sessionStorage.removeItem("safha-jadida-locale-sync"); } catch (e) {}
+      }
     }
   } catch (e) {}
 })();
 `;
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
   const fontClasses = `${publicSans.variable} ${newsreader.variable} ${amiri.variable} ${ibmPlexArabic.variable}`;
+  const cookieStore = await cookies();
+  const locale = parseLocale(cookieStore.get(LOCALE_STORAGE_KEY)?.value) ?? "en";
 
   return (
     <html
-      lang="en"
-      dir="ltr"
+      lang={locale}
+      dir={localeDir(locale)}
+      data-ssr-locale={locale}
       suppressHydrationWarning
       className={fontClasses}
     >
@@ -136,7 +160,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <JsonLd data={siteJsonLd()} />
       </head>
       <body>
-        <LocaleProvider>{children}</LocaleProvider>
+        <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
         <Analytics />
         <SpeedInsights />
       </body>

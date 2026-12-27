@@ -220,7 +220,7 @@ export const ar: Dictionary = {
     eyebrow: "الموقع",
     headlineBefore: "من بوابة مزدحمة إلى ",
     headlineAccent: "موقع مؤسسي واضح",
-    headlineAfter: ".",
+    headlineAfter: "",
     description:
       "اسحبوا الفاصل لمقارنة البوابة الحالية بموقع صفحة جديدة.",
     beforeLabel: "قبل: البوابة القديمة",
@@ -388,7 +388,7 @@ export const ar: Dictionary = {
     eyebrow: "الدليل",
     headlineBefore: "السرعة، والتطابق، ",
     headlineAccent: "والجاهزية للذكاء الاصطناعي وللوكيل",
-    headlineAfter: ".",
+    headlineAfter: "",
     description:
       "ينظر الفحص إلى السرعة، وتطابق العربية والإنجليزية، والجاهزية للذكاء الاصطناعي، وإمكان أن يجيب وكيل القبول من حقائق منظّمة.",
     diagramTitle: "ما الذي يتغير في صفحة القبول",
@@ -500,7 +500,7 @@ export const ar: Dictionary = {
       },
     ],
     auditEyebrow: "التشخيص",
-    auditHeading: "اكتشفوا أين يخسر موقعكم الطلاب.",
+    auditHeading: "اكتشفوا أين يخسر موقعكم الطلاب",
     auditBody:
       "أدخلوا موقعكم، وسنقيس السرعة وتطابق العربية والإنجليزية ومدى جاهزية معلوماتكم للبحث بالذكاء الاصطناعي والوكلاء.",
   },
@@ -509,7 +509,7 @@ export const ar: Dictionary = {
     eyebrow: "الأسعار",
     headlineBefore: "ابدأوا بالدليل، ",
     headlineAccent: "ثم أطلقوا المنصة",
-    headlineAfter: ".",
+    headlineAfter: "",
     description:
       "تشخيص مجاني، ثم معاينة للصفحة الرئيسية، ثم إطلاق المنصة، ثم رعاية مستمرة. جميع الأسعار بالدرهم.",
     tiers: [
@@ -588,7 +588,7 @@ export const ar: Dictionary = {
     eyebrow: "آلية العمل",
     headlineBefore: "أربع مراحل واضحة. ",
     headlineAccent: "من غير تعطيل العمل",
-    headlineAfter: ".",
+    headlineAfter: "",
     description:
       "صُممت المراحل حول التقويم الأكاديمي وفرق تقنية المعلومات في الجامعات والمدارس. تبقى البوابة الحالية وأنظمة الطلبة والبريد تعمل حتى لحظة الإطلاق المتفق عليها.",
     deliverableLabel: "المخرج الرئيس",
@@ -637,7 +637,7 @@ export const ar: Dictionary = {
     eyebrow: "الأسئلة الشائعة",
     headlineBefore: "إجابات ",
     headlineAccent: "عن أسئلتكم",
-    headlineAfter: ".",
+    headlineAfter: "",
     description: "",
     reassuranceTitle: "هل تحتاجون جلسة تقنية للجنة تقنية المعلومات أو المشتريات؟",
     reassuranceBody:
@@ -827,7 +827,7 @@ export const ar: Dictionary = {
       eyebrow: "سجل الرسوم",
       headlineBefore: "الرسوم الدراسية في جامعات أبوظبي ودبي: ",
       headlineAccent: "اقرأوا الرقم على أساسه",
-      headlineAfter: ".",
+      headlineAfter: "",
       intro:
         "رسوم منشورة من الموقع الرسمي لكل مؤسسة، مع رابط المصدر وتاريخ التحقق. بلا تقديرات وبلا أرقام مختلقة.",
       facts: ["أبوظبي ودبي", "أساس احتساب الرسوم كما نُشر", "الرسوم غير المنشورة تبقى ظاهرة"],

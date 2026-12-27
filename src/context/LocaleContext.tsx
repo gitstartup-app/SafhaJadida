@@ -14,8 +14,13 @@ import {
 import { useRouter } from "next/navigation";
 import { getDictionary, type Dictionary, type Locale } from "@/i18n";
 import { applyDocumentMeta } from "@/components/fees/usePageMeta";
+import {
+  LOCALE_STORAGE_KEY,
+  localeCookie,
+  parseLocale,
+} from "@/i18n/localePreference";
 
-export const LOCALE_STORAGE_KEY = "safha-jadida-locale";
+export { LOCALE_STORAGE_KEY };
 
 interface LocaleContextValue {
   locale: Locale;
@@ -28,16 +33,21 @@ interface LocaleContextValue {
 
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
+function readCookieLocale(): Locale | null {
+  if (typeof document === "undefined") return null;
+  const match = document.cookie.match(/(?:^|; )safha-jadida-locale=([^;]*)/);
+  return parseLocale(match?.[1] ? decodeURIComponent(match[1]) : null);
+}
+
 function readStoredLocale(): Locale {
   if (typeof window === "undefined") return "en";
   try {
-    const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (saved === "ar" || saved === "en") return saved;
+    const saved = parseLocale(window.localStorage.getItem(LOCALE_STORAGE_KEY));
+    if (saved) return saved;
   } catch {
     // Ignore storage access errors in restricted browsing contexts
   }
-  const docLang = document.documentElement.lang;
-  return docLang === "ar" ? "ar" : "en";
+  return readCookieLocale() ?? (document.documentElement.lang === "ar" ? "ar" : "en");
 }
 
 function isHomePath(): boolean {
@@ -57,6 +67,7 @@ function applyDocumentLocale(next: Locale, persist: boolean) {
     applyDocumentMeta(nextDict.meta.title, nextDict.meta.description);
   }
 
+  document.cookie = localeCookie(next);
   if (!persist) return;
   try {
     window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
@@ -87,11 +98,17 @@ function captureAnchorSection(): { id: string; topOffset: number } | null {
   };
 }
 
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  // Match the server render. Stored Arabic is applied in layout effect, before paint.
+export function LocaleProvider({
+  children,
+  initialLocale = "en",
+}: {
+  children: ReactNode;
+  initialLocale?: Locale;
+}) {
+  // Match the server render from the locale cookie. Storage is re-checked before paint.
   const router = useRouter();
-  const [locale, setLocaleState] = useState<Locale>("en");
-  const localeRef = useRef<Locale>("en");
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
+  const localeRef = useRef<Locale>(initialLocale);
   const redirectRef = useRef<((next: Locale) => string | null) | null>(null);
 
   useLayoutEffect(() => {

@@ -4,6 +4,7 @@ import type { RefObject } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import { FolioSection } from "@/components/ui/FolioSection";
+import { SplitHeading } from "@/components/ui/SplitHeading";
 import { CheckTick } from "@/components/ui/Icons";
 import {
   HeroAuditSection,
@@ -108,11 +109,12 @@ export function ParitySection({
           <span className="type-micro text-[var(--color-teal)]">{isolated(copy.eyebrow)}</span>
         </div>
         <h2 className="type-display-lg max-w-[18em] text-pretty">
-          {isolated(copy.headlineBefore)}
-          <span className="editorial-emphasis text-[var(--color-teal)]">
-            {isolated(copy.headlineAccent)}
-          </span>
-          {copy.headlineAfter ? <span className="heading-stop">{isolated(copy.headlineAfter)}</span> : null}
+          <SplitHeading
+            before={copy.headlineBefore}
+            accent={copy.headlineAccent}
+            after={copy.headlineAfter}
+            accentClassName="editorial-emphasis text-[var(--color-teal)]"
+          />
         </h2>
         <p className="type-lead mt-5 max-w-[62ch] text-[var(--color-ink-secondary)]">
           {isolated(copy.description)}

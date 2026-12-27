@@ -1,0 +1,286 @@
+[
+  {
+    "locale": "en",
+    "label": "desktop",
+    "early": {
+      "lang": "en",
+      "dir": "ltr",
+      "ssr": "en",
+      "h1": "The AI platform for\neducation in the Gulf.",
+      "stored": "en"
+    },
+    "late": {
+      "lang": "en",
+      "dir": "ltr",
+      "h1": "The AI platform for\neducation in the Gulf.",
+      "headings": [
+        {
+          "innerText": "The AI platform for\neducation in the Gulf.",
+          "textContent": "The AI platform for education in the Gulf."
+        },
+        {
+          "innerText": "One platform. Three ways it works for you.",
+          "textContent": "One platform. Three ways it works for you."
+        },
+        {
+          "innerText": "Answers day and night, from verified facts.",
+          "textContent": "Answers day and night, from verified facts."
+        },
+        {
+          "innerText": "Arabic and English, equal in every detail.",
+          "textContent": "Arabic and English, equal in every detail."
+        },
+        {
+          "innerText": "See where your website loses students.",
+          "textContent": "See where your website loses students."
+        },
+        {
+          "innerText": "Start with proof. Then launch the platform.",
+          "textContent": "Start with proof. Then launch the platform."
+        },
+        {
+          "innerText": "Questions, answered.",
+          "textContent": "Questions, answered."
+        },
+        {
+          "innerText": "Open your new page.",
+          "textContent": "Open your new page."
+        }
+      ],
+      "footer": [
+        "The AI platform for education in the Gulf.",
+        "Contact",
+        "Social",
+        "Instagram",
+        "LinkedIn",
+        "TikTok",
+        "Navigation",
+        "FI Tuition fees",
+        "ED Blog",
+        "Platform",
+        "Agent",
+        "Gulf Presence",
+        "Dubai · Abu Dhabi · Riyadh · Doha",
+        "Institutional Standards",
+        "Zero-downtime migration architecture",
+        "True Arabic RTL & English parity",
+        "WCAG AA accessibility & Core Web Vitals",
+        "Structured JSON-LD & llms.txt ready",
+        "© 2026 Safha Jadida (صفحة جديدة). All rights reserved."
+      ]
+    }
+  },
+  {
+    "locale": "en",
+    "label": "390",
+    "early": {
+      "lang": "en",
+      "dir": "ltr",
+      "ssr": "en",
+      "h1": "The AI platform for\neducation in the Gulf.",
+      "stored": "en"
+    },
+    "late": {
+      "lang": "en",
+      "dir": "ltr",
+      "h1": "The AI platform for\neducation in the Gulf.",
+      "headings": [
+        {
+          "innerText": "The AI platform for\neducation in the Gulf.",
+          "textContent": "The AI platform for education in the Gulf."
+        },
+        {
+          "innerText": "One platform. Three ways it works for you.",
+          "textContent": "One platform. Three ways it works for you."
+        },
+        {
+          "innerText": "Answers day and night, from verified facts.",
+          "textContent": "Answers day and night, from verified facts."
+        },
+        {
+          "innerText": "Arabic and English, equal in every detail.",
+          "textContent": "Arabic and English, equal in every detail."
+        },
+        {
+          "innerText": "See where your website loses students.",
+          "textContent": "See where your website loses students."
+        },
+        {
+          "innerText": "Start with proof. Then launch the platform.",
+          "textContent": "Start with proof. Then launch the platform."
+        },
+        {
+          "innerText": "Questions, answered.",
+          "textContent": "Questions, answered."
+        },
+        {
+          "innerText": "Open your new page.",
+          "textContent": "Open your new page."
+        }
+      ],
+      "footer": [
+        "The AI platform for education in the Gulf.",
+        "Contact",
+        "Social",
+        "Instagram",
+        "LinkedIn",
+        "TikTok",
+        "Navigation",
+        "FI Tuition fees",
+        "ED Blog",
+        "Platform",
+        "Agent",
+        "Gulf Presence",
+        "Dubai · Abu Dhabi · Riyadh · Doha",
+        "Institutional Standards",
+        "Zero-downtime migration architecture",
+        "True Arabic RTL & English parity",
+        "WCAG AA accessibility & Core Web Vitals",
+        "Structured JSON-LD & llms.txt ready",
+        "© 2026 Safha Jadida (صفحة جديدة). All rights reserved."
+      ]
+    }
+  },
+  {
+    "locale": "ar",
+    "label": "desktop",
+    "early": {
+      "lang": "ar",
+      "dir": "rtl",
+      "ssr": "ar",
+      "h1": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+      "stored": "ar"
+    },
+    "late": {
+      "lang": "ar",
+      "dir": "rtl",
+      "h1": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+      "headings": [
+        {
+          "innerText": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+          "textContent": "منصة الذكاء الاصطناعي للتعليم في الخليج"
+        },
+        {
+          "innerText": "منصة واحدة، تعمل لصالحكم بثلاث طرق",
+          "textContent": "منصة واحدة، تعمل لصالحكم بثلاث طرق"
+        },
+        {
+          "innerText": "إجابات ليلًا ونهارًا، من معلومات موثّقة",
+          "textContent": "إجابات ليلًا ونهارًا، من معلومات موثّقة"
+        },
+        {
+          "innerText": "العربية والإنجليزية، متساويتان في كل تفصيلة",
+          "textContent": "العربية والإنجليزية، متساويتان في كل تفصيلة"
+        },
+        {
+          "innerText": "اكتشفوا أين يخسر موقعكم الطلاب",
+          "textContent": "اكتشفوا أين يخسر موقعكم الطلاب"
+        },
+        {
+          "innerText": "ابدأوا بالدليل، ثم أطلقوا المنصة",
+          "textContent": "ابدأوا بالدليل، ثم أطلقوا المنصة"
+        },
+        {
+          "innerText": "إجابات عن أسئلتكم",
+          "textContent": "إجابات عن أسئلتكم"
+        },
+        {
+          "innerText": "افتحوا صفحتكم الجديدة",
+          "textContent": "افتحوا صفحتكم الجديدة"
+        }
+      ],
+      "footer": [
+        "منصة الذكاء الاصطناعي للتعليم في الخليج.",
+        "التواصل",
+        "الحسابات",
+        "إنستغرام",
+        "لينكدإن",
+        "تيك توك",
+        "التنقل",
+        "FI الرسوم الدراسية",
+        "ED المقالات",
+        "المنصة",
+        "الوكيل",
+        "الحضور في الخليج",
+        "دبي · أبوظبي · الرياض · الدوحة",
+        "معايير التنفيذ",
+        "انتقال من غير توقف تشغيلي",
+        "تطابق المحتوى العربي والإنجليزي",
+        "معايير WCAG AA و Core Web Vitals",
+        "بيانات منظمة JSON-LD و ملف llms.txt",
+        "© 2026 صفحة جديدة ( Safha Jadida ). جميع الحقوق محفوظة."
+      ]
+    }
+  },
+  {
+    "locale": "ar",
+    "label": "390",
+    "early": {
+      "lang": "ar",
+      "dir": "rtl",
+      "ssr": "ar",
+      "h1": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+      "stored": "ar"
+    },
+    "late": {
+      "lang": "ar",
+      "dir": "rtl",
+      "h1": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+      "headings": [
+        {
+          "innerText": "منصة الذكاء الاصطناعي\nللتعليم في الخليج",
+          "textContent": "منصة الذكاء الاصطناعي للتعليم في الخليج"
+        },
+        {
+          "innerText": "منصة واحدة، تعمل لصالحكم بثلاث طرق",
+          "textContent": "منصة واحدة، تعمل لصالحكم بثلاث طرق"
+        },
+        {
+          "innerText": "إجابات ليلًا ونهارًا، من معلومات موثّقة",
+          "textContent": "إجابات ليلًا ونهارًا، من معلومات موثّقة"
+        },
+        {
+          "innerText": "العربية والإنجليزية، متساويتان في كل تفصيلة",
+          "textContent": "العربية والإنجليزية، متساويتان في كل تفصيلة"
+        },
+        {
+          "innerText": "اكتشفوا أين يخسر موقعكم الطلاب",
+          "textContent": "اكتشفوا أين يخسر موقعكم الطلاب"
+        },
+        {
+          "innerText": "ابدأوا بالدليل، ثم أطلقوا المنصة",
+          "textContent": "ابدأوا بالدليل، ثم أطلقوا المنصة"
+        },
+        {
+          "innerText": "إجابات عن أسئلتكم",
+          "textContent": "إجابات عن أسئلتكم"
+        },
+        {
+          "innerText": "افتحوا صفحتكم الجديدة",
+          "textContent": "افتحوا صفحتكم الجديدة"
+        }
+      ],
+      "footer": [
+        "منصة الذكاء الاصطناعي للتعليم في الخليج.",
+        "التواصل",
+        "الحسابات",
+        "إنستغرام",
+        "لينكدإن",
+        "تيك توك",
+        "التنقل",
+        "FI الرسوم الدراسية",
+        "ED المقالات",
+        "المنصة",
+        "الوكيل",
+        "الحضور في الخليج",
+        "دبي · أبوظبي · الرياض · الدوحة",
+        "معايير التنفيذ",
+        "انتقال من غير توقف تشغيلي",
+        "تطابق المحتوى العربي والإنجليزي",
+        "معايير WCAG AA و Core Web Vitals",
+        "بيانات منظمة JSON-LD و ملف llms.txt",
+        "© 2026 صفحة جديدة ( Safha Jadida ). جميع الحقوق محفوظة."
+      ]
+    }
+  }
+]

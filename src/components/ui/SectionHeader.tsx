@@ -1,4 +1,5 @@
 import { IsolateLatin } from "@/components/blog/IsolateLatin";
+import { SplitHeading } from "@/components/ui/SplitHeading";
 
 function isolated(text: string) {
   return <IsolateLatin text={text} enabled={/[\u0600-\u06FF]/.test(text)} />;
@@ -49,9 +50,12 @@ export function SectionHeader({
       </div>
 
       <h2 className="type-display-lg max-w-[16em] text-pretty">
-        {isolated(headlineBefore)}
-        <span className={`editorial-emphasis ${accentColor}`}>{isolated(headlineAccent)}</span>
-        {headlineAfter ? <span className="heading-stop">{isolated(headlineAfter)}</span> : null}
+        <SplitHeading
+          before={headlineBefore}
+          accent={headlineAccent}
+          after={headlineAfter}
+          accentClassName={`editorial-emphasis ${accentColor}`}
+        />
       </h2>
 
       {description ? (

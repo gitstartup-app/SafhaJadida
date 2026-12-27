@@ -227,7 +227,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
       eyebrow: "المنصة",
       headlineBefore: "منصة واحدة، ",
       headlineAccent: "تعمل لصالحكم بثلاث طرق",
-      headlineAfter: ".",
+      headlineAfter: "",
       description: "الموقع، ووكيل القبول، ومساعد ذكاء اصطناعي ذكي للمعلمين والطلاب — نظام واحد ثنائي اللغة.",
       items: [
         {
@@ -269,7 +269,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
       eyebrow: "وكيل القبول",
       headlineBefore: "إجابات ليلًا ونهارًا، ",
       headlineAccent: "من معلومات موثّقة",
-      headlineAfter: ".",
+      headlineAfter: "",
       description:
         "الرسم المنشور ومصدره وخطوة تالية واضحة — بالعربية أو الإنجليزية.",
       specimenNote: "تم التحقق من الأرقام في 17 ديسمبر 2026.",
@@ -310,7 +310,7 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
       eyebrow: "العربية والإنجليزية",
       headlineBefore: "العربية والإنجليزية، ",
       headlineAccent: "متساويتان في كل تفصيلة",
-      headlineAfter: ".",
+      headlineAfter: "",
       description:
         "سجل واحد ينشر اللغتين معًا: كل برنامج ورسم وموعد ومنحة، كاملة ومتطابقة بالعربية والإنجليزية. عربية مكتوبة بأسلوب أصيل وتصميم يراعي اتجاهها، وإنجليزية بالدقة نفسها. حدّث مرة واحدة، وتبقى اللغتان متزامنتين. لا صفحات ناقصة، ولا معلومات متضاربة، ولا نسخة من الدرجة الثانية.",
       proofPoints: [

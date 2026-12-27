@@ -104,6 +104,7 @@ export function BrandMark({
         >
           Safha Jadida
         </span>
+        {" "}
         <span
           aria-hidden="true"
           className={`hidden h-3.5 w-[1px] self-center ${compact ? "sm:inline-block" : "min-[380px]:inline-block"} ${

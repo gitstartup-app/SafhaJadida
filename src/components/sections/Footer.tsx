@@ -93,6 +93,7 @@ export function Footer() {
                   <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
                     FI
                   </span>
+                  {" "}
                   <span>{dict.fees.navLabel}</span>
                 </Link>
               </li>
@@ -105,6 +106,7 @@ export function Footer() {
                   <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
                     ED
                   </span>
+                  {" "}
                   <span>{dict.blog.navLabel}</span>
                 </Link>
               </li>
