@@ -28,6 +28,8 @@ export interface ContactLeadInput {
   website: string;
   website_url?: string;
   plan: PlanId;
+  institution_type: string;
+  founding_interest?: boolean;
   message: string;
   language: LeadLanguage;
   company_website?: string;
@@ -67,6 +69,8 @@ export type NormalizedLead =
       email: string;
       website: string;
       plan: PlanId;
+      institutionType: "university" | "college" | "school";
+      foundingInterest: boolean;
       message: string;
       language: LeadLanguage;
     })
@@ -88,6 +92,7 @@ export type FieldErrorCode =
   | "invalid_email"
   | "invalid_url"
   | "invalid_plan"
+  | "invalid_institution_type"
   | "invalid_language"
   | "too_short"
   | "too_long";

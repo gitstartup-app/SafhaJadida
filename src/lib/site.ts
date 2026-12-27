@@ -9,7 +9,7 @@ export const SITE_LOGO_PATH = "/brand/logo.svg";
  * Bump this when the homepage's visible content changes.
  * Sitemap lastModified for `/` uses it instead of a build timestamp.
  */
-export const HOME_CONTENT_UPDATED = "2026-12-17";
+export const HOME_CONTENT_UPDATED = "2026-12-27";
 
 export const SITE_SOCIAL = [
   "https://www.instagram.com/safhajadida.site/",

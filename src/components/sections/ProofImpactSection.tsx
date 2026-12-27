@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useLocale } from "@/context/LocaleContext";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -13,7 +15,7 @@ export function ProofImpactSection() {
 
   return (
     <FolioSection
-      id="impact"
+      id="proof"
       folio={dict.proof.folio}
       surface="teal-dark"
     >
@@ -35,7 +37,7 @@ export function ProofImpactSection() {
         {/* Right Evidence Column (8 Cols) */}
         <div className="lg:col-span-8 flex flex-col gap-12">
           <div className="border border-[var(--color-gold)] bg-[rgba(201,162,39,0.08)] px-4 py-3">
-            <p className="type-micro text-[var(--color-gold)]">
+            <p className="type-micro text-[var(--color-mint)]">
               {dict.proof.specimenLabel}
             </p>
             <p className="mt-1.5 max-w-[68ch] text-[0.84rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
@@ -81,7 +83,7 @@ export function ProofImpactSection() {
           {/* Bespoke Architectural Schematic: Legacy Friction Maze vs. Safha Jadida Funnel + AI Layer */}
           <div className="rounded-[var(--radius-arch)] border border-[var(--color-rule-dark)] bg-[rgba(11,102,85,0.42)] p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-rule-dark)] pb-4">
-              <p className="type-micro text-[var(--color-gold)]">
+              <p className="type-micro text-[var(--color-mint)]">
                 {dict.proof.diagramTitle}
               </p>
               <span className="rounded-[2px] border border-[rgba(127,216,194,0.35)] px-2.5 py-0.5 text-[0.6875rem] font-semibold tracking-[0.06em] text-[var(--color-mint)]">
@@ -104,7 +106,9 @@ export function ProofImpactSection() {
                       <span className="tabular-nums-strict inline-flex h-5 w-5 shrink-0 items-center justify-center border border-[rgba(248,243,230,0.22)] text-[0.7rem] text-[var(--color-paper-on-dark-subtle)]">
                         {i + 1}
                       </span>
-                      <span>{step}</span>
+                      <span>
+                        <IsolateLatin text={step} enabled={!isPureLtrToken(step)} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -112,7 +116,7 @@ export function ProofImpactSection() {
 
               {/* Renewed Safha Jadida Column */}
               <div className="border border-[var(--color-mint)] bg-[rgba(11,102,85,0.55)] p-4">
-                <p className="text-[0.8125rem] font-semibold text-[var(--color-mint)]">
+                <p className="text-[0.8125rem] font-semibold text-[var(--color-paper)]">
                   {dict.proof.diagramRenewedLabel}
                 </p>
                 <ol className="mt-3.5 flex flex-col gap-2.5">
@@ -124,7 +128,9 @@ export function ProofImpactSection() {
                       <span className="tabular-nums-strict inline-flex h-5 w-5 shrink-0 items-center justify-center bg-[var(--color-gold)] text-[0.7rem] font-bold text-[var(--color-ink)]">
                         {i + 1}
                       </span>
-                      <span>{step}</span>
+                      <span>
+                        <IsolateLatin text={step} enabled={!isPureLtrToken(step)} />
+                      </span>
                     </li>
                   ))}
                 </ol>
@@ -173,7 +179,7 @@ export function ProofImpactSection() {
                 >
                   <div className="md:col-span-7">
                     <div className="flex items-center gap-2.5 text-[0.75rem]">
-                      <span className="tabular-nums-strict font-semibold text-[var(--color-gold)]">
+                      <span className="tabular-nums-strict font-semibold text-[var(--color-mint)]">
                         {dossier.folio}
                       </span>
                       <span className="text-[var(--color-mint)] font-medium">
@@ -206,6 +212,34 @@ export function ProofImpactSection() {
                 </article>
               ))}
             </div>
+          </div>
+
+          <div className="border border-[var(--color-rule-dark)] p-5">
+            <p className="text-[1.05rem] leading-relaxed text-[var(--color-paper)]">
+              {dict.proof.feesTeaser}
+            </p>
+            <Link
+              href="/fees"
+              className="mt-4 inline-flex text-[0.92rem] font-medium text-[var(--color-mint)] underline decoration-[var(--color-gold)] underline-offset-4"
+            >
+              {dict.proof.feesLink}
+            </Link>
+          </div>
+
+          <div>
+            <h3 className="type-micro text-[var(--color-mint)]">{dict.proof.blogHeading}</h3>
+            <ul className="mt-4 flex flex-col gap-2">
+              {dict.proof.blogLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[0.95rem] text-[var(--color-paper)] underline decoration-[var(--color-rule-dark)] underline-offset-4 hover:text-[var(--color-mint)]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

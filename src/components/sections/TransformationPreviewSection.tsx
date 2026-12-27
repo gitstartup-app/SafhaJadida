@@ -69,9 +69,9 @@ function BeforeSpecimen({
             <p className="text-[10px] uppercase tracking-wider text-[#b7c4d1]">
               {copy.badge}
             </p>
-            <h3 className="mt-1.5 text-[15px] sm:text-[17px] font-bold leading-snug">
+            <p className="mt-1.5 text-[15px] sm:text-[17px] font-bold leading-snug">
               {copy.headline}
-            </h3>
+            </p>
             <p className="mt-2 text-[11px] leading-relaxed text-[#d7dfe7]">
               {copy.subtext}
             </p>
@@ -176,7 +176,7 @@ function AfterSpecimen({
               </span>
             </div>
 
-            <h3
+            <p
               className="mt-2.5 text-[21px] sm:text-[26px] leading-[1.15] text-[var(--color-ink)]"
               style={{
                 fontFamily:
@@ -202,7 +202,7 @@ function AfterSpecimen({
               >
                 {copy.headlineAccent}
               </span>
-            </h3>
+            </p>
 
             <p className="mt-2.5 max-w-[46ch] text-[12px] leading-relaxed text-[var(--color-ink-secondary)]">
               {copy.subtext}
@@ -285,7 +285,11 @@ function isPureLtrToken(value: string): boolean {
   return !/[\u0600-\u06FF]/.test(value);
 }
 
-export function TransformationPreviewSection() {
+export function TransformationPreviewSection({
+  embedded = false,
+}: {
+  embedded?: boolean;
+}) {
   const { locale, dir, dict } = useLocale();
   const isRtl = dir === "rtl";
   // sliderPos represents the physical X position of the Gold crease from the left edge (5..95%)
@@ -352,22 +356,22 @@ export function TransformationPreviewSection() {
   const isAfterPreset = renewedShare >= 75;
   const isSplitPreset = !isBeforePreset && !isAfterPreset;
 
-  return (
-    <FolioSection
-      id="transformation"
-      folio={dict.transformation.folio}
-      surface="paper"
-    >
+  const frame = (
+    <>
       {/* Asymmetric Editorial Header + Specimen Language Switcher */}
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <SectionHeader
-          folio={dict.transformation.folio}
-          eyebrow={dict.transformation.eyebrow}
-          headlineBefore={dict.transformation.headlineBefore}
-          headlineAccent={dict.transformation.headlineAccent}
-          headlineAfter={dict.transformation.headlineAfter}
-          description={dict.transformation.description}
-        />
+        {embedded ? (
+          <p className="type-micro text-[var(--color-teal)]">{dict.transformation.eyebrow}</p>
+        ) : (
+          <SectionHeader
+            folio={dict.transformation.folio}
+            eyebrow={dict.transformation.eyebrow}
+            headlineBefore={dict.transformation.headlineBefore}
+            headlineAccent={dict.transformation.headlineAccent}
+            headlineAfter={dict.transformation.headlineAfter}
+            description={dict.transformation.description}
+          />
+        )}
 
         {/* Independent Specimen Language Toggle & Presets */}
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -379,13 +383,13 @@ export function TransformationPreviewSection() {
               dir="ltr"
               role="group"
               aria-label={dict.transformation.specimenToggleLabel}
-              className="inline-flex h-9 items-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] p-0.5"
+              className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] p-0.5"
             >
               <button
                 type="button"
                 onClick={() => setSpecimenOverride("en")}
                 aria-pressed={specimenLocale === "en"}
-                className={`h-full px-2.5 text-[0.75rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                className={`min-h-11 min-w-11 px-2.5 text-[0.75rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
                   specimenLocale === "en"
                     ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
                     : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -398,7 +402,7 @@ export function TransformationPreviewSection() {
                 onClick={() => setSpecimenOverride("ar")}
                 aria-pressed={specimenLocale === "ar"}
                 lang="ar"
-                className={`h-full px-2.5 text-[0.8125rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                className={`min-h-11 min-w-11 px-2.5 text-[0.8125rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
                   specimenLocale === "ar"
                     ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
                     : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -410,11 +414,11 @@ export function TransformationPreviewSection() {
           </div>
 
           {/* Preset Quick-Jump Controls */}
-          <div className="inline-flex h-9 items-center rounded-[var(--radius-arch)] border border-[var(--color-rule-light)] bg-[var(--color-paper-elevated)] p-0.5 text-[0.75rem]">
+          <div className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-light)] bg-[var(--color-paper-elevated)] p-0.5 text-[0.75rem]">
             <button
               type="button"
               onClick={() => setSliderPos(presetBeforeVal)}
-              className={`h-full px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
+              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
                 isBeforePreset
                   ? "bg-[var(--color-ink)] text-[var(--color-paper)]"
                   : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -425,7 +429,7 @@ export function TransformationPreviewSection() {
             <button
               type="button"
               onClick={() => setSliderPos(50)}
-              className={`h-full px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
+              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
                 isSplitPreset
                   ? "bg-[var(--color-ink)] text-[var(--color-paper)]"
                   : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -436,7 +440,7 @@ export function TransformationPreviewSection() {
             <button
               type="button"
               onClick={() => setSliderPos(presetAfterVal)}
-              className={`h-full px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
+              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
                 isAfterPreset
                   ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
                   : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -566,6 +570,24 @@ export function TransformationPreviewSection() {
           </div>
         </div>
       </div>
+    </>
+  );
+
+  if (embedded) {
+    return (
+      <div id="hero-specimen" className="mt-10">
+        {frame}
+      </div>
+    );
+  }
+
+  return (
+    <FolioSection
+      id="transformation"
+      folio={dict.transformation.folio}
+      surface="paper"
+    >
+      {frame}
     </FolioSection>
   );
 }

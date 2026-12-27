@@ -1,8 +1,13 @@
 "use client";
 
 import { useLocale } from "@/context/LocaleContext";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+
+function isolated(text: string) {
+  return <IsolateLatin text={text} enabled={/[\u0600-\u06FF]/.test(text)} />;
+}
 
 export function ProcessSection() {
   const { dict } = useLocale();
@@ -57,10 +62,10 @@ export function ProcessSection() {
 
                 {/* Stage Title & Explanation */}
                 <h3 className="mt-6 text-[1.35rem] font-medium text-[var(--color-ink)]">
-                  {step.title}
+                  {isolated(step.title)}
                 </h3>
                 <p className="mt-2.5 text-[0.9rem] leading-relaxed text-[var(--color-ink-secondary)]">
-                  {step.summary}
+                  {isolated(step.summary)}
                 </p>
               </div>
 
@@ -71,7 +76,7 @@ export function ProcessSection() {
                     {dict.process.deliverableLabel}
                   </dt>
                   <dd className="mt-0.5 font-medium text-[var(--color-ink)]">
-                    {step.deliverable}
+                    {isolated(step.deliverable)}
                   </dd>
                 </div>
                 <div>
@@ -79,7 +84,7 @@ export function ProcessSection() {
                     {dict.process.itLoadLabel}
                   </dt>
                   <dd className="mt-0.5 font-medium text-[var(--color-teal-dark)]">
-                    {step.itLoad}
+                    {isolated(step.itLoad)}
                   </dd>
                 </div>
               </dl>

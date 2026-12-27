@@ -24,6 +24,8 @@ const contactLead: NormalizedLead = {
   email: "ada@alnoor.edu.ae",
   website: "https://alnoor.edu.ae/",
   plan: "renewal-sprint",
+  institutionType: "university",
+  foundingInterest: true,
   message: "Line one\n<img src=x onerror=alert(1)>",
   language: "en",
   utm: { utm_source: "partner" },

@@ -205,7 +205,7 @@ export function ArticleFrame({
             </h2>
             <p className="mt-4 text-[1.02rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">{essay.ctaBody}</p>
             <div className="mt-6">
-              <Button href="/#top" variant="onDarkPrimary" withArrow>
+              <Button href="/#audit" variant="onDarkPrimary" withArrow>
                 {essay.ctaLabel}
               </Button>
             </div>

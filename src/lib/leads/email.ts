@@ -4,7 +4,7 @@ import type { NormalizedLead, PlanId } from "@/lib/leads/types";
 const PLAN_LABELS: Record<PlanId, string> = {
   "free-audit": "Free Instant Audit",
   "homepage-preview": "Homepage Transformation Preview",
-  "renewal-sprint": "Website Renewal Sprint",
+  "renewal-sprint": "Platform Launch",
   "care-plan": "Care Plan",
 };
 
@@ -92,6 +92,8 @@ export function buildLeadEmail(lead: NormalizedLead): LeadEmail {
       ["Email", lead.email],
       ["Website", lead.website],
       ["Selected plan", `${PLAN_LABELS[lead.plan]} (${lead.plan})`],
+      ["Institution type", lead.institutionType],
+      ["Founding cohort interest", lead.foundingInterest ? "Yes" : "No"],
       ["Message", lead.message],
       ["Page language", language],
       ["Submitted at", `${dubai} (${lead.submittedAt})`],

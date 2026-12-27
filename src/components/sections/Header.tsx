@@ -41,7 +41,7 @@ export function Header({ onFocusAudit }: HeaderProps) {
       onFocusAudit();
       return;
     }
-    window.location.assign("/#top");
+    window.location.assign("/#audit");
   };
 
   return (
@@ -109,13 +109,13 @@ export function Header({ onFocusAudit }: HeaderProps) {
             dir="ltr"
             role="group"
             aria-label={dict.nav.languageSwitchLabel}
-            className="inline-flex h-9 items-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] p-0.5"
+            className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] p-0.5"
           >
             <button
               type="button"
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
-              className={`h-full px-2.5 text-[0.78rem] font-semibold tracking-[0.04em] transition-colors cursor-pointer rounded-[1px] ${
+              className={`min-h-11 min-w-11 px-2.5 text-[0.78rem] font-semibold tracking-[0.04em] transition-colors cursor-pointer rounded-[1px] ${
                 locale === "en"
                   ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
                   : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -129,7 +129,7 @@ export function Header({ onFocusAudit }: HeaderProps) {
               onClick={() => setLocale("ar")}
               aria-pressed={locale === "ar"}
               lang="ar"
-              className={`h-full px-2.5 text-[0.84rem] font-semibold transition-colors cursor-pointer rounded-[1px] ${
+              className={`min-h-11 min-w-11 px-2.5 text-[0.84rem] font-semibold transition-colors cursor-pointer rounded-[1px] ${
                 locale === "ar"
                   ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
                   : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
@@ -160,7 +160,7 @@ export function Header({ onFocusAudit }: HeaderProps) {
             aria-label={
               mobileOpen ? dict.nav.menuCloseLabel : dict.nav.menuOpenLabel
             }
-            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-teal-tint)] xl:hidden"
+            className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] text-[var(--color-ink)] hover:bg-[var(--color-teal-tint)] xl:hidden"
           >
             {mobileOpen ? <CloseCross /> : <MenuLines />}
           </button>

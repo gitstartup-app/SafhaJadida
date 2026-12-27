@@ -1,4 +1,5 @@
 import { isValidEmail, validateWebsiteUrl } from "@/lib/validation";
+import { isInstitutionType } from "@/content/homepage";
 import {
   UTM_KEYS,
   isPlanId,
@@ -92,6 +93,18 @@ function validateContact(input: Record<string, unknown>): LeadValidation {
   if (!planRaw) fields.plan = "required";
   else if (!isPlanId(planRaw)) fields.plan = "invalid_plan";
 
+  const institutionTypeRaw = singleLine(input.institution_type);
+  if (!institutionTypeRaw) fields.institution_type = "required";
+  else if (!isInstitutionType(institutionTypeRaw)) {
+    fields.institution_type = "invalid_institution_type";
+  }
+
+  const foundingInterest =
+    input.founding_interest === true ||
+    input.founding_interest === "true" ||
+    input.founding_interest === "on" ||
+    input.founding_interest === "yes";
+
   const message = clean(input.message);
   if (!message) fields.message = "required";
   else if (message.length < LIMITS.messageMin) fields.message = "too_short";
@@ -112,6 +125,8 @@ function validateContact(input: Record<string, unknown>): LeadValidation {
     typeof website !== "string" ||
     !planRaw ||
     !isPlanId(planRaw) ||
+    !institutionTypeRaw ||
+    !isInstitutionType(institutionTypeRaw) ||
     !message ||
     (language !== "en" && language !== "ar")
   ) {
@@ -127,6 +142,8 @@ function validateContact(input: Record<string, unknown>): LeadValidation {
       email,
       website,
       plan: planRaw,
+      institutionType: institutionTypeRaw,
+      foundingInterest,
       message,
       language,
       utm: readUtm(input),

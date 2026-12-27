@@ -1,0 +1,57 @@
+=== Approved pricing strings ===
+src/data/institutions.ts:96:        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
+src/data/institutions.ts:108:        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
+src/data/institutions.ts:245:        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
+src/data/institutions.ts:259:        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
+src/data/institutions.ts:378:        feeNoteAr: "89,250 درهمًا إماراتيًا شاملة ضريبة القيمة المضافة.",
+README.md:30:  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Platform Launch — Quoted by scope`, and horizontal `Care Plan — AED 999/month`).
+public/llms.txt:34:- Free Instant Audit — AED 0. Instant sample and 48-hour live manual review.
+public/llms.txt:35:- Homepage Transformation Preview — AED 499. Delivered in 5 business days; 100% credited toward Platform Launch.
+public/llms.txt:36:- Platform Launch — quoted by scope. Price determined after audit.
+public/llms.txt:37:- Care Plan — AED 999/month. Ongoing performance, parity, deadline and agent-question review.
+src/content/platform.ts:24:  /** Numeric AED amount. Null when the offer is quoted by scope. */
+src/content/platform.ts:69:      pricePlate: "AED 0",
+src/content/platform.ts:71:      planOption: "Free Instant Audit — AED 0",
+src/content/platform.ts:75:      pricePlate: "AED 499",
+src/content/platform.ts:78:      planOption: "Homepage Transformation Preview — AED 499 (Recommended)",
+src/content/platform.ts:82:      pricePlate: "Quoted by scope",
+src/content/platform.ts:84:      planOption: "Platform Launch — Quoted by scope",
+src/content/platform.ts:88:      pricePlate: "AED 999",
+src/content/platform.ts:92:      planOption: "Care Plan — AED 999 / month",
+src/content/platform.ts:98:      pricePlate: "0 درهم",
+src/content/platform.ts:100:      planOption: "التدقيق المجاني الفوري — 0 درهم",
+src/content/platform.ts:104:      pricePlate: "499 درهم",
+src/content/platform.ts:107:      planOption: "معاينة تحوّل الصفحة الرئيسية — 499 درهم (موصى بها)",
+src/content/platform.ts:111:      pricePlate: "يُسعَّر حسب النطاق",
+src/content/platform.ts:113:      planOption: "إطلاق المنصة — يُسعَّر حسب النطاق",
+src/content/platform.ts:117:      pricePlate: "999 درهم",
+src/content/platform.ts:121:      planOption: "خطة الرعاية — 999 درهم شهريًا",
+src/experience/facts.ts:5:  amountAr: "2,500 درهم إماراتي لكل ساعة معتمدة",
+docs/ARABIC_EDITORIAL.md:151:| Platform Launch | إطلاق المنصة | Replaces the old Renewal Sprint name. Quoted by scope. No numeric price. |
+docs/ARABIC_EDITORIAL.md:152:| Homepage Transformation Preview | معاينة تحوّل الصفحة الرئيسية | Keep AED 499. |
+docs/ARABIC_EDITORIAL.md:258:| Arabic prose, first mention in a section | `1,230 درهمًا إماراتيًا` |
+docs/ARABIC_EDITORIAL.md:259:| Arabic prose, later mentions in the same section | `1,230 درهمًا` |
+docs/ARABIC_EDITORIAL.md:260:| Arabic tables and compact fee rows | `1,230 درهم` |
+docs/ARABIC_EDITORIAL.md:261:| Safha Jadida service prices | `499 درهمًا` in a sentence; `499 درهم` on a price plate |
+docs/ARABIC_EDITORIAL.md:265:Service-price plates currently read `499 درهم`. Keep the figure; apply the table/plate rule.
+docs/ARABIC_CONTENT_AUDIT.md:135:Leave scores and telemetry numbers unchanged: 37, 67, 65, 85, 32, 11 MB / 11.2 MB, 6.4 s, 44%, prices 0 / 499 / quoted by scope / 999.
+src/content/homepage.ts:344:          "تنشر جامعة أبوظبي رسم ماجستير إدارة الأعمال: 2,940 درهمًا للساعة المعتمدة الواحدة. الضريبة غير مشمولة. العام الأكاديمي 2026/27.",
+src/content/homepage.ts:345:        amount: "2,940 درهمًا",
+src/content/homepage.ts:427:      publishedAmount: "2,940 درهمًا",
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:55:تنشر [جامعة ليوا](/fees/liwa-university) رسم دبلوم وبكالوريوس إدارة الأعمال عند 1,230 درهمًا إماراتيًا لكل ساعة معتمدة، غير شاملة ضريبة القيمة المضافة، للعام الأكاديمي 2026/2027. وتنشر [جامعة أبوظبي](/fees/abu-dhabi-university) رسم بكالوريوس إدارة الأعمال عند 1,800 درهمًا لكل ساعة معتمدة، غير شاملة الضريبة، للعام نفسه. وتنشر [جامعة العين](/fees/al-ain-university) رسم بكالوريوس كلية إدارة الأعمال في حرم أبوظبي عند 1,400 درهمًا لكل ساعة معتمدة. في صف جامعة العين هذا لم تُذكر الضريبة، ولم يُذكر العام الأكاديمي.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:57:يمكن وضع هذه الأرقام الثلاثة جنبًا إلى جنب بوصفها رسوم ساعة معتمدة فقط، ومع تلك التحفظات فقط. أما رسم بكالوريوس الهندسة في جامعة ليوا فرقم منشور مختلف: 1,660 درهمًا لكل ساعة معتمدة، غير شاملة الضريبة، للعام الأكاديمي 2026/2027، إلى جانب رسم الهندسة والحوسبة / تقنية المعلومات البالغ 1,320 درهمًا. استخدام 1,320 لبكالوريوس الهندسة يعني اعتماد الرسم الخطأ.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:61:تنشر [جامعة جميرا](/fees/jumeira-university) رسم بكالوريوس إدارة الأعمال (BBA) عند 1,650 درهمًا إماراتيًا لكل ساعة معتمدة، وتذكر 120 ساعة معتمدة. لم تُذكر الضريبة. تصف الجامعة هذه الأسعار بأنها دليل للتخطيط، وليست عرض سعر للرسوم. قد يعرض السجل حاصل ضرب الرسم في عدد الساعات بوصفه تقديرًا موسومًا. ذلك التقدير ليس عرض سعر، وهذا المقال لا يطبع الناتج كأن جامعة جميرا أصدرت به فاتورة.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:65:تنشر [الجامعة البريطانية في دبي](/fees/british-university-in-dubai) رسم بكالوريوس العلوم في إدارة الأعمال (BSc Business Management) عند 56,250 درهمًا إماراتيًا سنويًا، غير شاملة ضريبة القيمة المضافة. لم يُذكر العام الأكاديمي في ذلك الصف. وتنشر الجامعة نفسها رسم MBA عند 85,000 درهمًا لإجمالي رسوم البرنامج كاملًا، غير شاملة الضريبة، وتذكر ملاحظتها 89,250 درهمًا شاملة ضريبة القيمة المضافة. رقم البكالوريوس سنوي. رقم MBA يخص البرنامج كاملًا. لا تضعوا الرقمين في قائمة مرتبة واحدة.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:67:تنشر [جامعة دبي الطبية](/fees/dubai-medical-university) رسم برنامج MD عند 126,000 درهمًا إماراتيًا سنويًا، شاملة ضريبة القيمة المضافة، للعام الأكاديمي 2026/2027. هذا نوع مختلف من البرامج عن بكالوريوس إدارة الأعمال. الرقم السنوي الأعلى ليس، وحده، سببًا لوصف مؤسسة بأنها مرتفعة الرسوم.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:69:تنشر [كلية أبوظبي للإدارة](/fees/abu-dhabi-school-of-management) رسم MBA عند 3,667 درهمًا إماراتيًا لكل ساعة معتمدة للعام الأكاديمي 2026/2027، مع 30 ساعة معتمدة، ولم تُذكر الضريبة. ويذكر الدليل أيضًا إجمالي رسوم البرنامج كاملًا وقدره 110,000 درهمًا. لا يُستبدل ذلك الإجمالي بحاصل ضرب الرسم في عدد الساعات. أما صف ماجستير العلوم في تحليلات الأعمال (MSc Business Analytics) فرسم مختلف: 3,056 درهمًا لكل ساعة معتمدة على مدى 36 ساعة معتمدة. لا تستخدموا رسم MBA لهذا الصف.
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:91:| [جامعة ليوا](/fees/liwa-university)، دبلوم وبكالوريوس إدارة الأعمال | 1,230 درهم | لكل ساعة معتمدة | غير مشمولة | 2026/27 |
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:92:| [جامعة أبوظبي](/fees/abu-dhabi-university)، بكالوريوس إدارة الأعمال | 1,800 درهم | لكل ساعة معتمدة | غير مشمولة | 2026/27 |
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:93:| [الجامعة البريطانية في دبي](/fees/british-university-in-dubai)، بكالوريوس العلوم في إدارة الأعمال | 56,250 درهم | سنويًا | غير مشمولة | غير مذكور |
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:94:| [الجامعة البريطانية في دبي](/fees/british-university-in-dubai)، MBA | 85,000 درهم | البرنامج كاملًا | غير مشمولة | غير مذكور |
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:95:| [جامعة دبي الطبية](/fees/dubai-medical-university)، برنامج MD | 126,000 درهم | سنويًا | مشمولة | 2026/27 |
+content/blog/compare-university-tuition-fees-abu-dhabi-dubai-ar.mdx:97:ملاحظة MBA البالغة 89,250 درهمًا شاملة ضريبة القيمة المضافة هي عبارة المؤسسة نفسها، وليست برنامجًا ثانيًا. ورسم برنامج MD سنوي ويشمل الضريبة أصلًا.
+src/components/sections/ParitySection.tsx:82:              <dd className="mt-1 font-medium">2,940 درهمًا</dd>
+src/components/sections/PricingSection.tsx:47:        {/* Tier 01: Free Instant Audit — AED 0 */}
+src/components/sections/PricingSection.tsx:97:        {/* Tier 02: Homepage Transformation Preview — AED 499 (RECOMMENDED FIRST STEP — 4 Cols, Elevated Architectural Plate) */}
+src/components/sections/PricingSection.tsx:156:        {/* Tier 03: Platform Launch — Quoted by scope */}
+src/components/sections/PricingSection.tsx:212:      {/* Ongoing Institutional Stewardship Band: Care Plan — AED 999/month */}

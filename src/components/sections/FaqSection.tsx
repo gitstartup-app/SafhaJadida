@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocale } from "@/context/LocaleContext";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -16,6 +16,17 @@ export function FaqSection() {
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
+
+  useEffect(() => {
+    const openFromHash = () => {
+      if (window.location.hash === "#assistance") {
+        setOpenId("lms-replacement");
+      }
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   return (
     <FolioSection id="faq" folio={dict.faq.folio} surface="paper">
@@ -62,6 +73,7 @@ export function FaqSection() {
               return (
                 <div
                   key={item.id}
+                  id={item.id === "lms-replacement" ? "assistance" : undefined}
                   className="border-b border-[var(--color-rule-light)]"
                 >
                   <h3>

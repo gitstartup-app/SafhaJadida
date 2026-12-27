@@ -246,6 +246,12 @@ describe("fee filters and comparison", () => {
     expect(ar.fees.disclaimer.body).toContain("17 ديسمبر 2026");
     expect(ar.fees.disclaimer.body).toContain("صفحة جديدة غير تابعة للمؤسسات المدرجة");
     expect(ar.fees.hero.trustSentence).toBe("يرتبط كل رقم بمصدره الرسمي على موقع المؤسسة التعليمية.");
+    expect(en.fees.platformBanner.body).toBe(
+      "This is what structured facts look like — the admissions agent answers from data like this.",
+    );
+    expect(ar.fees.platformBanner.body).toBe(
+      "هكذا تبدو الحقائق المنظمة — ومن بيانات كهذه يجيب وكيل القبول.",
+    );
   });
 
   it("does not treat a credit-hour fee and a yearly fee as one ranking", () => {

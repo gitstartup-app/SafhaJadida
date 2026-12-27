@@ -1,7 +1,7 @@
 # Safha Jadida — Arabic editorial standards
 
-**Status:** Phase 1 lock. Do not rewrite live Arabic copy until Phase 2.  
-**Date:** 25 December 2026  
+**Status:** Phase 1 platform positioning is live in the dictionaries. Blog article bodies remain unchanged.  
+**Date:** 27 December 2026  
 **Companion inventory:** [`ARABIC_CONTENT_AUDIT.md`](ARABIC_CONTENT_AUDIT.md)
 
 This document is the rulebook for the Arabic rewrite. English remains the source of meaning and of every verified figure. Arabic is written from that meaning, in professional Modern Standard Arabic, for Gulf admissions, marketing, and digital managers.
@@ -143,13 +143,18 @@ Use one Arabic expression for each concept. Do not rotate synonyms.
 | Enquiry | استفسار | |
 | Lead | طلب التحاق محتمل | Use only when the English means a prospective application, not a sales lead. |
 | Conversion | تحويل الزائر إلى متقدّم | Do not write التحويل alone. |
-| Free audit | فحص مجاني للموقع | |
+| Free Instant Audit | التدقيق المجاني الفوري | Locked Phase 1 platform term. Replaces فحص مجاني للموقع. |
 | Fees register | سجل الرسوم | The comparison tool may be called أداة مقارنة الرسوم when the interface, not the dataset, is meant. |
 | Source | المصدر الرسمي | |
 | Verified on | تم التحقق بتاريخ | Current UI uses تم التحقق في and آخر تحقق. Align. |
 | Not published | غير منشورة / لم تنشر المؤسسة رسومها | Choose by grammar; do not invent a third formula. |
-| Renewal Sprint (product) | مشروع تجديد الموقع | Current سباق تجديد is a calque of “sprint”. Keep the English offer identity and the price; change only the Arabic label. |
+| Platform Launch | إطلاق المنصة | Replaces the old Renewal Sprint name. Quoted by scope. No numeric price. |
+| Homepage Transformation Preview | معاينة تحوّل الصفحة الرئيسية | Keep AED 499. |
 | Care Plan | خطة الرعاية | Keep the published price. |
+| Admissions Agent | وكيل القبول | Phased module after launch. Do not present as deployed. |
+| Teacher and Student Assistance | مساعدة المعلم والطالب | Phased module after launch. Do not present as deployed. |
+| AI-native education platform | منصة تعليمية وُلدت في عصر الذكاء الاصطناعي | Use a natural rendering where context requires. |
+| Per credit hour | للساعة المعتمدة الواحدة | Table shorthand may still use ساعة معتمدة. |
 
 ### Institution names
 

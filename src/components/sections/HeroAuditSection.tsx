@@ -10,7 +10,7 @@ import {
 import { useLocale } from "@/context/LocaleContext";
 import { validateWebsiteUrl } from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
-import { ArrowDown, CheckTick } from "@/components/ui/Icons";
+import { CheckTick } from "@/components/ui/Icons";
 import {
   archInputClasses,
   archInputErrorClasses,
@@ -95,62 +95,7 @@ export function HeroAuditSection({
         : dict.hero.auditSlip.statusReady;
 
   return (
-    <section
-      id="top"
-      data-folio="01"
-      data-surface="light"
-      className="paper-grain relative bg-[var(--color-paper)] text-[var(--color-ink)] pt-6 pb-10 sm:pt-14 lg:pt-16 lg:pb-16"
-    >
-      <div className="folio-container">
-        {/* Asymmetric 7 / 5 Architectural Hero Spread */}
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-14">
-          {/* Left Editorial Thesis Column (7 Cols) */}
-          <div className="lg:col-span-7 lg:pt-3">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="tabular-nums-strict type-micro text-[var(--color-gold)]">
-                {dict.hero.folio}
-              </span>
-              <span
-                aria-hidden="true"
-                className="h-[1px] w-8 bg-[var(--color-gold)]"
-              />
-              <span className="type-micro text-[var(--color-teal)]">
-                {dict.hero.eyebrow}
-              </span>
-            </div>
-
-            <h1 className="type-display-xl max-w-[14em] overflow-visible text-[var(--color-ink)] folio-rise">
-              <span className="block">{dict.hero.headlineBefore.trim()}</span>
-              <span className="editorial-emphasis mt-[0.08em] block overflow-visible text-[var(--color-teal)]">
-                {dict.hero.headlineAccent}
-                {dict.hero.headlineAfter}
-              </span>
-            </h1>
-
-            <p className="type-lead mt-6 max-w-[52ch] text-[var(--color-ink-secondary)]">
-              {dict.hero.description}
-            </p>
-
-            {/* Restrained Executive Secondary Links (Never Competing With Audit Slip) */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
-              <a
-                href="#transformation"
-                className="editorial-link text-[0.9375rem] font-medium text-[var(--color-teal)] hover:text-[var(--color-teal-dark)]"
-              >
-                <span>{dict.hero.secondaryCta}</span>
-                <ArrowDown size={14} />
-              </a>
-              <a
-                href="#pricing"
-                className="editorial-link text-[0.9375rem] font-medium text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-              >
-                <span>{dict.hero.exploreCta}</span>
-              </a>
-            </div>
-          </div>
-
-          {/* Right Interactive Focal Point (5 Cols) — Institutional Diagnostic Slip */}
-          <div className="lg:col-span-5 relative">
+    <div id="audit" className="relative">
             {/* Peeking Dark Teal Architectural Underside Sheet (Visual Metaphor: A Fresh Page Lifting Over Engineered Foundation) */}
             <div
               aria-hidden="true"
@@ -339,28 +284,6 @@ export function HeroAuditSection({
                 )}
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Architectural Benchmark Strip */}
-        <div className="mt-12 lg:mt-16 border-y border-[var(--color-rule-light)]">
-          <dl className="grid grid-cols-2 divide-y divide-[var(--color-rule-light)] sm:grid-cols-4 sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse">
-            {dict.hero.benchmarkStrip.map((item) => (
-              <div
-                key={item.label}
-                className="px-4 py-4 sm:px-5 sm:py-5 first:ps-0 last:pe-0"
-              >
-                <dt className="text-[0.78rem] text-[var(--color-ink-muted)]">
-                  {item.label}
-                </dt>
-                <dd className="tabular-nums-strict mt-1 text-[1.25rem] sm:text-[1.4rem] font-medium ltr:tracking-[-0.02em] text-[var(--color-ink)]">
-                  <bdi dir={/[\u0600-\u06FF]/.test(item.value) ? "rtl" : "ltr"}>{item.value}</bdi>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

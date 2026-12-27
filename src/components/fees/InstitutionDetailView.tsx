@@ -15,6 +15,7 @@ import {
 } from "@/lib/fees/model";
 import { SITE_NAME, SITE_NAME_AR } from "@/lib/site";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { FeesPlatformBanner } from "@/components/fees/FeesPlatformBanner";
 import {
   localizedInstitutionDescription,
   localizedInstitutionTitle,
@@ -171,6 +172,8 @@ export function InstitutionDetailView({ institution }: { institution: Institutio
           </p>
         </div>
       </section>
+
+      <FeesPlatformBanner />
     </article>
   );
 }

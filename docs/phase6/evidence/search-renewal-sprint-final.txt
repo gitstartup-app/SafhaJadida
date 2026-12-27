@@ -1,0 +1,38 @@
+=== GREP Renewal Sprint / old package names ===
+./src/i18n/coverage.test.ts:8:  "Renewal Sprint",
+./src/i18n/coverage.test.ts:9:  "Website Renewal Sprint",
+./src/i18n/coverage.test.ts:10:  "renewal sprint",
+./src/i18n/coverage.test.ts:11:  "مشروع تجديد الموقع",
+./src/lib/blog/content.test.ts:81:      expect(article.body).not.toMatch(/Renewal Sprint|مشروع تجديد الموقع/);
+./docs/ARABIC_EDITORIAL.md:151:| Platform Launch | إطلاق المنصة | Replaces the old Renewal Sprint name. Quoted by scope. No numeric price. |
+
+=== Internal lead id renewal-sprint (intentional) ===
+./src/i18n/en.ts:551:        id: "renewal-sprint",
+./src/i18n/en.ts:553:        name: OFFER_COPY.en["renewal-sprint"].name,
+./src/i18n/en.ts:554:        price: OFFER_COPY.en["renewal-sprint"].pricePlate,
+./src/i18n/en.ts:555:        priceNote: OFFER_COPY.en["renewal-sprint"].requiredDescription,
+./src/i18n/en.ts:734:        "renewal-sprint": OFFER_COPY.en["renewal-sprint"].planOption,
+./src/i18n/coverage.test.ts:41:    expect(en.pricing.tiers[2]?.name).toBe(OFFER_COPY.en["renewal-sprint"].name);
+./src/i18n/coverage.test.ts:45:    expect(en.pricing.tiers[2]?.price).toBe(OFFER_COPY.en["renewal-sprint"].pricePlate);
+./src/i18n/coverage.test.ts:50:    expect(OFFER_FACTS["renewal-sprint"].priceAed).toBeNull();
+./src/i18n/coverage.test.ts:51:    expect(OFFER_FACTS["renewal-sprint"].quotedByScope).toBe(true);
+./src/i18n/coverage.test.ts:58:    expect(en.pricing.tiers[2]?.priceNote).toBe(OFFER_COPY.en["renewal-sprint"].requiredDescription);
+./src/i18n/coverage.test.ts:62:    expect(ar.pricing.tiers[2]?.priceNote).toBe(OFFER_COPY.ar["renewal-sprint"].requiredDescription);
+./src/i18n/ar.ts:554:        id: "renewal-sprint",
+./src/i18n/ar.ts:556:        name: OFFER_COPY.ar["renewal-sprint"].name,
+./src/i18n/ar.ts:557:        price: OFFER_COPY.ar["renewal-sprint"].pricePlate,
+./src/i18n/ar.ts:558:        priceNote: OFFER_COPY.ar["renewal-sprint"].requiredDescription,
+./src/i18n/ar.ts:737:        "renewal-sprint": OFFER_COPY.ar["renewal-sprint"].planOption,
+./src/lib/seo/site.ts:89:            offerNode("renewal-sprint"),
+./src/lib/leads/types.ts:4:  "renewal-sprint",
+./src/lib/leads/email.ts:7:  "renewal-sprint": "Platform Launch",
+./src/lib/leads/email.test.ts:26:  plan: "renewal-sprint",
+./src/lib/leads/email.test.ts:62:      "New Safha Jadida lead — Al Noor University (renewal-sprint)"
+./src/components/sections/ContactSection.tsx:47:  "renewal-sprint",
+./src/content/platform.ts:7: * The internal lead id `renewal-sprint` is preserved so existing form posts and
+./src/content/platform.ts:11:export const PLATFORM_LAUNCH_PLAN_ID = "renewal-sprint" satisfies PlanId;
+./src/content/platform.ts:16:  "renewal-sprint",
+./src/content/platform.ts:43:  "renewal-sprint": {
+./src/content/platform.ts:44:    id: "renewal-sprint",
+./src/content/platform.ts:80:    "renewal-sprint": {
+./src/content/platform.ts:109:    "renewal-sprint": {

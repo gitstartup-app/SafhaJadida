@@ -1,5 +1,6 @@
 import type { EmirateName, FeeBasis, FeeLevel, VatTreatment } from "@/data/institutions";
 import type { CountForms } from "@/lib/fees/model";
+import type { HomepageCopy, InstitutionType } from "@/content/homepage";
 import type { PlanId } from "@/lib/submitLead";
 
 export type Locale = "en" | "ar";
@@ -250,6 +251,10 @@ export interface FeesDictionary {
     body: string;
     guide: string;
   };
+  platformBanner: {
+    body: string;
+    linkLabel: string;
+  };
   cta: {
     eyebrow: string;
     heading: string;
@@ -273,6 +278,12 @@ export interface Dictionary {
     description: string;
     editionLabel: string;
     skipToContent: string;
+  };
+  siteNotFound: {
+    title: string;
+    body: string;
+    homeAction: string;
+    feesAction: string;
   };
   brand: {
     nameEn: string;
@@ -300,8 +311,20 @@ export interface Dictionary {
     headlineAccent: string;
     headlineAfter: string;
     description: string;
+    primaryCta: string;
     secondaryCta: string;
     exploreCta: string;
+    proofStrip: Array<{
+      value: string;
+      label: string;
+    }>;
+    specimenLabel: string;
+    specimenNote: string;
+    specimenMetrics: Array<{
+      label: string;
+      before: string;
+      after: string;
+    }>;
     benchmarkStrip: Array<{
       value: string;
       label: string;
@@ -388,6 +411,38 @@ export interface Dictionary {
       ar: SpecimenCopy;
     };
   };
+  experience: {
+    overlayHeadline: string;
+    watchAgents: string;
+    replay: string;
+    pause: string;
+    resume: string;
+    dragHint: string;
+    reducedMotion: string;
+    sceneLanguage: string;
+    sliderFallback: string;
+    loading: string;
+    fallbackTitle: string;
+    fallbackBody: string;
+    specimenNote: string;
+    parityBadge: string;
+    parityCaption: string;
+    inventLine: string;
+    factsCaption: string;
+    tourCta: string;
+    tourCaption: string;
+    teacherCaption: string;
+    studentQuestion: string;
+    calendarTitle: string;
+    slotAvailable: string;
+    confirmation: string;
+    approvedFolder: string;
+    draftLine: string;
+    editedLine: string;
+    approve: string;
+    sliderAria: string;
+    metrics: Array<{ label: string; before: string; after: string }>;
+  };
   proof: {
     folio: string;
     eyebrow: string;
@@ -406,6 +461,12 @@ export interface Dictionary {
     metrics: ImpactMetric[];
     dossiersHeading: string;
     dossiers: InstitutionalDossier[];
+    feesTeaser: string;
+    feesLink: string;
+    blogHeading: string;
+    blogLinks: Array<{ href: string; label: string }>;
+    auditHeading: string;
+    auditBody: string;
   };
   pricing: {
     folio: string;
@@ -467,6 +528,11 @@ export interface Dictionary {
       urlPlaceholder: string;
       planLabel: string;
       planOptions: Record<PlanId, string>;
+      institutionTypeLabel: string;
+      institutionTypePlaceholder: string;
+      institutionTypeOptions: Record<InstitutionType, string>;
+      foundingLabel: string;
+      foundingHint: string;
       messageLabel: string;
       messagePlaceholder: string;
       submitLabel: string;
@@ -480,6 +546,7 @@ export interface Dictionary {
         messageTooShort: string;
         messageTooLong: string;
         planInvalid: string;
+        institutionTypeInvalid: string;
         tooLong: string;
         generic: string;
         rateLimited: string;
@@ -514,6 +581,10 @@ export interface Dictionary {
     backToTop: string;
     sitemapLabel: string;
   };
+  doors: HomepageCopy["doors"];
+  agent: HomepageCopy["agent"];
+  parity: HomepageCopy["parity"];
+  founding: HomepageCopy["founding"];
   fees: FeesDictionary;
   blog: BlogDictionary;
 }

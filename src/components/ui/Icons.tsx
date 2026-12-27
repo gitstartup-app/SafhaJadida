@@ -228,6 +228,35 @@ export function TikTokMark({ size = 14, className = "", ...props }: IconProps) {
   );
 }
 
+export function WebsiteDoorIcon({ size = 28, className = "", ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M5 23V8.5L14 4l9 4.5V23" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M11 23v-7h6v7" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function AgentDoorIcon({ size = 28, className = "", ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className} {...props}>
+      <rect x="5" y="6" width="18" height="13" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M10 23h8M14 19v4" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M9 11h10M9 14.5h6" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function AssistanceDoorIcon({ size = 28, className = "", ...props }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true" className={className} {...props}>
+      <path d="M6 7h11v14H6z" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M17 10h5v14H11" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M9 11h5M9 14.5h5" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
 export function ChevronDown({ size = 16, className = "", ...props }: IconProps) {
   return (
     <svg

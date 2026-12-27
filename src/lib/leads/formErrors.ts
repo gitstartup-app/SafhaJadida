@@ -6,6 +6,7 @@ export interface ContactFormErrorState {
   email?: string;
   websiteUrl?: string;
   plan?: string;
+  institutionType?: string;
   message?: string;
 }
 
@@ -17,6 +18,7 @@ export interface ContactErrorCopy {
   messageTooShort: string;
   messageTooLong: string;
   planInvalid: string;
+  institutionTypeInvalid: string;
   tooLong: string;
 }
 
@@ -55,6 +57,8 @@ export function mapContactFieldErrors(
   else if (fields.website) next.websiteUrl = copy.urlInvalid;
 
   if (fields.plan) next.plan = copy.planInvalid;
+
+  if (fields.institution_type) next.institutionType = copy.institutionTypeInvalid;
 
   if (fields.message === "too_long") next.message = copy.messageTooLong;
   else if (fields.message) next.message = copy.messageTooShort;

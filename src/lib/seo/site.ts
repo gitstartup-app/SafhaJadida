@@ -1,3 +1,4 @@
+import { OFFER_COPY, OFFER_FACTS, POSITIONING } from "@/content/platform";
 import { en } from "@/i18n/en";
 import {
   SITE_EMAIL,
@@ -8,9 +9,29 @@ import {
   absoluteUrl,
 } from "@/lib/site";
 
+function offerNode(id: keyof typeof OFFER_FACTS) {
+  const facts = OFFER_FACTS[id];
+  const copy = OFFER_COPY.en[id];
+  if (facts.quotedByScope || facts.priceAed == null) {
+    return {
+      "@type": "Offer",
+      name: copy.name,
+      description: copy.requiredDescription,
+    };
+  }
+  return {
+    "@type": "Offer",
+    name: copy.name,
+    price: String(facts.priceAed),
+    priceCurrency: "AED",
+    description: copy.requiredDescription,
+  };
+}
+
 /**
  * Site-wide graph rendered once from the root layout.
  * FAQPage is intentionally absent: those questions are visible only on the homepage.
+ * No ratings, reviews, client counts, or testimonials are declared.
  */
 export function siteJsonLd() {
   return {
@@ -30,8 +51,7 @@ export function siteJsonLd() {
         },
         email: SITE_EMAIL,
         sameAs: [...SITE_SOCIAL],
-        description:
-          "Digital transformation and website renewal practice helping universities, colleges, and schools across the Gulf build fast, bilingual (Arabic & English), AI-ready admissions experiences without disrupting operations.",
+        description: POSITIONING.en.organizationDescription,
         areaServed: [
           { "@type": "Country", name: "United Arab Emirates" },
           { "@type": "Country", name: "Saudi Arabia" },
@@ -51,40 +71,23 @@ export function siteJsonLd() {
         inLanguage: ["en", "ar"],
       },
       {
-        "@type": "ProfessionalService",
-        "@id": `${SITE_URL}/#service`,
-        name: "Safha Jadida — Education Website Renewal",
-        provider: { "@id": `${SITE_URL}/#organization` },
-        serviceType: "Higher Education & School Website Digital Transformation",
-        areaServed: "GCC / Gulf Region",
-        hasOfferCatalog: {
+        "@type": "SoftwareApplication",
+        "@id": `${SITE_URL}/#software`,
+        name: POSITIONING.en.softwareName,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "Web",
+        description: POSITIONING.en.softwareDescription,
+        url: SITE_URL,
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: ["en", "ar"],
+        offers: {
           "@type": "OfferCatalog",
-          name: "Safha Jadida Engagement Plans",
+          name: "Safha Jadida engagement plans",
           itemListElement: [
-            {
-              "@type": "Offer",
-              name: "Free Instant Audit",
-              price: "0",
-              priceCurrency: "AED",
-            },
-            {
-              "@type": "Offer",
-              name: "Homepage Transformation Preview",
-              price: "499",
-              priceCurrency: "AED",
-            },
-            {
-              "@type": "Offer",
-              name: "Website Renewal Sprint",
-              description:
-                "Quoted by scope. Priced after your free audit — by programme count, languages, and migration scope.",
-            },
-            {
-              "@type": "Offer",
-              name: "Care Plan",
-              price: "999",
-              priceCurrency: "AED",
-            },
+            offerNode("free-audit"),
+            offerNode("homepage-preview"),
+            offerNode("renewal-sprint"),
+            offerNode("care-plan"),
           ],
         },
       },

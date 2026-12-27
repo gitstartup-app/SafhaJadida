@@ -30,7 +30,7 @@ type ActionLinkProps = SharedProps &
 export type ButtonProps = ActionButtonProps | ActionLinkProps;
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-10 px-4 text-[0.875rem]",
+  sm: "h-11 px-4 text-[0.875rem]",
   md: "h-12 px-6 text-[0.9375rem]",
   lg: "h-[52px] px-7 text-[0.96875rem]",
 };

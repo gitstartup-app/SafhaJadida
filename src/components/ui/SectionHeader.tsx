@@ -26,13 +26,13 @@ export function SectionHeader({
   className = "",
 }: SectionHeaderProps) {
   const kickerColor = dark
-    ? "text-[var(--color-mint)]"
+    ? "text-[var(--color-paper)]"
     : "text-[var(--color-teal)]";
   const accentColor = dark
     ? "text-[var(--color-mint)]"
     : "text-[var(--color-teal)]";
   const descColor = dark
-    ? "text-[var(--color-paper-on-dark-muted)]"
+    ? "text-[var(--color-paper)]"
     : "text-[var(--color-ink-secondary)]";
 
   return (
@@ -40,7 +40,7 @@ export function SectionHeader({
       <div className="mb-4 flex items-center gap-3">
         <span
           className={`tabular-nums-strict type-micro ${
-            dark ? "text-[var(--color-gold)]" : "text-[var(--color-gold)]"
+            dark ? "text-[var(--color-paper)]" : "text-[var(--color-teal)]"
           }`}
         >
           {folio}

@@ -9,6 +9,8 @@ const contactLead: NormalizedLead = {
   email: "sara@alnoor.edu.ae",
   website: "https://alnoor.edu.ae/",
   plan: "care-plan",
+  institutionType: "college",
+  foundingInterest: false,
   message: "Hello",
   language: "en",
   utm: { utm_source: "site" },

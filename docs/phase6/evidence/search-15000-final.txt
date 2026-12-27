@@ -1,0 +1,7 @@
+=== GREP 15,000 variants (working tree, excluding node_modules/.next/docs/phase6/package-lock) ===
+./src/i18n/coverage.test.ts:12:  "15,000",
+./src/i18n/coverage.test.ts:13:  "15000",
+./src/i18n/coverage.test.ts:14:  "١٥٬٠٠٠",
+./src/i18n/coverage.test.ts:15:  "١٥,٠٠٠",
+./src/i18n/coverage.test.ts:16:  "١٥٠٠٠",
+./src/i18n/coverage.test.ts:66:  it("does not publish the old product name or a 15,000 price", () => {

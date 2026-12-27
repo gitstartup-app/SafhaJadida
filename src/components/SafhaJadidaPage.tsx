@@ -6,13 +6,17 @@ import type { PlanId } from "@/lib/submitLead";
 import { readUtmParams } from "@/lib/utm";
 import { FolioSpine } from "@/components/ui/FolioSpine";
 import { Header } from "@/components/sections/Header";
+import { HeroSection } from "@/components/sections/HeroSection";
 import {
   HeroAuditSection,
   type AuditPhase,
 } from "@/components/sections/HeroAuditSection";
 import { AuditResultsSection } from "@/components/sections/AuditResultsSection";
-import { TransformationPreviewSection } from "@/components/sections/TransformationPreviewSection";
+import { DoorsSection } from "@/components/sections/DoorsSection";
+import { AgentSection } from "@/components/sections/AgentSection";
+import { ParitySection } from "@/components/sections/ParitySection";
 import { ProofImpactSection } from "@/components/sections/ProofImpactSection";
+import { FoundingSection } from "@/components/sections/FoundingSection";
 import { PricingSection } from "@/components/sections/PricingSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { FaqSection } from "@/components/sections/FaqSection";
@@ -37,6 +41,7 @@ export function SafhaJadidaPage() {
   const [prefilledContactUrl, setPrefilledContactUrl] = useState<string>("");
   const [prefilledInstitution, setPrefilledInstitution] = useState("");
   const [prefilledMessage, setPrefilledMessage] = useState("");
+  const [foundingInterest, setFoundingInterest] = useState(false);
 
   useEffect(() => {
     readUtmParams();
@@ -75,8 +80,8 @@ export function SafhaJadidaPage() {
   }, [locale]);
 
   const handleFocusAudit = () => {
-    const heroEl = document.getElementById("top");
-    heroEl?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const auditEl = document.getElementById("audit");
+    auditEl?.scrollIntoView({ behavior: "smooth", block: "start" });
     window.setTimeout(() => {
       auditInputRef.current?.focus();
     }, 350);
@@ -92,7 +97,6 @@ export function SafhaJadidaPage() {
     setPrefilledContactUrl(hostname);
     setAuditPhase("scanning");
 
-    // ~3 seconds scanning sequence across the 4 diagnostic checkpoints
     scanTimerRef.current = window.setTimeout(() => {
       setAuditPhase("complete");
       window.requestAnimationFrame(() => {
@@ -111,6 +115,11 @@ export function SafhaJadidaPage() {
     contactEl?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const handleFoundingInterest = () => {
+    setFoundingInterest(true);
+    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
       <a
@@ -120,18 +129,39 @@ export function SafhaJadidaPage() {
         {dict.meta.skipToContent}
       </a>
 
-      {/* Persistent Architectural Folio Spine (Desktop Left in EN / Right in AR) */}
       <FolioSpine />
 
-      <div className="folio-canvas min-h-screen flex flex-col">
+      <div className="folio-canvas flex min-h-screen flex-col">
         <Header onFocusAudit={handleFocusAudit} />
 
         <main id="main-content" className="flex-1">
-          <HeroAuditSection
-            inputRef={auditInputRef}
-            auditPhase={auditPhase}
-            onStartAudit={handleStartAudit}
-          />
+          <HeroSection onFocusAudit={handleFocusAudit} />
+          <DoorsSection />
+          <AgentSection />
+          <ParitySection />
+
+          <section
+            id="audit-proof"
+            data-folio={dict.proof.folio}
+            data-surface="light"
+            className="border-t border-[var(--color-rule-light)] bg-[var(--color-paper)] py-[var(--space-section-y)]"
+          >
+            <div className="folio-container grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="type-micro text-[var(--color-teal)]">{dict.proof.auditHeading}</p>
+                <p className="mt-3 max-w-[42ch] text-[0.95rem] leading-relaxed text-[var(--color-ink-secondary)]">
+                  {dict.proof.auditBody}
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <HeroAuditSection
+                  inputRef={auditInputRef}
+                  auditPhase={auditPhase}
+                  onStartAudit={handleStartAudit}
+                />
+              </div>
+            </div>
+          </section>
 
           <AuditResultsSection
             visible={auditPhase === "complete"}
@@ -141,22 +171,19 @@ export function SafhaJadidaPage() {
             onRequestPlan={handleSelectPlan}
           />
 
-          <TransformationPreviewSection />
-
           <ProofImpactSection />
-
+          <FoundingSection onFoundingInterest={handleFoundingInterest} />
           <PricingSection onSelectPlan={handleSelectPlan} />
-
           <ProcessSection />
-
           <FaqSection />
-
           <ContactSection
             selectedPlan={selectedPlan}
             onPlanChange={setSelectedPlan}
             prefilledUrl={prefilledContactUrl}
             prefilledInstitution={prefilledInstitution}
             prefilledMessage={prefilledMessage}
+            foundingInterest={foundingInterest}
+            onFoundingInterestChange={setFoundingInterest}
           />
         </main>
 

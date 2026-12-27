@@ -1,26 +1,29 @@
+import { HOMEPAGE_COPY } from "@/content/homepage";
+import { OFFER_COPY, POSITIONING } from "@/content/platform";
 import type { Dictionary } from "./types";
 
 export const en: Dictionary = {
   meta: {
-    title:
-      "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
-    description:
-      "Safha Jadida renews education websites across the Gulf to be fast, bilingual, AI-ready, and built for admissions — without disrupting IT operations or losing Google rankings.",
+    title: POSITIONING.en.title,
+    description: POSITIONING.en.description,
     editionLabel: "GULF HIGHER-EDUCATION EDITION",
     skipToContent: "Skip to main content",
+  },
+  siteNotFound: {
+    title: "This page is not on the Safha Jadida site.",
+    body: "The address may be mistyped, or the page may have moved. The platform homepage, tuition register, and journal remain available.",
+    homeAction: "Back to the homepage",
+    feesAction: "Open the tuition register",
   },
   brand: {
     nameEn: "Safha Jadida",
     nameAr: "صفحة جديدة",
-    tagline: "A New Page for Gulf Education",
+    tagline: "Arabic at full quality. English for your team.",
   },
   nav: {
     items: [
-      { id: "transformation", label: "Transformation", folio: "02" },
-      { id: "impact", label: "Impact", folio: "03" },
-      { id: "pricing", label: "Services", folio: "04" },
-      { id: "process", label: "Process", folio: "05" },
-      { id: "faq", label: "FAQ", folio: "06" },
+      { id: "platform", label: "Platform", folio: "02" },
+      { id: "agent", label: "Agent", folio: "03" },
     ],
     cta: "Free Audit",
     primaryNavLabel: "Primary navigation",
@@ -32,18 +35,35 @@ export const en: Dictionary = {
   spine: {
     edition: "SAFHA JADIDA — GULF ED.",
     chapterPrefix: "FOLIO",
-    totalChapters: "07",
+    totalChapters: "10",
   },
   hero: {
     folio: "01",
     eyebrow: "For universities, colleges & schools in the Gulf",
-    headlineBefore: "Turn your website visitors into ",
-    headlineAccent: "enrolled students",
+    headlineBefore: "The AI-native education platform for ",
+    headlineAccent: "Gulf institutions",
     headlineAfter: ".",
     description:
-      "Safha Jadida renews education websites to be fast, AI-ready, and built for admissions — without disrupting your operations or losing your Google rankings.",
-    secondaryCta: "Explore the transformation",
+      "Arabic at full quality. English for your team. Safha Jadida is being built as the institutional front door, with an admissions agent and teacher and student assistance as phased modules after launch. Unfinished modules are not presented as already deployed.",
+    primaryCta: "Get your free audit",
+    secondaryCta: "Compare tuition fees",
     exploreCta: "View engagement plans",
+    proofStrip: [
+      { value: "Arabic = English, enforced.", label: "Publication waits for both languages" },
+      { value: "Fees in the open, with sources.", label: "Amount, basis, VAT and year" },
+      { value: "Answers from verified facts.", label: "Specified admissions agent" },
+      { value: "Structured facts, ready to read.", label: "No citation is promised" },
+    ],
+    specimenLabel: "Illustrative specimen outcomes",
+    specimenNote:
+      "These figures are illustrative specimen outcomes for the website door. They are not results from completed Safha Jadida client projects.",
+    specimenMetrics: [
+      { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
+      { label: "Mobile load", before: "6.4s", after: "0.8s" },
+      { label: "Clicks to apply", before: "5 clicks", after: "1 click" },
+      { label: "Parity", before: "mismatched", after: "100%" },
+      { label: "AI readiness", before: "32", after: "96" },
+    ],
     benchmarkStrip: [
       { value: "< 1.0s", label: "Target mobile load time" },
       { value: "100%", label: "Arabic & English parity" },
@@ -57,72 +77,65 @@ export const en: Dictionary = {
       statusComplete: "SAMPLE DOSSIER READY",
       title: "Evaluate your digital first impression.",
       subtitle:
-        "Enter your institution's website to preview how we benchmark speed, admissions clarity, Arabic/English parity, and AI readiness.",
+        "Enter your institution's website to preview how we benchmark speed, Arabic-English parity, AI readiness, and agent readiness.",
       inputLabel: "Institution website URL",
       inputPlaceholder: "e.g. university.edu.ae",
-      ctaLabel: "Run Free Audit",
+      ctaLabel: "Run Free Instant Audit",
       ctaScanning: "Scanning institution...",
       sampleTriggerLabel: "Or preview with sample domain:",
       sampleDomain: "al-noor-university.edu.ae",
       checksNote:
-        "Checks: Mobile speed · Admissions UX · Arabic/English parity · AI readiness",
+        "Checks: Speed · Arabic-English parity · AI readiness · Agent readiness",
       errorEmpty: "Please enter your institution's website URL to run the audit.",
       errorInvalid:
         "Enter a valid website domain (for example, university.edu.ae or https://school.edu.sa).",
       progressSteps: [
-        "Checking mobile speed.",
-        "Reviewing admissions pages.",
-        "Testing Arabic/English parity.",
-        "Checking AI-search readiness.",
+        "Checking speed.",
+        "Testing Arabic-English parity.",
+        "Checking AI readiness.",
+        "Checking agent readiness.",
       ],
     },
   },
   auditReport: {
     folio: "01B",
     sampleTag: "SAMPLE REPORT",
-    sampleBannerTitle: "Sample Report — Anonymized UAE University Audit",
+    sampleBannerTitle: "Illustrative sample report — not a client result",
     sampleBannerBody:
-      "Transparency note: In v1, your entered URL is not live-analyzed automatically. Below is an authentic sample diagnostic based on an anonymized UAE university audit showing the exact depth and structure of our institutional evaluation.",
+      "In this version, the entered URL is not live-analysed automatically. The scores below are an illustrative specimen showing the diagnostic structure for speed, Arabic-English parity, AI readiness and agent readiness. They are not results from a completed Safha Jadida client project.",
     auditedReferenceLabel: "Target institution reference",
     defaultReferenceUrl: "al-noor-university.edu.ae",
     overallLabel: "Overall Readiness Score",
     overallOutOf: "/ 100",
     overallGradeNote:
-      "Critical admissions friction detected across mobile speed, scholarship transparency, and AI-search discoverability.",
-    metricsHeading: "Diagnostic Pillar Breakdown",
+      "Illustrative specimen: friction across speed, Arabic-English parity, AI readiness and agent readiness.",
+    metricsHeading: "Diagnostic pillars — illustrative sample",
     metrics: [
       {
-        id: "mobile",
-        label: "Mobile Performance",
+        id: "speed",
+        label: "Speed",
         score: 37,
         status: "critical",
         benchmark: "Target ≥ 90",
       },
       {
-        id: "accessibility",
-        label: "Accessibility",
-        score: 67,
-        status: "warning",
-        benchmark: "Target ≥ 95",
-      },
-      {
-        id: "best-practices",
-        label: "Best Practices",
-        score: 65,
-        status: "warning",
-        benchmark: "Target ≥ 95",
-      },
-      {
-        id: "seo",
-        label: "Technical SEO",
-        score: 85,
-        status: "good",
-        benchmark: "Preserve on cutover",
+        id: "parity",
+        label: "Arabic-English parity",
+        score: 44,
+        status: "critical",
+        benchmark: "Target 100",
       },
       {
         id: "ai-readiness",
-        label: "AI Readiness",
+        label: "AI readiness",
         score: 32,
+        status: "critical",
+        benchmark: "Target ≥ 90",
+      },
+      {
+        id: "agent-readiness",
+        label: "Agent readiness",
+        score: 28,
         status: "critical",
         benchmark: "Target ≥ 90",
       },
@@ -204,20 +217,20 @@ export const en: Dictionary = {
   },
   transformation: {
     folio: "02",
-    eyebrow: "THE SCORED REVEAL",
-    headlineBefore: "From legacy friction to ",
-    headlineAccent: "admissions clarity",
+    eyebrow: "THE WEBSITE DOOR",
+    headlineBefore: "From a crowded portal to ",
+    headlineAccent: "a clear institutional front door",
     headlineAfter: ".",
     description:
-      "Drag the architectural crease across the specimen below — or switch between English and Arabic — to see how Safha Jadida turns a crowded institutional portal into a focused admissions flagship.",
+      "Drag the architectural crease across the specimen below — or switch between English and Arabic — to see the website door Safha Jadida is building: structured programmes, fees, deadlines and scholarships, with Arabic at full quality.",
     beforeLabel: "Before — Legacy Portal",
     afterLabel: "After — Safha Jadida",
     dragHint: "Drag crease or use arrow keys",
-    sliderAriaLabel: "Compare legacy university website before and Safha Jadida renewed website after",
+    sliderAriaLabel: "Compare the current institutional website with the Safha Jadida website door",
     presets: {
       before: "Legacy View",
       split: "50 / 50 Split",
-      after: "Renewed View",
+      after: "Website door",
     },
     specimenToggleLabel: "Specimen language",
     telemetry: [
@@ -334,14 +347,50 @@ export const en: Dictionary = {
       },
     },
   },
+  experience: {
+    overlayHeadline: "Drag. Watch the old portal become an AI-native platform.",
+    watchAgents: "Watch the agents",
+    replay: "Replay",
+    pause: "Pause",
+    resume: "Resume",
+    dragHint: "Drag to renovate →",
+    reducedMotion: "Reduce motion",
+    sceneLanguage: "Scene language",
+    sliderFallback: "Comparison slider fallback",
+    loading: "Loading the renovation scene…",
+    fallbackTitle: "The 3D scene is unavailable.",
+    fallbackBody: "The comparison slider below remains the working old-to-new view.",
+    specimenNote: "Illustrative specimen. Not a live booking or a client result.",
+    parityBadge: "Parity ✓ 100%",
+    parityCaption: "Staff work in English. Families get flawless Arabic. Same facts.",
+    inventLine: "Not published — I won't invent that fee.",
+    factsCaption: "Numbers copied from structured facts. Never invented.",
+    tourCta: "Book a campus tour",
+    tourCaption: "From question to booked tour, without a phone call.",
+    teacherCaption: "AI drafts from approved material. The teacher approves everything.",
+    studentQuestion: "What are the MBA fees?",
+    calendarTitle: "Campus tour calendar",
+    slotAvailable: "Thursday 10:30 · available",
+    confirmation: "Campus tour confirmed for Thursday, 10:30. This is a visual demonstration only.",
+    approvedFolder: "Approved material",
+    draftLine: "Draft: Compare two Gulf MBA fee notices and cite the source.",
+    editedLine: "Edited: Compare two published Gulf MBA fee notices and cite each source.",
+    approve: "Approve",
+    sliderAria: "Renovation divider between the legacy portal and the AI-native platform",
+    metrics: [
+      { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
+      { label: "Mobile load", before: "6.4 s", after: "0.8 s" },
+      { label: "Clicks to apply", before: "5", after: "1" },
+    ],
+  },
   proof: {
-    folio: "03",
-    eyebrow: "INSTITUTIONAL PROOF & BUSINESS IMPACT",
-    headlineBefore: "Prestigious campuses lose students in the ",
-    headlineAccent: "first eight seconds",
+    folio: "05",
+    eyebrow: "PROOF",
+    headlineBefore: "Speed, parity, ",
+    headlineAccent: "AI readiness, agent readiness",
     headlineAfter: ".",
     description:
-      "Families and prospective students across the UAE, Saudi Arabia, and Qatar form their impression of academic rigor long before a campus tour. Increasingly, AI assistants like ChatGPT, Perplexity, and Google AI Overviews answer their questions before they ever click a link.",
+      "The diagnostic looks at the current website door: speed, Arabic-English parity, AI readiness, and whether an admissions agent could answer from structured facts. Specimen scores below are illustrative, not client results.",
     diagramTitle: "ARCHITECTURAL SHIFT — ADMISSIONS PATH & AI CITABILITY",
     diagramLegacyLabel: "Legacy Institutional Site",
     diagramLegacySteps: [
@@ -357,10 +406,10 @@ export const en: Dictionary = {
       "1-click bilingual application flow",
       "Structured JSON-LD & llms.txt",
     ],
-    diagramAiBadge: "CITED BY SEARCH & AI ASSISTANTS",
+    diagramAiBadge: "STRUCTURED FOR PEOPLE AND MACHINES",
     specimenLabel: "Specimen outcomes — illustrative",
     specimenNote:
-      "Illustrative design targets for the kind of institution we renew. These are not results from completed Safha Jadida client projects.",
+      "Illustrative design targets for the kind of institution the website door is built for. These are not results from completed Safha Jadida client projects.",
     metrics: [
       {
         before: "11 MB",
@@ -432,60 +481,80 @@ export const en: Dictionary = {
         ],
       },
     ],
+    feesTeaser:
+      "This is what structured facts look like — the admissions agent answers from data like this.",
+    feesLink: "Open the tuition fee register",
+    blogHeading: "Read the evidence notes",
+    blogLinks: [
+      {
+        href: "/blog/why-gulf-universities-lose-applicants-on-mobile",
+        label: "Why Gulf universities lose applicants on mobile",
+      },
+      {
+        href: "/blog/compare-university-tuition-fees-abu-dhabi-dubai",
+        label: "How to compare university tuition fees",
+      },
+      {
+        href: "/blog/ai-ready-university-websites",
+        label: "AI-ready university websites",
+      },
+    ],
+    auditHeading: "Run the free instant audit",
+    auditBody:
+      "Enter the current website URL. The sample diagnostic below remains a labelled specimen until a live review is requested.",
   },
   pricing: {
-    folio: "04",
+    folio: "07",
     eyebrow: "SERVICES & TRANSPARENT PRICING",
-    headlineBefore: "Start small, prove the value, then ",
-    headlineAccent: "renew with confidence",
+    headlineBefore: "Start with a clear baseline, then ",
+    headlineAccent: "launch the platform",
     headlineAfter: ".",
     description:
-      "Every engagement is structured for institutional governance: low-risk proof first, fixed-scope sprint delivery, and calm ongoing stewardship.",
+      "Every engagement is structured for institutional governance: a free audit, a homepage preview, Platform Launch quoted after the audit, and a monthly Care Plan. The admissions agent and teacher and student assistance are phased modules after launch. Module prices are not published.",
     currencyNote: "All prices in UAE Dirhams (AED). Custom multi-campus scopes available on request.",
     tiers: [
       {
         id: "free-audit",
         folio: "TIER 01",
-        name: "Free Instant Audit",
-        price: "AED 0",
+        name: OFFER_COPY.en["free-audit"].name,
+        price: OFFER_COPY.en["free-audit"].pricePlate,
         summary:
           "A clear executive baseline showing where your current website loses prospective students across speed, admissions UX, bilingual parity, and AI readiness.",
-        turnaround: "Instant sample · 48h live manual review",
+        turnaround: OFFER_COPY.en["free-audit"].requiredDescription,
         features: [
           "Mobile Core Web Vitals & page weight benchmark",
           "Admissions funnel & deadline visibility check",
           "Arabic / English programme parity inspection",
           "AI-search structured data & citability score",
         ],
-        ctaLabel: "Request Free Live Audit",
+        ctaLabel: "Request Free Instant Audit",
       },
       {
         id: "homepage-preview",
         folio: "TIER 02",
-        name: "Homepage Transformation Preview",
-        price: "AED 499",
+        name: OFFER_COPY.en["homepage-preview"].name,
+        price: OFFER_COPY.en["homepage-preview"].pricePlate,
         recommended: true,
         recommendedBadge: "Recommended First Step",
         summary:
-          "See your own institution's homepage reimagined before committing to a full rebuild. Built to share directly with your President, Provost, or Admissions Board.",
-        turnaround: "Delivered in 5 business days",
+          "See your own institution's homepage reimagined before committing to Platform Launch. Built to share directly with your President, Provost, or Admissions Board.",
+        turnaround: OFFER_COPY.en["homepage-preview"].requiredDescription,
         features: [
-          "Bespoke interactive renewal of your actual homepage",
+          "Bespoke interactive preview of your actual homepage",
           "Both English & Arabic RTL art direction demonstrated",
           "Admissions deadlines, scholarships & programme hierarchy restructured",
-          "100% credited toward your Website Renewal Sprint",
+          "100% credited toward Platform Launch",
         ],
         ctaLabel: "Order Homepage Preview",
       },
       {
         id: "renewal-sprint",
         folio: "TIER 03",
-        name: "Website Renewal Sprint",
-        price: "Quoted by scope",
-        priceNote:
-          "Priced after your free audit — by programme count, languages, and migration scope",
+        name: OFFER_COPY.en["renewal-sprint"].name,
+        price: OFFER_COPY.en["renewal-sprint"].pricePlate,
+        priceNote: OFFER_COPY.en["renewal-sprint"].requiredDescription,
         summary:
-          "Complete architectural renewal of your institutional website — engineered for admissions conversion, bilingual excellence, and seamless zero-downtime launch.",
+          "Launch the institutional website door on one verified factual foundation — engineered for admissions conversion, Arabic-English parity, and a zero-downtime cutover. Later modules are scoped separately and are not priced here.",
         turnaround: "3–4 weeks fixed delivery",
         features: [
           "3–4 weeks delivery from kickoff to launch",
@@ -495,35 +564,34 @@ export const en: Dictionary = {
           "AI-ready structure (JSON-LD, semantic hierarchy, llms.txt)",
           "End-to-end admissions & inquiry form testing",
         ],
-        ctaLabel: "Scope Your Renewal Sprint",
+        ctaLabel: "Scope Platform Launch",
       },
     ],
     carePlan: {
       id: "care-plan",
       folio: "STEWARDSHIP",
-      name: "Care Plan",
-      price: "AED 999",
-      cadence: "/ month",
-      summary:
-        "Ongoing performance stewardship, admissions cycle updates, bilingual content parity checks, and AI-search monitoring so your website never slides back into legacy clutter.",
+      name: OFFER_COPY.en["care-plan"].name,
+      price: OFFER_COPY.en["care-plan"].pricePlate,
+      cadence: OFFER_COPY.en["care-plan"].cadence,
+      summary: OFFER_COPY.en["care-plan"].requiredDescription,
       turnaround: "Cancel or adjust anytime",
       features: [
         "Seasonal intake deadline, tuition & scholarship updates",
         "Monthly mobile speed, uptime & Core Web Vitals audits",
         "Continuous EN / AR parity & broken-link verification",
-        "Quarterly AI-search & structured schema refreshes",
+        "Review of admissions-agent questions against verified facts",
       ],
       ctaLabel: "Add Care Plan",
     },
   },
   process: {
-    folio: "05",
+    folio: "08",
     eyebrow: "HOW IT WORKS",
     headlineBefore: "Four structured stages. ",
     headlineAccent: "Zero operational disruption",
     headlineAfter: ".",
     description:
-      "Designed around academic calendars and lean university IT teams. Your existing portal, student systems, and email stay untouched until the exact moment of verified cutover.",
+      "Designed around academic calendars and lean university IT teams. Your existing portal, student systems, and email stay untouched until the exact moment of verified cutover. Later platform modules follow after launch.",
     deliverableLabel: "Key Deliverable",
     itLoadLabel: "IT Involvement",
     steps: [
@@ -547,80 +615,98 @@ export const en: Dictionary = {
       },
       {
         number: "03",
-        title: "Renewal Sprint",
+        title: "Platform Launch",
         duration: "3–4 Weeks",
         summary:
-          "We build your renewed bilingual site in parallel, map every legacy URL redirect, test every inquiry form end-to-end, and execute a zero-downtime cutover.",
-        deliverable: "Live Bilingual Flagship + Redirect Map",
+          "We build the bilingual institutional website in parallel, map every legacy URL redirect, hold an Arabic-English parity gate, test every inquiry form end-to-end, and execute a zero-disruption cutover.",
+        deliverable: "Live bilingual institutional website + redirect map",
         itLoad: "Single DNS cutover window with IT",
       },
       {
         number: "04",
-        title: "Care Plan",
+        title: "Care and Modules",
         duration: "Ongoing",
         summary:
-          "We keep deadlines, scholarships, new programmes, performance scores, and AI-search markup continuously sharp across every admissions intake.",
-        deliverable: "Monthly Stewardship & Intake Updates",
+          "We keep monthly performance, deadlines, Arabic-English parity, and admissions-agent questions under review. Later modules are scoped after launch.",
+        deliverable: "Monthly performance, deadline and agent-question review",
         itLoad: "Minimal — handled asynchronously",
       },
     ],
   },
   faq: {
-    folio: "06",
+    folio: "09",
     eyebrow: "FREQUENTLY ASKED QUESTIONS",
     headlineBefore: "Answers for ",
     headlineAccent: "leadership & IT",
     headlineAfter: ".",
     description:
-      "Clear, candid answers to the questions university provosts, marketing directors, and CIOs ask before renewing an institutional website.",
+      "Clear, candid answers to the questions university provosts, marketing directors, and CIOs ask before launching the platform.",
     reassuranceTitle: "Need a technical briefing for your IT or Procurement committee?",
     reassuranceBody:
       "We gladly join a 20-minute architecture call with your internal IT and admissions stakeholders before any commitment.",
     reassuranceCta: "Schedule a briefing",
     items: [
       {
-        id: "ai-builder",
-        question: "Why not use an AI website builder?",
+        id: "what-is-safha",
+        question: "What is Safha Jadida?",
         answer:
-          "Generic AI website builders produce cookie-cutter layouts that fail at the exact realities of Gulf education: true Arabic RTL typography and structural parity, multi-degree programme filtering, preserving years of legacy Google SEO URLs through 301 redirect maps, integrating institutional inquiry forms cleanly, and authoring verified JSON-LD schema for AI search engines. Safha Jadida combines bespoke editorial craft with disciplined web engineering built specifically for admissions conversion.",
+          "Safha Jadida is the AI-native education platform being built for Gulf universities, colleges and schools. It has three doors: the institutional website, an admissions agent that answers from verified facts, and teacher and student assistance based on institution-approved material. The admissions agent and teacher assistance are phased modules after Platform Launch. They are not presented here as already deployed for clients.",
+      },
+      {
+        id: "modules-live",
+        question: "Are the admissions agent and teacher assistance live?",
+        answer:
+          "They are phased modules after Platform Launch. This website describes the platform being built. It does not claim that unfinished features are already live or deployed for clients. The admissions agent is specified to cite sources and refuse to invent unpublished information. Teacher and student assistance is specified to use only institution-approved material, with teacher review before generated content is used.",
       },
       {
         id: "downtime",
         question: "Will our current website go down?",
         answer:
-          "No. We build and test your renewed website on an isolated staging environment in parallel with your existing site. Your live website, student portals, LMS, and email remain completely untouched throughout the 3–4 week sprint. Cutover happens cleanly at the DNS/edge layer with zero downtime and instant rollback readiness.",
+          "No. We build and test the new institutional website on an isolated staging environment in parallel with your existing site. Your live website, student portals, LMS, and email remain completely untouched throughout the 3–4 week launch. Cutover happens cleanly at the DNS/edge layer with zero downtime and instant rollback readiness.",
       },
       {
         id: "google-rankings",
         question: "Will we lose Google rankings?",
         answer:
-          "No — protecting and strengthening your organic search equity is built into every Renewal Sprint. Before launch, we crawl and inventory every indexed URL on your current site, preserve high-performing slugs, implement complete 301 redirect mapping for any reorganized paths, improve Core Web Vitals dramatically, and add clean semantic markup that boosts both Google Search and AI-search visibility.",
-      },
-      {
-        id: "it-team",
-        question: "Can you work with our IT team?",
-        answer:
-          "Yes — we are designed to lighten your IT team's workload, not add to it. We coordinate directly with your IT lead on DNS cutover, SSL, security headers, subdomain isolation (keeping student portals, ERP, and LMS untouched), and CRM/admissions form routing. We can deploy to your institution's preferred cloud infrastructure (Vercel, Cloudflare Pages, or institutional hosting) and provide clear handoff documentation.",
+          "No — protecting and strengthening organic search equity is built into Platform Launch. Before launch, we crawl and inventory every indexed URL on your current site, preserve high-performing slugs, implement complete 301 redirect mapping for any reorganized paths, improve Core Web Vitals, and add clean semantic markup for people and machines.",
       },
       {
         id: "bilingual",
-        question: "Do you support Arabic and English?",
+        question: "How do Arabic and English work?",
         answer:
-          "Yes — true Arabic and English parity is foundational to every Safha Jadida engagement, never an afterthought. We design native RTL layouts, pair authoritative Arabic typography (Amiri and IBM Plex Sans Arabic) with clean English editorial typography, verify that programme counts, deadlines, and scholarships match across both languages, and configure proper hreflang and language-aware structured data.",
+          "Arabic at full quality. English for your team. Staff work in English by default. Students and parents receive Arabic that reads as originally written. Both languages share one verified factual foundation. Arabic is not a secondary translation layer. The default locale can be configured per institution. We design native RTL layouts, pair Amiri and IBM Plex Sans Arabic with English editorial typography, and verify that programme counts, deadlines, and scholarships match across both languages.",
       },
       {
         id: "what-you-need",
         question: "What do you need from us?",
         answer:
-          "Very little to begin. For the Free Audit or Homepage Preview, we only need your current website URL and your top 2–3 admissions priorities. For a full Website Renewal Sprint, we need a designated point of contact from Marketing or Admissions, current brand guidelines/logos, confirmed programme and scholarship information, and brief coordination with IT at the final DNS cutover.",
+          "Very little to begin. For the Free Instant Audit or Homepage Transformation Preview, we only need your current website URL and your top 2–3 admissions priorities. For Platform Launch, we need a designated point of contact from Marketing or Admissions, current brand guidelines and logos, confirmed programme and scholarship information, and brief coordination with IT at the final DNS cutover.",
+      },
+      {
+        id: "existing-chatbot",
+        question: "We already have a chatbot. Why this?",
+        answer:
+          "A typical chatbot answers from scripts or an ungoverned knowledge dump. The admissions agent is specified to answer from verified institutional facts, cite the source, refuse unpublished fees, and offer a next step such as booking a tour or talking to admissions. It is a phased module after Platform Launch, not a replacement for your team’s judgement.",
+      },
+      {
+        id: "lms-replacement",
+        question: "Is this an LMS replacement?",
+        answer:
+          "No. Safha Jadida is not an LMS, SIS, or ERP replacement. The website door, and later the admissions agent and teacher assistance, sit in front of the systems you already run. Those systems stay in place through launch.",
+      },
+      {
+        id: "invent-fees",
+        question: "Will the AI invent fees or curriculum?",
+        answer:
+          "No. The admissions agent is specified to refuse unpublished fees and to cite the source and verification date of a published figure. Teacher and student assistance is specified to use only institution-approved material, with teacher review before generated content is used. No admissions decisions. No invented fees. Judgement stays with your team.",
       },
     ],
   },
   contact: {
-    folio: "07",
+    folio: "10",
     eyebrow: "BEGIN YOUR NEW PAGE",
-    headlineBefore: "Ready to renew your institution's ",
-    headlineAccent: "first impression",
+    headlineBefore: "Ready to open a clearer ",
+    headlineAccent: "institutional front door",
     headlineAfter: "?",
     description:
       "Share your website and priorities below. A senior partner will respond within one business day with a clear, zero-pressure path forward.",
@@ -643,11 +729,20 @@ export const en: Dictionary = {
       urlPlaceholder: "university.edu.ae",
       planLabel: "Engagement of interest",
       planOptions: {
-        "free-audit": "Free Instant Audit — AED 0",
-        "homepage-preview": "Homepage Transformation Preview — AED 499 (Recommended)",
-        "renewal-sprint": "Website Renewal Sprint — Quoted by scope",
-        "care-plan": "Care Plan — AED 999 / month",
+        "free-audit": OFFER_COPY.en["free-audit"].planOption,
+        "homepage-preview": OFFER_COPY.en["homepage-preview"].planOption,
+        "renewal-sprint": OFFER_COPY.en["renewal-sprint"].planOption,
+        "care-plan": OFFER_COPY.en["care-plan"].planOption,
       },
+      institutionTypeLabel: "Institution type",
+      institutionTypePlaceholder: "Select university, college, or school",
+      institutionTypeOptions: {
+        university: "University",
+        college: "College",
+        school: "School",
+      },
+      foundingLabel: "I am interested in the founding cohort",
+      foundingHint: "Optional. Availability is limited by delivery capacity.",
       messageLabel: "Admissions goals or context",
       messagePlaceholder:
         "Tell us about your upcoming intake, bilingual challenges, or timeline...",
@@ -663,6 +758,7 @@ export const en: Dictionary = {
         messageTooShort: "Please share a brief note (at least 10 characters) about your goals.",
         messageTooLong: "Please keep your note under 4,000 characters.",
         planInvalid: "Please choose one of the listed engagements.",
+        institutionTypeInvalid: "Please choose university, college, or school.",
         tooLong: "This entry is too long. Please shorten it and try again.",
         generic: "We could not send this request. Please try again.",
         rateLimited:
@@ -677,10 +773,14 @@ export const en: Dictionary = {
       },
     },
   },
+  doors: HOMEPAGE_COPY.en.doors,
+  agent: HOMEPAGE_COPY.en.agent,
+  parity: HOMEPAGE_COPY.en.parity,
+  founding: HOMEPAGE_COPY.en.founding,
   footer: {
-    folio: "08",
+    folio: "10",
     colophon:
-      "Safha Jadida (صفحة جديدة) is a dedicated digital transformation practice helping universities, colleges, and schools across the Gulf turn outdated websites into fast, bilingual, AI-ready admissions flagships.",
+      "Safha Jadida (صفحة جديدة) is the AI-native education platform being built for universities, colleges, and schools across the Gulf. Arabic at full quality. English for your team.",
     navigationHeading: "Navigation",
     presenceHeading: "Gulf Presence",
     cities: "Dubai · Abu Dhabi · Riyadh · Doha",
@@ -918,11 +1018,15 @@ export const en: Dictionary = {
       body: "Fees are published figures collected from each institution's official website and verified on 17 December 2026, shown on the basis each institution publishes (per credit hour, per year, or whole programme). Fees change — always confirm the current fee, VAT treatment, and any additional charges with the institution before applying. Safha Jadida is not affiliated with the institutions listed. If you represent an institution and a figure here is wrong or out of date, tell us and we will correct it.",
       guide: "How to compare these fee bases",
     },
+    platformBanner: {
+      body: "This is what structured facts look like — the admissions agent answers from data like this.",
+      linkLabel: "See the admissions agent specification",
+    },
     cta: {
       eyebrow: "For admissions and marketing teams",
       heading:
         "Admissions teams: students compare fees here before they enquire. Make sure your page converts them.",
-      action: "Get a free website audit.",
+      action: "Request a Free Instant Audit",
     },
     notFound: {
       title: "This institution is not in the tuition register.",
@@ -938,13 +1042,13 @@ export const en: Dictionary = {
   blog: {
     navShort: "Blog",
     navLabel: "Blog",
-    metaTitle: "Insights on the future of education websites",
+    metaTitle: "Notes on Gulf institutional websites and admissions facts",
     metaDescription:
-      "Practical perspectives on admissions, university websites, digital transformation, and AI-ready education experiences across the Gulf.",
+      "Practical essays on admissions, bilingual institutional websites, published tuition, and the structured facts a Gulf university, college, or school needs to keep current.",
     eyebrow: "Safha Jadida editorial",
-    headline: "Insights on the future of education websites.",
+    headline: "Notes on the institutional front door.",
     intro:
-      "Practical perspectives on admissions, university websites, digital transformation, and AI-ready education experiences across the Gulf.",
+      "Practical essays on admissions, Arabic-English websites, published tuition, and the structured facts an admissions agent would need. The admissions agent remains a phased module after Platform Launch.",
     featured: "Featured essay",
     readingTime: "{minutes} min read",
     filterLabel: "Filter by topic",
@@ -964,11 +1068,11 @@ export const en: Dictionary = {
     newTab: "opens in a new tab",
     toc: "In this essay",
     related: "Related reading",
-    authorLine: "Safha Jadida — website renewal for Gulf education.",
-    ctaHeading: "Is your institution's website ready for the next generation of students?",
+    authorLine: "Safha Jadida — AI-native education platform for the Gulf.",
+    ctaHeading: "Is your institution's front door ready for students and parents?",
     ctaBody:
-      "Discover what's slowing down your website and where your admissions journey is losing potential students.",
-    ctaLabel: "Get a free website audit.",
+      "Start with a Free Instant Audit of the current website, then decide whether a homepage preview or Platform Launch is the right next step.",
+    ctaLabel: "Request a Free Instant Audit.",
     englishEssayNotice: "This essay is published in English. An Arabic version is not available yet.",
     arabicEssayNotice: "This essay is published in Arabic.",
     englishOnly: "English only",
@@ -977,7 +1081,7 @@ export const en: Dictionary = {
     readInEnglish: "Read in English",
     authorLabel: "Author",
     authorName: "Safha Jadida",
-    authorBio: "Website renewal and digital transformation for educational institutions across the Gulf.",
+    authorBio: "AI-native education platform being built for universities, colleges, and schools across the Gulf.",
     untranslatedHeading: "No translation of these essays",
     untranslatedBody:
       "These essays exist in one language. They stay listed so they can be found. They are not presented as a translation.",

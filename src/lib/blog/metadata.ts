@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { Article } from "@/lib/blog/articles";
 import { pairedArticle } from "@/lib/blog/articles";
+import { en } from "@/i18n/en";
 import { SITE_NAME, absoluteUrl } from "@/lib/site";
 
-const indexTitle = "Insights on the future of education websites";
-const indexDescription =
-  "Practical perspectives on admissions, university websites, digital transformation, and AI-ready education experiences across the Gulf.";
+const indexTitle = en.blog.metaTitle;
+const indexDescription = en.blog.metaDescription;
 
 export function blogIndexMetadata(): Metadata {
   const path = "/blog";

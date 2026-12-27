@@ -75,6 +75,11 @@ describe("blog content", () => {
     expect(ai?.body).toContain("llms.txt");
     expect(ai?.body).toContain("robots.txt");
     expect(ai?.body).toContain("لا شيء هنا يضمن استشهادًا");
+    for (const article of articles) {
+      expect(article.body).not.toContain("/#top");
+      expect(article.body).toContain("/#audit");
+      expect(article.body).not.toMatch(/Renewal Sprint|مشروع تجديد الموقع/);
+    }
   });
 
   it("rejects a slug that does not match the filename", () => {
@@ -194,7 +199,16 @@ describe("site structured data", () => {
     const graph = siteJsonLd()["@graph"] as Array<{ "@type": string }>;
     expect(graph.filter((node) => node["@type"] === "Organization")).toHaveLength(1);
     expect(graph.filter((node) => node["@type"] === "WebSite")).toHaveLength(1);
+    expect(graph.filter((node) => node["@type"] === "SoftwareApplication")).toHaveLength(1);
     expect(graph.some((node) => node["@type"] === "FAQPage")).toBe(false);
+    const software = graph.find((node) => node["@type"] === "SoftwareApplication") as unknown as {
+      applicationCategory: string;
+      offers: { itemListElement: Array<{ name: string; price?: string }> };
+    };
+    expect(software.applicationCategory).toBe("EducationalApplication");
+    const launch = software.offers.itemListElement.find((offer) => offer.name === "Platform Launch");
+    expect(launch).toBeTruthy();
+    expect(launch?.price).toBeUndefined();
     const organization = graph.find((node) => node["@type"] === "Organization") as unknown as {
       name: string;
       email: string;

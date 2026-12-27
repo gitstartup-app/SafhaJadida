@@ -20,5 +20,6 @@ export function goToHomeSection(
   const hash = `#${id}`;
   if (window.location.hash !== hash) {
     window.history.pushState(null, "", hash);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
   }
 }

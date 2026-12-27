@@ -30,7 +30,7 @@ export function buildRss(articles: Article[], lang: "en" | "ar"): string {
           description:
             items.length === 0
               ? "مقالات صفحة جديدة بالعربية. لا توجد مقالات عربية منشورة بعد."
-              : "مقالات صفحة جديدة بالعربية عن مواقع الجامعات والقبول في الخليج.",
+              : "مقالات صفحة جديدة بالعربية عن الباب الأول للمؤسسة، والقبول، والرسوم المنشورة في الخليج.",
           link: `${SITE_URL}/blog`,
           self: `${SITE_URL}/blog/rss-ar.xml`,
           language: "ar",
@@ -38,7 +38,7 @@ export function buildRss(articles: Article[], lang: "en" | "ar"): string {
       : {
           title: "Safha Jadida — Insights",
           description:
-            "Essays on admissions, university websites, digital transformation, and AI-ready education experiences across the Gulf.",
+            "Essays on admissions, bilingual institutional websites, published tuition, and structured facts for Gulf universities, colleges, and schools.",
           link: `${SITE_URL}/blog`,
           self: `${SITE_URL}/blog/rss.xml`,
           language: "en",

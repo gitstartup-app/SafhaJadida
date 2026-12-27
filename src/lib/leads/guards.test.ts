@@ -57,6 +57,7 @@ describe("lead validation details", () => {
       email: " sara@alnoor.edu.ae ",
       website_url: "alnoor.edu.ae",
       plan: "free-audit",
+      institution_type: "university",
       message: "1234567890",
       language: "ar",
     });
@@ -89,6 +90,7 @@ describe("lead validation details", () => {
       email: "sara@alnoor.edu.ae",
       website: "https://alnoor.edu.ae",
       plan: "care-plan",
+      institution_type: "school",
       message: "short",
       language: "en",
     });

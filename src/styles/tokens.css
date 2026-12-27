@@ -17,7 +17,7 @@
 
   /* Derived Functional Opacity Tokens */
   --color-ink-secondary: rgba(20, 32, 43, 0.74);
-  --color-ink-muted: rgba(20, 32, 43, 0.54);
+  --color-ink-muted: rgba(20, 32, 43, 0.70);
   --color-rule-light: rgba(20, 32, 43, 0.14);
   --color-rule-strong: rgba(20, 32, 43, 0.28);
   --color-rule-dark: rgba(248, 243, 230, 0.16);
@@ -26,7 +26,7 @@
   --color-teal-tint-strong: rgba(11, 102, 85, 0.13);
   --color-gold-tint: rgba(201, 162, 39, 0.12);
   --color-paper-on-dark-muted: rgba(248, 243, 230, 0.76);
-  --color-paper-on-dark-subtle: rgba(248, 243, 230, 0.56);
+  --color-paper-on-dark-subtle: rgba(248, 243, 230, 0.80);
 
   /* Editorial Diagnostic Signal Tokens (Harmonized with Paper & Teal) */
   --color-signal-critical: #9e2a2b;

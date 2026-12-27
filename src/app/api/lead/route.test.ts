@@ -27,6 +27,8 @@ const validContact = {
   email: "sara@alnoor.edu.ae",
   website: "https://alnoor.edu.ae/admissions",
   plan: "homepage-preview",
+  institution_type: "university",
+  founding_interest: false,
   message: "We need a bilingual admissions homepage before the next intake.",
   language: "en",
   company_website: "",
@@ -83,6 +85,7 @@ describe("POST /api/lead", () => {
         email: "required",
         website: "required",
         plan: "required",
+        institution_type: "required",
         message: "required",
         language: "required",
       },
@@ -111,6 +114,13 @@ describe("POST /api/lead", () => {
     expect(response.status).toBe(400);
     const body = await response.json();
     expect(body.fields.plan).toBe("invalid_plan");
+  });
+
+  it("rejects an unsupported institution type", async () => {
+    const response = await post({ ...validContact, institution_type: "academy" });
+    expect(response.status).toBe(400);
+    const body = await response.json();
+    expect(body.fields.institution_type).toBe("invalid_institution_type");
   });
 
   it("rejects an audit submission without an email", async () => {

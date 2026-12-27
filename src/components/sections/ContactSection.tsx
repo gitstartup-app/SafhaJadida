@@ -8,6 +8,7 @@ import {
 } from "@/lib/leads/formErrors";
 import { createSubmissionLock } from "@/lib/leads/submissionLock";
 import { isValidEmail, validateWebsiteUrl } from "@/lib/validation";
+import { INSTITUTION_TYPES, type InstitutionType } from "@/content/homepage";
 import { submitLead, type PlanId } from "@/lib/submitLead";
 import { readUtmParams } from "@/lib/utm";
 import { FolioSection } from "@/components/ui/FolioSection";
@@ -26,6 +27,8 @@ interface ContactSectionProps {
   prefilledUrl?: string;
   prefilledInstitution?: string;
   prefilledMessage?: string;
+  foundingInterest?: boolean;
+  onFoundingInterestChange?: (next: boolean) => void;
 }
 
 interface FormErrors {
@@ -34,6 +37,7 @@ interface FormErrors {
   email?: string;
   websiteUrl?: string;
   plan?: string;
+  institutionType?: string;
   message?: string;
 }
 
@@ -50,10 +54,13 @@ export function ContactSection({
   prefilledUrl = "",
   prefilledInstitution = "",
   prefilledMessage = "",
+  foundingInterest = false,
+  onFoundingInterestChange,
 }: ContactSectionProps) {
   const { locale, dict } = useLocale();
   const [name, setName] = useState("");
   const [institution, setInstitution] = useState("");
+  const [institutionType, setInstitutionType] = useState<InstitutionType | "">("");
   const [email, setEmail] = useState("");
   const [websiteUrl, setWebsiteUrl] = useState(prefilledUrl);
   const [message, setMessage] = useState("");
@@ -91,6 +98,9 @@ export function ContactSection({
     if (institution.trim().length < 2) {
       nextErrors.institution = dict.contact.form.errors.institutionRequired;
     }
+    if (!institutionType) {
+      nextErrors.institutionType = dict.contact.form.errors.institutionTypeInvalid;
+    }
     if (!isValidEmail(email)) {
       nextErrors.email = dict.contact.form.errors.emailInvalid;
     }
@@ -112,6 +122,7 @@ export function ContactSection({
     const order: Array<[keyof FormErrors, string]> = [
       ["name", "contact-name"],
       ["institution", "contact-institution"],
+      ["institutionType", "contact-institution-type"],
       ["email", "contact-email"],
       ["websiteUrl", "contact-url"],
       ["plan", "contact-plan"],
@@ -141,6 +152,11 @@ export function ContactSection({
 
     const normalized = validateWebsiteUrl(websiteUrl).normalizedUrl;
     const honeypot = new FormData(e.currentTarget).get("company_website");
+    if (!institutionType) {
+      setSubmitting(false);
+      lockRef.current.release();
+      return;
+    }
 
     try {
       const result = await submitLead({
@@ -151,6 +167,8 @@ export function ContactSection({
         website: normalized,
         website_url: normalized,
         plan: selectedPlan,
+        institution_type: institutionType,
+        founding_interest: foundingInterest,
         message: message.trim(),
         language: locale,
         company_website: typeof honeypot === "string" ? honeypot : "",
@@ -214,7 +232,7 @@ export function ContactSection({
 
           <dl className="divide-y divide-[var(--color-rule-dark)] border-y border-[var(--color-rule-dark)]">
             <div className="py-4">
-              <dt className="type-micro text-[var(--color-mint)]">
+              <dt className="type-micro text-[var(--color-paper)]">
                 {dict.contact.regionsLabel}
               </dt>
               <dd className="mt-1.5 text-[0.95rem] text-[var(--color-paper)]">
@@ -222,7 +240,7 @@ export function ContactSection({
               </dd>
             </div>
             <div className="py-4">
-              <dt className="type-micro text-[var(--color-mint)]">
+              <dt className="type-micro text-[var(--color-paper)]">
                 {dict.contact.slaLabel}
               </dt>
               <dd className="mt-1.5 text-[0.95rem] text-[var(--color-paper)]">
@@ -230,7 +248,7 @@ export function ContactSection({
               </dd>
             </div>
             <div className="py-4">
-              <dt className="type-micro text-[var(--color-mint)]">
+              <dt className="type-micro text-[var(--color-paper)]">
                 {dict.contact.governanceLabel}
               </dt>
               <dd className="mt-1.5 text-[0.95rem] text-[var(--color-paper)]">
@@ -389,6 +407,41 @@ export function ContactSection({
                   </FormField>
                 </div>
 
+                <FormField
+                  id="contact-institution-type"
+                  label={dict.contact.form.institutionTypeLabel}
+                  error={errors.institutionType}
+                  required
+                >
+                  <div className="relative">
+                    <select
+                      id="contact-institution-type"
+                      name="institution_type"
+                      value={institutionType}
+                      onChange={(e) => {
+                        setInstitutionType(e.target.value as InstitutionType | "");
+                        if (generalError) setGeneralError("");
+                        if (errors.institutionType) {
+                          setErrors((prev) => ({ ...prev, institutionType: undefined }));
+                        }
+                      }}
+                      aria-invalid={errors.institutionType ? "true" : "false"}
+                      className={`${archInputClasses} appearance-none pe-10 cursor-pointer`}
+                    >
+                      <option value="">{dict.contact.form.institutionTypePlaceholder}</option>
+                      {INSTITUTION_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {dict.contact.form.institutionTypeOptions[type]}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={16}
+                      className="pointer-events-none absolute top-1/2 end-3.5 -translate-y-1/2 text-[var(--color-teal)]"
+                    />
+                  </div>
+                </FormField>
+
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <FormField
                     id="contact-email"
@@ -493,6 +546,23 @@ export function ContactSection({
                     />
                   </div>
                 </FormField>
+
+                <label className="flex items-start gap-3 text-[0.9rem] text-[var(--color-ink)]">
+                  <input
+                    id="contact-founding"
+                    name="founding_interest"
+                    type="checkbox"
+                    checked={foundingInterest}
+                    onChange={(e) => onFoundingInterestChange?.(e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-[var(--color-teal)]"
+                  />
+                  <span>
+                    <span className="font-medium">{dict.contact.form.foundingLabel}</span>
+                    <span className="mt-1 block text-[0.8rem] text-[var(--color-ink-muted)]">
+                      {dict.contact.form.foundingHint}
+                    </span>
+                  </span>
+                </label>
 
                 <FormField
                   id="contact-message"

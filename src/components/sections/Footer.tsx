@@ -39,12 +39,12 @@ export function Footer() {
               <IsolateLatin text={dict.footer.colophon} enabled={locale === "ar"} />
             </p>
             <div className="mt-6">
-              <p className="type-micro text-[var(--color-gold)]">
+              <p className="type-micro text-[var(--color-mint)]">
                 {dict.footer.contactHeading}
               </p>
               <a
                 href={`mailto:${dict.footer.email}`}
-                aria-label={dict.footer.emailLabel}
+                aria-label={`${dict.footer.emailLabel}: ${dict.footer.email}`}
                 className="mt-2.5 inline-flex text-[0.9375rem] text-[var(--color-paper)] hover:text-[var(--color-mint)]"
               >
                 <bdi dir="ltr">{dict.footer.email}</bdi>
@@ -52,7 +52,7 @@ export function Footer() {
             </div>
 
             <div className="mt-6">
-              <p className="type-micro text-[var(--color-gold)]">
+              <p className="type-micro text-[var(--color-mint)]">
                 {dict.footer.socialHeading}
               </p>
               <ul className="mt-2.5 flex flex-col gap-2">
@@ -81,13 +81,13 @@ export function Footer() {
                 dir="ltr"
                 role="group"
                 aria-label={dict.nav.languageSwitchLabel}
-                className="inline-flex h-9 items-center rounded-[var(--radius-arch)] border border-[var(--color-rule-dark-strong)] p-0.5"
+                className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-dark-strong)] p-0.5"
               >
                 <button
                   type="button"
                   onClick={() => setLocale("en")}
                   aria-pressed={locale === "en"}
-                  className={`h-full px-3 text-[0.78rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                  className={`min-h-11 min-w-11 px-3 text-[0.78rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
                     locale === "en"
                       ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
                       : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
@@ -100,7 +100,7 @@ export function Footer() {
                   onClick={() => setLocale("ar")}
                   aria-pressed={locale === "ar"}
                   lang="ar"
-                  className={`h-full px-3 text-[0.84rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
+                  className={`min-h-11 min-w-11 px-3 text-[0.84rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
                     locale === "ar"
                       ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
                       : "text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
@@ -114,7 +114,7 @@ export function Footer() {
 
           {/* Navigation Anchors (3 Cols) */}
           <div className="md:col-span-3">
-            <p className="type-micro text-[var(--color-gold)]">
+            <p className="type-micro text-[var(--color-mint)]">
               {dict.footer.navigationHeading}
             </p>
             <ul className="mt-4 flex flex-col gap-2.5 text-[0.9rem]">
@@ -162,7 +162,7 @@ export function Footer() {
           {/* Presence & Standards (4 Cols) */}
           <div className="md:col-span-4 flex flex-col gap-6">
             <div>
-              <p className="type-micro text-[var(--color-gold)]">
+              <p className="type-micro text-[var(--color-mint)]">
                 {dict.footer.presenceHeading}
               </p>
               <p className="mt-2.5 text-[0.9375rem] text-[var(--color-paper)]">
@@ -171,7 +171,7 @@ export function Footer() {
             </div>
 
             <div>
-              <p className="type-micro text-[var(--color-gold)]">
+              <p className="type-micro text-[var(--color-mint)]">
                 {dict.footer.standardsHeading}
               </p>
               <ul className="mt-2.5 flex flex-col gap-1.5 text-[0.84rem] text-[var(--color-paper-on-dark-muted)]">

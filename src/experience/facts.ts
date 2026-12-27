@@ -1,0 +1,16 @@
+export const MBA_SPECIMEN = {
+  institutionEn: "Al Ain University",
+  institutionAr: "جامعة العين",
+  programmeEn: "MBA",
+  programmeAr: "ماجستير إدارة الأعمال",
+  amountEn: "AED 2,500 per credit hour",
+  amountAr: "2,500 درهم إماراتي لكل ساعة معتمدة",
+  vatEn: "VAT not stated",
+  vatAr: "الضريبة غير مذكورة",
+  yearEn: "Not stated",
+  yearAr: "غير مذكور",
+  sourceEn: "Source: Al Ain University fees page",
+  sourceAr: "المصدر: صفحة رسوم جامعة العين",
+  verifiedEn: "Verified 17 Dec 2026",
+  verifiedAr: "تم التحقق في 17 ديسمبر 2026",
+} as const;

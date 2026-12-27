@@ -11,6 +11,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { siteJsonLd } from "@/lib/seo/site";
+import { POSITIONING } from "@/content/platform";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -46,21 +47,18 @@ const ibmPlexArabic = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default:
-      "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
+    default: POSITIONING.en.title,
     template: "%s | Safha Jadida",
   },
-  description:
-    "Safha Jadida renews education websites across the Gulf to be fast, bilingual (Arabic & English), AI-ready, and built for admissions — without disrupting IT operations or losing Google rankings.",
+  description: POSITIONING.en.description,
   keywords: [
-    "Gulf university website redesign",
-    "UAE higher education web transformation",
-    "Saudi Arabia university admissions UX",
-    "bilingual Arabic English university website",
-    "AI-search readiness higher education",
+    "AI-native education platform Gulf",
+    "Gulf university college school platform",
+    "Arabic English institutional website",
+    "verified admissions facts Gulf education",
     "Safha Jadida",
     "صفحة جديدة",
-    "تجديد مواقع الجامعات في الخليج",
+    "منصة تعليمية للجامعات في الخليج",
   ],
   authors: [{ name: "Safha Jadida" }],
   creator: "Safha Jadida",
@@ -75,15 +73,13 @@ export const metadata: Metadata = {
     locale: "en_AE",
     url: SITE_URL,
     siteName: "Safha Jadida (صفحة جديدة)",
-    title: "Safha Jadida — Turn Your Website Visitors Into Enrolled Students",
-    description:
-      "Fast, bilingual, AI-ready website renewal for universities, colleges, and schools across the Gulf — zero downtime and full Google SEO preservation.",
+    title: POSITIONING.en.ogTitle,
+    description: POSITIONING.en.ogDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Safha Jadida (صفحة جديدة) — A New Page for Gulf Education Websites",
-    description:
-      "We renew education websites across the Gulf to be fast, bilingual, AI-ready, and built for admissions — without disrupting operations.",
+    title: POSITIONING.en.twitterTitle,
+    description: POSITIONING.en.twitterDescription,
   },
   robots: {
     index: true,
@@ -102,8 +98,8 @@ const localeInitScript = `
   try {
     var saved = window.localStorage.getItem("safha-jadida-locale");
     var titles = {
-      en: "Safha Jadida (صفحة جديدة) — Website Renewal for Gulf Universities & Schools",
-      ar: "صفحة جديدة | تجديد مواقع الجامعات والمدارس في الخليج"
+      en: "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
+      ar: "صفحة جديدة | منصة تعليمية وُلدت في عصر الذكاء الاصطناعي للجامعات والكليات والمدارس في الخليج"
     };
     var path = window.location.pathname;
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);

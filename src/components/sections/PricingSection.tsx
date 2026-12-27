@@ -2,10 +2,15 @@
 
 import { useLocale } from "@/context/LocaleContext";
 import type { PlanId } from "@/lib/submitLead";
+import { IsolateLatin } from "@/components/blog/IsolateLatin";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Button } from "@/components/ui/Button";
 import { CheckTick } from "@/components/ui/Icons";
+
+function isolated(text: string) {
+  return <IsolateLatin text={text} enabled={/[\u0600-\u06FF]/.test(text)} />;
+}
 
 interface PricingSectionProps {
   onSelectPlan: (plan: PlanId) => void;
@@ -39,7 +44,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
       {/* Primary Asymmetric Engagement Ledger (Not 3 Identical Floating SaaS Cards) */}
       <div className="mt-12 grid grid-cols-1 border-t border-[var(--color-rule-strong)] lg:grid-cols-12 lg:items-stretch">
-        {/* Tier 01: Free Instant Audit — AED 0 (3 Cols) */}
+        {/* Tier 01: Free Instant Audit — AED 0 */}
         <article className="lg:col-span-3 flex flex-col justify-between border-b border-[var(--color-rule-light)] py-8 lg:border-b-0 lg:border-e lg:pe-7 lg:py-2">
           <div>
             <div className="flex items-center justify-between border-b border-[var(--color-rule-light)] pb-3">
@@ -49,18 +54,18 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </div>
 
             <h3 className="mt-5 text-[1.25rem] font-medium text-[var(--color-ink)]">
-              {freeTier.name}
+              {isolated(freeTier.name)}
             </h3>
 
             <p className="tabular-nums-strict mt-3 text-[2rem] font-light tracking-[-0.03em] text-[var(--color-ink)]">
               {freeTier.price}
             </p>
             <p className="mt-1 text-[0.78rem] font-medium text-[var(--color-teal)]">
-              {freeTier.turnaround}
+              {isolated(freeTier.turnaround)}
             </p>
 
             <p className="mt-4 text-[0.875rem] leading-relaxed text-[var(--color-ink-secondary)]">
-              {freeTier.summary}
+              {isolated(freeTier.summary)}
             </p>
 
             <ul className="mt-6 flex flex-col gap-2.5 border-t border-[var(--color-rule-light)] pt-5 text-[0.84rem] text-[var(--color-ink)]">
@@ -70,7 +75,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     size={14}
                     className="mt-1 shrink-0 text-[var(--color-teal)]"
                   />
-                  <span>{feat}</span>
+                  <span>{isolated(feat)}</span>
                 </li>
               ))}
             </ul>
@@ -107,18 +112,18 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               </div>
 
               <h3 className="mt-5 text-[1.45rem] font-medium leading-snug text-[var(--color-ink)]">
-                {previewTier.name}
+                {isolated(previewTier.name)}
               </h3>
 
               <p className="tabular-nums-strict mt-3 text-[2.5rem] font-light tracking-[-0.03em] text-[var(--color-teal-dark)]">
                 {previewTier.price}
               </p>
               <p className="mt-1 text-[0.8125rem] font-semibold text-[var(--color-teal)]">
-                {previewTier.turnaround}
+                {isolated(previewTier.turnaround)}
               </p>
 
               <p className="mt-4 text-[0.90625rem] leading-relaxed text-[var(--color-ink-secondary)]">
-                {previewTier.summary}
+                {isolated(previewTier.summary)}
               </p>
 
               <ul className="mt-6 flex flex-col gap-3 border-t border-[var(--color-rule-light)] pt-5 text-[0.875rem] text-[var(--color-ink)]">
@@ -128,7 +133,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                       size={15}
                       className="mt-1 shrink-0 text-[var(--color-teal)]"
                     />
-                    <span>{feat}</span>
+                    <span>{isolated(feat)}</span>
                   </li>
                 ))}
               </ul>
@@ -148,7 +153,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           </div>
         </article>
 
-        {/* Tier 03: Website Renewal Sprint — Quoted by scope (5 Cols, Executive Flagship Dossier) */}
+        {/* Tier 03: Platform Launch — Quoted by scope */}
         <article className="lg:col-span-5 flex flex-col justify-between border-t-2 border-[var(--color-gold)] py-8 lg:border-s lg:border-t-2 lg:ps-8 lg:py-2">
           <div>
             <div className="flex items-center justify-between border-b border-[var(--color-rule-light)] pb-3.5">
@@ -156,12 +161,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 {sprintTier.folio}
               </span>
               <span className="text-[0.75rem] font-semibold text-[var(--color-ink-muted)]">
-                {sprintTier.turnaround}
+                {isolated(sprintTier.turnaround)}
               </span>
             </div>
 
             <h3 className="mt-5 text-[1.45rem] font-medium leading-snug text-[var(--color-ink)]">
-              {sprintTier.name}
+              {isolated(sprintTier.name)}
             </h3>
 
             <p className="mt-3 text-[2.2rem] sm:text-[2.4rem] font-light tracking-[-0.03em] text-[var(--color-ink)]">
@@ -169,12 +174,12 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </p>
             {sprintTier.priceNote ? (
               <p className="mt-1 text-[0.8125rem] font-semibold text-[var(--color-teal)]">
-                {sprintTier.priceNote}
+                {isolated(sprintTier.priceNote)}
               </p>
             ) : null}
 
             <p className="mt-4 text-[0.90625rem] leading-relaxed text-[var(--color-ink-secondary)]">
-              {sprintTier.summary}
+              {isolated(sprintTier.summary)}
             </p>
 
             <ul className="mt-6 grid grid-cols-1 gap-x-5 gap-y-3 border-t border-[var(--color-rule-light)] pt-5 text-[0.875rem] text-[var(--color-ink)] sm:grid-cols-2">
@@ -184,7 +189,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                     size={15}
                     className="mt-1 shrink-0 text-[var(--color-teal)]"
                   />
-                  <span>{feat}</span>
+                  <span>{isolated(feat)}</span>
                 </li>
               ))}
             </ul>
@@ -217,7 +222,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
             <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="text-[1.45rem] font-medium text-[var(--color-paper)]">
-                {carePlan.name}
+                {isolated(carePlan.name)}
               </h3>
               <span className="tabular-nums-strict text-[1.65rem] font-light text-[var(--color-mint)]">
                 {carePlan.price}
@@ -231,7 +236,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             </div>
 
             <p className="mt-2.5 text-[0.9rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">
-              {carePlan.summary}
+              {isolated(carePlan.summary)}
             </p>
           </div>
 
@@ -242,7 +247,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                   size={14}
                   className="mt-1 shrink-0 text-[var(--color-mint)]"
                 />
-                <span>{feat}</span>
+                <span>{isolated(feat)}</span>
               </li>
             ))}
           </ul>
@@ -258,7 +263,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
               {carePlan.ctaLabel}
             </Button>
             <span className="text-[0.75rem] text-[var(--color-paper-on-dark-subtle)]">
-              {carePlan.turnaround}
+              {isolated(carePlan.turnaround)}
             </span>
           </div>
         </div>

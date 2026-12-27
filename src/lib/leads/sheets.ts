@@ -15,6 +15,8 @@ export function toSheetPayload(lead: NormalizedLead): Record<string, string> {
     website: "",
     audited_url: "",
     plan: "",
+    institution_type: "",
+    founding_interest: "",
     message: "",
     language: lead.language ?? "",
     utm_source: lead.utm.utm_source ?? "",
@@ -29,6 +31,8 @@ export function toSheetPayload(lead: NormalizedLead): Record<string, string> {
     payload.institution = lead.institution;
     payload.website = lead.website;
     payload.plan = lead.plan;
+    payload.institution_type = lead.institutionType;
+    payload.founding_interest = lead.foundingInterest ? "yes" : "no";
     payload.message = lead.message;
   } else {
     payload.audited_url = lead.auditedUrl;

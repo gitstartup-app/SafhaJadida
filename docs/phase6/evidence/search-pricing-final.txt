@@ -1,0 +1,37 @@
+=== Approved pricing strings ===
+public/llms.txt:34:- Free Instant Audit — AED 0. Instant sample and 48-hour live manual review.
+public/llms.txt:35:- Homepage Transformation Preview — AED 499. Delivered in 5 business days; 100% credited toward Platform Launch.
+public/llms.txt:36:- Platform Launch — quoted by scope. Price determined after audit.
+public/llms.txt:37:- Care Plan — AED 999/month. Ongoing performance, parity, deadline and agent-question review.
+README.md:30:  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Platform Launch — Quoted by scope`, and horizontal `Care Plan — AED 999/month`).
+src/data/institutions.ts:96:        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
+src/data/institutions.ts:108:        feeNoteAr: "يختلف سعر بكالوريوس الهندسة: 1,660 درهمًا إماراتيًا لكل ساعة معتمدة.",
+src/data/institutions.ts:245:        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
+src/data/institutions.ts:259:        feeNoteAr: "إجمالي رسوم البرنامج كاملًا 110,000 درهمًا إماراتيًا.",
+src/data/institutions.ts:378:        feeNoteAr: "89,250 درهمًا إماراتيًا شاملة ضريبة القيمة المضافة.",
+src/components/sections/ParitySection.tsx:82:              <dd className="mt-1 font-medium">2,940 درهمًا</dd>
+src/components/sections/PricingSection.tsx:47:        {/* Tier 01: Free Instant Audit — AED 0 */}
+src/components/sections/PricingSection.tsx:97:        {/* Tier 02: Homepage Transformation Preview — AED 499 (RECOMMENDED FIRST STEP — 4 Cols, Elevated Architectural Plate) */}
+src/components/sections/PricingSection.tsx:156:        {/* Tier 03: Platform Launch — Quoted by scope */}
+src/components/sections/PricingSection.tsx:212:      {/* Ongoing Institutional Stewardship Band: Care Plan — AED 999/month */}
+src/experience/facts.ts:7:  amountAr: "2,500 درهم إماراتي لكل ساعة معتمدة",
+src/content/platform.ts:24:  /** Numeric AED amount. Null when the offer is quoted by scope. */
+src/content/platform.ts:69:      pricePlate: "AED 0",
+src/content/platform.ts:71:      planOption: "Free Instant Audit — AED 0",
+src/content/platform.ts:75:      pricePlate: "AED 499",
+src/content/platform.ts:78:      planOption: "Homepage Transformation Preview — AED 499 (Recommended)",
+src/content/platform.ts:82:      pricePlate: "Quoted by scope",
+src/content/platform.ts:84:      planOption: "Platform Launch — Quoted by scope",
+src/content/platform.ts:88:      pricePlate: "AED 999",
+src/content/platform.ts:92:      planOption: "Care Plan — AED 999 / month",
+src/content/platform.ts:98:      pricePlate: "0 درهم",
+src/content/platform.ts:100:      planOption: "التدقيق المجاني الفوري — 0 درهم",
+src/content/platform.ts:104:      pricePlate: "499 درهم",
+src/content/platform.ts:107:      planOption: "معاينة تحوّل الصفحة الرئيسية — 499 درهم (موصى بها)",
+src/content/platform.ts:111:      pricePlate: "يُسعَّر حسب النطاق",
+src/content/platform.ts:113:      planOption: "إطلاق المنصة — يُسعَّر حسب النطاق",
+src/content/platform.ts:117:      pricePlate: "999 درهم",
+src/content/platform.ts:121:      planOption: "خطة الرعاية — 999 درهم شهريًا",
+src/content/homepage.ts:344:          "تنشر جامعة أبوظبي رسم ماجستير إدارة الأعمال: 2,940 درهمًا للساعة المعتمدة الواحدة. الضريبة غير مشمولة. العام الأكاديمي 2026/27.",
+src/content/homepage.ts:345:        amount: "2,940 درهمًا",
+src/content/homepage.ts:427:      publishedAmount: "2,940 درهمًا",

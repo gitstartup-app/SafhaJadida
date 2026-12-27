@@ -16,6 +16,7 @@ const copy = {
   messageTooShort: "short",
   messageTooLong: "long",
   planInvalid: "plan",
+  institutionTypeInvalid: "institution type",
   tooLong: "too long",
 };
 
@@ -70,6 +71,7 @@ describe("form error mapping", () => {
           email: "invalid_email",
           website: "invalid_url",
           plan: "invalid_plan",
+          institution_type: "invalid_institution_type",
           message: "too_long",
         },
         copy
@@ -78,6 +80,7 @@ describe("form error mapping", () => {
       email: "email",
       websiteUrl: "url",
       plan: "plan",
+      institutionType: "institution type",
       message: "long",
     });
   });

@@ -1,6 +1,6 @@
 # Safha Jadida (صفحة جديدة)
 
-**A New Page for Gulf Education Websites.**
+**The AI-native education platform for Gulf universities, colleges and schools.**
 
 Safha Jadida is a bilingual (English & Arabic RTL) digital flagship built in Next.js App Router, TypeScript (`strict: true`), and Tailwind CSS following the approved creative direction in [`docs/DESIGN_DIRECTION.md`](docs/DESIGN_DIRECTION.md) — **The Architectural Folio (`الورقة المعمارية`)**.
 
@@ -27,8 +27,8 @@ Arabic editorial rewrite rules and the Phase 1 content inventory live in [`docs/
   3. `AuditResultsSection.tsx` — Transparently labeled **Sample Report** (anonymized UAE university audit: `41/100` overall, 5 pillar gauges, 5 key findings, and email gate).
   4. `TransformationPreviewSection.tsx` — **The Scored Reveal**: interactive mouse/touch/keyboard/range before-and-after university website comparison with inline `EN | عربي` specimen switcher and live telemetry ledger.
   5. `ProofImpactSection.tsx` — Monolithic Dark Teal impact chapter with tabular KPI shifts, custom architectural SVG schematic, and Gulf institutional outcome dossiers.
-  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Website Renewal Sprint — Quoted by scope`, and horizontal `Care Plan — AED 999/month`).
-  7. `ProcessSection.tsx` — Connected 4-stage blueprint (`Audit → Preview → Renewal Sprint → Care Plan`) with deliverables and IT load transparency.
+  6. `PricingSection.tsx` — Asymmetric Engagement Ledger (`Free Instant Audit — AED 0`, recommended `Homepage Transformation Preview — AED 499`, `Platform Launch — Quoted by scope`, and horizontal `Care Plan — AED 999/month`).
+  7. `ProcessSection.tsx` — Connected 4-stage blueprint (`Audit → Preview → Platform Launch → Care Plan`) with deliverables and IT load transparency.
   8. `FaqSection.tsx` — Accessible hairline-ruled accordion addressing leadership and IT concerns.
   9. `ContactSection.tsx` — Validated institutional inquiry dossier with automatic plan preselection from pricing CTAs and cleanly isolated `submitLead()` boundary.
   10. `Footer.tsx` — Dark Teal architectural colophon, navigation, Gulf presence, and language toggle.
@@ -378,4 +378,4 @@ The Doctor of Medicine fee is tagged `bachelor` so it can be filtered. That tag 
 
 ### Correction leads
 
-"Correct your listing" opens the existing homepage contact form with `institution`, `website` (the official fees URL), and `message` (including the Safha Jadida listing URL). It does not create a second form or inbox. The admissions audit link goes to `/#top`.
+"Correct your listing" opens the existing homepage contact form with `institution`, `website` (the official fees URL), and `message` (including the Safha Jadida listing URL). It does not create a second form or inbox. The admissions audit link goes to `/#audit`.

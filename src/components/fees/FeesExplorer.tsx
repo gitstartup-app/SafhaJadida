@@ -49,6 +49,7 @@ import {
   yearText,
 } from "@/components/fees/feeDisplay";
 import { ComparisonSheet } from "@/components/fees/ComparisonSheet";
+import { FeesPlatformBanner } from "@/components/fees/FeesPlatformBanner";
 import { usePageMeta } from "@/components/fees/usePageMeta";
 import { IsolateLatin } from "@/components/blog/IsolateLatin";
 
@@ -400,6 +401,8 @@ export function FeesExplorer() {
         </div>
       </section>
 
+      <FeesPlatformBanner />
+
       <section
         data-folio="FA"
         data-surface="dark"
@@ -414,7 +417,7 @@ export function FeesExplorer() {
             </h2>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">
-            <Button href="/#top" variant="onDarkPrimary" withArrow>
+            <Button href="/#audit" variant="onDarkPrimary" withArrow>
               {copy.cta.action}
             </Button>
           </div>

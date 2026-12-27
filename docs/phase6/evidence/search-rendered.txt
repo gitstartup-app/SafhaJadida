@@ -1,0 +1,123 @@
+-- / status=200 bytes=164902 --
+  'AED 0': 2
+  'AED 499': 2
+  'AED 999': 2
+  'Quoted by scope': 2
+  'AI-native education platform': 23
+  'universities, colleges and schools': 14
+  'admissions agent': 35
+  'teacher and student': 14
+-- /fees status=200 bytes=100096 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 5
+  'teacher and student': 4
+-- /blog status=200 bytes=55140 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 4
+  'teacher and student': 4
+-- /llms.txt status=200 bytes=2855 --
+  'AED 0': 1
+  'AED 499': 1
+  'AED 999': 1
+  'quoted by scope': 1
+  'AI-native education platform': 2
+  'universities, colleges and schools': 1
+  'admissions agent': 2
+  'teacher and student': 1
+-- /blog/ai-ready-university-websites-ar status=200 bytes=108977 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 2
+  'teacher and student': 4
+  AR-label-scan 'Frequently Asked Questions': 0
+  AR-label-scan 'Additional Details': 0
+  AR-label-scan 'Q:': 0
+  AR-label-scan 'A:': 0
+  AR-label-scan 'Description': 0
+  AR-label-scan 'Published': 2
+  AR-label-scan 'Updated': 0
+  exact '>Frequently Asked Questions<': 0
+  exact '>Additional Details<': 0
+  exact '>Q:<': 0
+  exact '>A:<': 0
+  exact '>Description<': 0
+  exact '>Published<': 0
+  exact '>Updated<': 0
+  ar-chrome 'الأسئلة الشائعة': 7
+  ar-chrome 'تفاصيل إضافية': 1
+  ar-chrome 'س:': 6
+  ar-chrome 'ج:': 6
+  ar-chrome 'الوصف': 1
+  ar-chrome 'تاريخ النشر': 1
+  ar-chrome 'آخر تحديث': 1
+-- /blog/compare-university-tuition-fees-abu-dhabi-dubai-ar status=200 bytes=114154 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 2
+  'teacher and student': 4
+  AR-label-scan 'Frequently Asked Questions': 0
+  AR-label-scan 'Additional Details': 0
+  AR-label-scan 'Q:': 0
+  AR-label-scan 'A:': 0
+  AR-label-scan 'Description': 0
+  AR-label-scan 'Published': 2
+  AR-label-scan 'Updated': 0
+  exact '>Frequently Asked Questions<': 0
+  exact '>Additional Details<': 0
+  exact '>Q:<': 0
+  exact '>A:<': 0
+  exact '>Description<': 0
+  exact '>Published<': 0
+  exact '>Updated<': 0
+  ar-chrome 'الأسئلة الشائعة': 5
+  ar-chrome 'تفاصيل إضافية': 1
+  ar-chrome 'س:': 6
+  ar-chrome 'ج:': 6
+  ar-chrome 'الوصف': 1
+  ar-chrome 'تاريخ النشر': 1
+  ar-chrome 'آخر تحديث': 1
+-- /blog/why-gulf-universities-lose-applicants-on-mobile-ar status=200 bytes=107357 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 2
+  'teacher and student': 4
+  AR-label-scan 'Frequently Asked Questions': 0
+  AR-label-scan 'Additional Details': 0
+  AR-label-scan 'Q:': 0
+  AR-label-scan 'A:': 0
+  AR-label-scan 'Description': 0
+  AR-label-scan 'Published': 2
+  AR-label-scan 'Updated': 0
+  exact '>Frequently Asked Questions<': 0
+  exact '>Additional Details<': 0
+  exact '>Q:<': 0
+  exact '>A:<': 0
+  exact '>Description<': 0
+  exact '>Published<': 0
+  exact '>Updated<': 0
+  ar-chrome 'الأسئلة الشائعة': 5
+  ar-chrome 'تفاصيل إضافية': 1
+  ar-chrome 'س:': 6
+  ar-chrome 'ج:': 6
+  ar-chrome 'الوصف': 1
+  ar-chrome 'تاريخ النشر': 1
+  ar-chrome 'آخر تحديث': 1
+-- /fees/al-ain-university status=200 bytes=55176 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 5
+  'teacher and student': 4
+-- /fees/abu-dhabi-university status=200 bytes=55077 --
+  'AI-native education platform': 9
+  'universities, colleges and schools': 4
+  'admissions agent': 5
+  'teacher and student': 4
+-- /spike/three status=200 bytes=27875 --
+  'AI-native education platform': 14
+  'universities, colleges and schools': 6
+  'admissions agent': 4
+  'teacher and student': 6
+-- /robots.txt status=200 bytes=340 --
+-- /sitemap.xml status=200 bytes=4908 --
