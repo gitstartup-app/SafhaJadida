@@ -35,13 +35,19 @@ export function AgentSection() {
         description={page.description}
       />
 
-      <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="type-micro text-[var(--color-gold)]">{page.specimenLabel}</p>
-          <p className="mt-2 text-[0.88rem] leading-relaxed text-[var(--color-ink-secondary)]">
-            {isolated(page.specimenNote)}
-          </p>
-          <div className="mt-5 flex items-center gap-2">
+          <ul className="flex flex-col gap-4">
+            {page.differentiators.map((item) => (
+              <li
+                key={item}
+                className="border-s-2 border-[var(--color-gold)] ps-4 text-[1.02rem] font-medium"
+              >
+                {isolated(item)}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex items-center gap-2">
             <span className="text-[0.75rem] text-[var(--color-ink-muted)]">{page.languageToggle}</span>
             <div dir="ltr" className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] p-0.5">
               <button
@@ -107,7 +113,6 @@ export function AgentSection() {
                 </dl>
                 <p className="mt-2 text-[0.78rem]">{isolated(copy.published.source)}</p>
                 <p className="text-[0.78rem]">{isolated(copy.published.verified)}</p>
-                <p className="mt-2 text-[0.78rem]">{isolated(copy.published.deadline)}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[copy.actions.tour, copy.actions.apply, copy.actions.admissions].map((label) => (
                     <span
@@ -132,34 +137,11 @@ export function AgentSection() {
               </div>
             </div>
           </div>
+          <p className="mt-4 text-center text-[0.78rem] text-[var(--color-ink-muted)]">
+            {isolated(page.specimenNote)}
+          </p>
         </div>
       </div>
-
-      <div className="mt-12 overflow-x-auto">
-        <h3 className="text-[1.15rem] font-medium">{page.comparisonHeading}</h3>
-        <table className="mt-4 w-full min-w-[36rem] border-collapse text-start text-[0.86rem]">
-          <thead>
-            <tr className="border-b border-[var(--color-rule-strong)]">
-              <th className="py-3 pe-4 font-semibold">{page.comparisonColumns.topic}</th>
-              <th className="py-3 pe-4 font-semibold">{page.comparisonColumns.chatbot}</th>
-              <th className="py-3 font-semibold">{page.comparisonColumns.agent}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.comparison.map((row) => (
-              <tr key={row.label} className="border-b border-[var(--color-rule-light)] align-top">
-                <th className="py-3 pe-4 font-medium">{isolated(row.label)}</th>
-                <td className="py-3 pe-4 text-[var(--color-ink-secondary)]">{isolated(row.chatbot)}</td>
-                <td className="py-3">{isolated(row.agent)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <p className="mt-8 border-s-2 border-[var(--color-gold)] ps-4 text-[1.02rem] font-medium">
-        {isolated(page.guardrail)}
-      </p>
     </FolioSection>
   );
 }

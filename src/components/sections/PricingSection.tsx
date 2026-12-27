@@ -28,6 +28,9 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
       surface="paper"
     >
       {/* Editorial Header + Currency Governance Note */}
+      <p className="mb-6 text-[1.02rem] font-medium text-[var(--color-teal)]">
+        {isolated(dict.founding.line)}
+      </p>
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeader
           folio={dict.pricing.folio}
@@ -41,17 +44,28 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           {dict.pricing.currencyNote}
         </p>
       </div>
+      <ol className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {dict.process.steps.map((step, index) => (
+          <li
+            key={step.title}
+            className="flex min-h-11 items-center gap-3 text-[0.95rem] font-medium text-[var(--color-ink)]"
+          >
+            <span>{isolated(step.title)}</span>
+            {index < dict.process.steps.length - 1 ? (
+              <span aria-hidden="true" className="text-[var(--color-gold)] rtl:-scale-x-100">
+                →
+              </span>
+            ) : null}
+          </li>
+        ))}
+      </ol>
 
       {/* Primary Asymmetric Engagement Ledger (Not 3 Identical Floating SaaS Cards) */}
       <div className="mt-12 grid grid-cols-1 border-t border-[var(--color-rule-strong)] lg:grid-cols-12 lg:items-stretch">
         {/* Tier 01: Free Instant Audit — AED 0 */}
         <article className="lg:col-span-3 flex flex-col justify-between border-b border-[var(--color-rule-light)] py-8 lg:border-b-0 lg:border-e lg:pe-7 lg:py-2">
           <div>
-            <div className="flex items-center justify-between border-b border-[var(--color-rule-light)] pb-3">
-              <span className="tabular-nums-strict type-micro text-[var(--color-ink-muted)]">
-                {freeTier.folio}
-              </span>
-            </div>
+            <div className="border-b border-[var(--color-rule-light)] pb-3" />
 
             <h3 className="mt-5 text-[1.25rem] font-medium text-[var(--color-ink)]">
               {isolated(freeTier.name)}
@@ -100,10 +114,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
 
           <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between">
             <div>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-rule-light)] pb-3.5">
-                <span className="tabular-nums-strict type-micro text-[var(--color-gold)]">
-                  {previewTier.folio}
-                </span>
+              <div className="flex flex-wrap items-center justify-end gap-2 border-b border-[var(--color-rule-light)] pb-3.5">
                 {previewTier.recommendedBadge ? (
                   <span className="rounded-[2px] bg-[var(--color-teal)] px-2.5 py-1 text-[0.6875rem] font-semibold tracking-[0.06em] text-[var(--color-paper)]">
                     {previewTier.recommendedBadge}
@@ -156,10 +167,7 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
         {/* Tier 03: Platform Launch — Quoted by scope */}
         <article className="lg:col-span-5 flex flex-col justify-between border-t-2 border-[var(--color-gold)] py-8 lg:border-s lg:border-t-2 lg:ps-8 lg:py-2">
           <div>
-            <div className="flex items-center justify-between border-b border-[var(--color-rule-light)] pb-3.5">
-              <span className="tabular-nums-strict type-micro text-[var(--color-teal)]">
-                {sprintTier.folio}
-              </span>
+            <div className="flex items-center justify-end border-b border-[var(--color-rule-light)] pb-3.5">
               <span className="text-[0.75rem] font-semibold text-[var(--color-ink-muted)]">
                 {isolated(sprintTier.turnaround)}
               </span>
@@ -215,9 +223,6 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5">
               <span className="h-[1px] w-6 bg-[var(--color-gold)]" />
-              <span className="type-micro text-[var(--color-mint)]">
-                {carePlan.folio}
-              </span>
             </div>
 
             <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">

@@ -5,7 +5,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { FolioSection } from "@/components/ui/FolioSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ArrowForward, CreaseGrip } from "@/components/ui/Icons";
-import type { Locale, SpecimenCopy } from "@/i18n/types";
+import type { SpecimenCopy } from "@/i18n/types";
 
 function BeforeSpecimen({
   copy,
@@ -294,17 +294,11 @@ export function TransformationPreviewSection({
   const isRtl = dir === "rtl";
   // sliderPos represents the physical X position of the Gold crease from the left edge (5..95%)
   const [sliderPos, setSliderPos] = useState<number>(50);
-  const [specimenOverride, setSpecimenOverride] = useState<Locale | null>(null);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const specimenLocale = specimenOverride ?? locale;
+  const rangeRef = useRef<HTMLInputElement | null>(null);
+  const specimenLocale = locale;
   const prevRtl = useRef(isRtl);
-
-  // A page-language change returns the specimen to that language
-  // and keeps the same before/after balance on the reading axis.
-  useEffect(() => {
-    setSpecimenOverride(null);
-  }, [locale]);
 
   useEffect(() => {
     if (prevRtl.current === isRtl) return;
@@ -323,6 +317,7 @@ export function TransformationPreviewSection({
 
   const handlePointerDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    rangeRef.current?.focus();
     setIsDragging(true);
     updatePositionFromClientX(e.clientX);
   };
@@ -350,110 +345,20 @@ export function TransformationPreviewSection({
     ? `inset(0 0 0 ${sliderPos}%)`
     : `inset(0 ${100 - sliderPos}% 0 0)`;
 
-  const presetBeforeVal = isRtl ? 14 : 86;
-  const presetAfterVal = isRtl ? 86 : 14;
-  const isBeforePreset = renewedShare <= 25;
-  const isAfterPreset = renewedShare >= 75;
-  const isSplitPreset = !isBeforePreset && !isAfterPreset;
-
   const frame = (
     <>
-      {/* Asymmetric Editorial Header + Specimen Language Switcher */}
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        {embedded ? (
-          <p className="type-micro text-[var(--color-teal)]">{dict.transformation.eyebrow}</p>
-        ) : (
-          <SectionHeader
-            folio={dict.transformation.folio}
-            eyebrow={dict.transformation.eyebrow}
-            headlineBefore={dict.transformation.headlineBefore}
-            headlineAccent={dict.transformation.headlineAccent}
-            headlineAfter={dict.transformation.headlineAfter}
-            description={dict.transformation.description}
-          />
-        )}
+      {embedded ? null : (
+        <SectionHeader
+          folio={dict.transformation.folio}
+          eyebrow={dict.transformation.eyebrow}
+          headlineBefore={dict.transformation.headlineBefore}
+          headlineAccent={dict.transformation.headlineAccent}
+          headlineAfter={dict.transformation.headlineAfter}
+          description={dict.transformation.description}
+        />
+      )}
 
-        {/* Independent Specimen Language Toggle & Presets */}
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="flex items-center gap-2">
-            <span className="text-[0.75rem] font-medium text-[var(--color-ink-muted)]">
-              {dict.transformation.specimenToggleLabel}:
-            </span>
-            <div
-              dir="ltr"
-              role="group"
-              aria-label={dict.transformation.specimenToggleLabel}
-              className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] p-0.5"
-            >
-              <button
-                type="button"
-                onClick={() => setSpecimenOverride("en")}
-                aria-pressed={specimenLocale === "en"}
-                className={`min-h-11 min-w-11 px-2.5 text-[0.75rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
-                  specimenLocale === "en"
-                    ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
-                    : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-                }`}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                onClick={() => setSpecimenOverride("ar")}
-                aria-pressed={specimenLocale === "ar"}
-                lang="ar"
-                className={`min-h-11 min-w-11 px-2.5 text-[0.8125rem] font-semibold cursor-pointer rounded-[1px] transition-colors ${
-                  specimenLocale === "ar"
-                    ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
-                    : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-                }`}
-              >
-                عربي
-              </button>
-            </div>
-          </div>
-
-          {/* Preset Quick-Jump Controls */}
-          <div className="inline-flex min-h-11 items-stretch rounded-[var(--radius-arch)] border border-[var(--color-rule-light)] bg-[var(--color-paper-elevated)] p-0.5 text-[0.75rem]">
-            <button
-              type="button"
-              onClick={() => setSliderPos(presetBeforeVal)}
-              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
-                isBeforePreset
-                  ? "bg-[var(--color-ink)] text-[var(--color-paper)]"
-                  : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-              }`}
-            >
-              {dict.transformation.presets.before}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSliderPos(50)}
-              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
-                isSplitPreset
-                  ? "bg-[var(--color-ink)] text-[var(--color-paper)]"
-                  : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-              }`}
-            >
-              {dict.transformation.presets.split}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSliderPos(presetAfterVal)}
-              className={`min-h-11 px-2.5 font-medium cursor-pointer rounded-[1px] transition-colors ${
-                isAfterPreset
-                  ? "bg-[var(--color-teal)] text-[var(--color-paper)]"
-                  : "text-[var(--color-ink-secondary)] hover:text-[var(--color-ink)]"
-              }`}
-            >
-              {dict.transformation.presets.after}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* The Scored Reveal Architectural Comparison Frame */}
-      <div className="mt-9 rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-sheet)] overflow-hidden">
+      <div className={`${embedded ? "mt-10" : "mt-9"} rounded-[var(--radius-arch)] border border-[var(--color-rule-strong)] bg-[var(--color-paper-elevated)] shadow-[var(--shadow-sheet)] overflow-hidden`}>
         {/* Top Stage Labeling Bar — Flows Naturally With Page Reading Direction (EN: Before Left -> After Right | AR: Before Right -> After Left) */}
         <div className="flex items-center justify-between gap-3 border-b border-[var(--color-rule-light)] bg-[var(--color-paper-recessed)] px-4 py-2.5 text-[0.75rem] font-semibold ltr:tracking-[0.06em]">
           <span className="inline-flex items-center gap-2 text-[var(--color-ink-secondary)]">
@@ -511,6 +416,7 @@ export function TransformationPreviewSection({
 
           {/* Accessible Keyboard & Screen-Reader Native Range Input */}
           <input
+            ref={rangeRef}
             type="range"
             min={5}
             max={95}
@@ -519,14 +425,13 @@ export function TransformationPreviewSection({
             aria-label={dict.transformation.sliderAriaLabel}
             aria-valuetext={`${renewedShare}%`}
             onChange={(e) => setSliderPos(Number(e.target.value))}
-            onPointerDown={(e) => e.stopPropagation()}
-            className="scored-range-input absolute inset-0 z-30 h-full w-full opacity-0 focus-visible:opacity-100"
+            className="scored-range-input pointer-events-none absolute inset-0 z-30 h-full w-full opacity-0 focus-visible:opacity-100"
           />
         </div>
 
         {/* Synchronized Dark Teal Live Telemetry Ledger */}
         <div className="border-t border-[var(--color-rule-dark)] bg-[var(--color-teal-dark)] px-4 py-4 sm:px-6 text-[var(--color-paper)]">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             {dict.transformation.telemetry.map((item) => (
               <div
                 key={item.label}
@@ -575,7 +480,7 @@ export function TransformationPreviewSection({
 
   if (embedded) {
     return (
-      <div id="hero-specimen" className="mt-10">
+      <div id="hero-specimen">
         {frame}
       </div>
     );

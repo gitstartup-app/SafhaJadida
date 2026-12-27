@@ -77,7 +77,7 @@
   --space-10: 2.5rem;
   --space-12: 3rem;
   --space-16: 4rem;
-  --space-section-y: clamp(4.25rem, 8vw, 7.75rem);
+  --space-section-y: 56px;
 
   /* Container & Layout Architecture */
   --folio-spine-width: 56px;
@@ -127,4 +127,10 @@
   --tracking-display: 0em;
   --tracking-heading: 0em;
   --tracking-micro: 0em;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --space-section-y: 96px;
+  }
 }

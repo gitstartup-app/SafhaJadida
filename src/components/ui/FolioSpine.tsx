@@ -64,13 +64,7 @@ export function FolioSpine() {
       {/* Top registration coordinate */}
       <div className="flex flex-col items-center gap-2 pt-1">
         <span className="block h-2 w-2 border border-[var(--color-gold)] rotate-45" />
-        <span
-          className={`tabular-nums-strict text-[11px] font-semibold tracking-[0.08em] ${
-            onDarkSurface ? "text-[var(--color-mint)]" : "text-[var(--color-teal)]"
-          }`}
-        >
-          {activeFolio}
-        </span>
+        <span className="sr-only">{activeFolio}</span>
       </div>
 
       {/* Vertical Edition Mark & Gold Scroll Filament */}
@@ -102,15 +96,7 @@ export function FolioSpine() {
       {/* Bottom folio denominator */}
       <div className="flex flex-col items-center gap-1.5">
         <span className="h-4 w-[1px] bg-[var(--color-gold)] opacity-70" />
-        <span
-          className={`tabular-nums-strict text-[10px] ${
-            onDarkSurface
-              ? "text-[var(--color-paper-on-dark-subtle)]"
-              : "text-[var(--color-ink-muted)]"
-          }`}
-        >
-          {dict.spine.totalChapters}
-        </span>
+        <span className="sr-only">{dict.spine.totalChapters}</span>
       </div>
     </aside>
   );

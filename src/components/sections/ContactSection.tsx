@@ -29,6 +29,7 @@ interface ContactSectionProps {
   prefilledMessage?: string;
   foundingInterest?: boolean;
   onFoundingInterestChange?: (next: boolean) => void;
+  embedded?: boolean;
 }
 
 interface FormErrors {
@@ -56,6 +57,7 @@ export function ContactSection({
   prefilledMessage = "",
   foundingInterest = false,
   onFoundingInterestChange,
+  embedded = false,
 }: ContactSectionProps) {
   const { locale, dict } = useLocale();
   const [name, setName] = useState("");
@@ -211,12 +213,7 @@ export function ContactSection({
     setSubmittedRef(null);
   };
 
-  return (
-    <FolioSection
-      id="contact"
-      folio={dict.contact.folio}
-      surface="teal"
-    >
+  const body = (
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
         {/* Left Executive Invitation & Institutional Commitments (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col gap-10">
@@ -624,6 +621,26 @@ export function ContactSection({
           </div>
         </div>
       </div>
+  );
+
+  if (embedded) {
+    return (
+      <div
+        id="contact"
+        className="rounded-[var(--radius-arch)] bg-[var(--color-teal)] p-6 text-[var(--color-paper)] sm:p-8"
+      >
+        {body}
+      </div>
+    );
+  }
+
+  return (
+    <FolioSection
+      id="contact"
+      folio={dict.contact.folio}
+      surface="teal"
+    >
+      {body}
     </FolioSection>
   );
 }

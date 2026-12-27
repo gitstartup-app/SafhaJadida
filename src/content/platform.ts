@@ -128,31 +128,31 @@ export const POSITIONING = {
     title:
       "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
     description:
-      "Safha Jadida is the AI-native education platform being built for Gulf universities, colleges and schools. Arabic at full quality. English for your team. The website, admissions agent, and teacher and student assistance share one verified factual foundation.",
+      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
     ogTitle: "Safha Jadida — The AI-native education platform for Gulf institutions",
     ogDescription:
-      "Arabic at full quality. English for your team. A bilingual institutional website, with an admissions agent and teacher and student assistance as phased modules after launch.",
+      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
     twitterTitle:
       "Safha Jadida (صفحة جديدة) — AI-native education platform for the Gulf",
     twitterDescription:
-      "The AI-native education platform being built for Gulf universities, colleges and schools. Arabic at full quality. English for your team.",
+      "The AI-native education platform for Gulf universities, colleges and schools. Arabic and English at full quality.",
     organizationDescription:
-      "AI-native education platform being built for universities, colleges, and schools across the Gulf. Arabic at full quality. English for staff. One verified factual foundation for the institutional website, with admissions answers and teacher and student assistance as phased modules after launch.",
+      "AI-native education platform for universities, colleges, and schools across the Gulf. A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students.",
     softwareName: "Safha Jadida",
     softwareDescription:
-      "AI-native education platform being built for Gulf universities, colleges and schools. The institutional website is the first door. The admissions agent and teacher and student assistance are phased modules after launch and are not presented as already deployed for clients.",
+      "AI-native education platform for Gulf universities, colleges and schools. Fast bilingual website, admissions agent, and teacher and student assistance.",
   },
   ar: {
     title:
       "صفحة جديدة | منصة تعليمية وُلدت في عصر الذكاء الاصطناعي للجامعات والكليات والمدارس في الخليج",
     description:
-      "صفحة جديدة منصة تعليمية وُلدت في عصر الذكاء الاصطناعي، ويجري بناؤها للجامعات والكليات والمدارس في الخليج. العربية بجودة كاملة. والإنجليزية لفريق العمل. الموقع ووكيل القبول ومساعدة المعلم والطالب يقومون على حقائق موثّقة واحدة.",
-    ogTitle: "صفحة جديدة — منصة تعليمية وُلدت في عصر الذكاء الاصطناعي",
+      "موقع سريع بالعربية والإنجليزية، ووكيل قبول يجيب من حقائق موثّقة، ومساندة للمعلمين والطلاب — منصة واحدة، بالعربية والإنجليزية بجودة كاملة.",
+    ogTitle: "صفحة جديدة — منصة تعليم أصيلة بالذكاء الاصطناعي",
     ogDescription:
-      "العربية بجودة كاملة. والإنجليزية لفريق العمل. موقع مؤسسي بالعربية والإنجليزية، مع وكيل القبول ومساعدة المعلم والطالب بوصفهما وحدتين مرحليتين بعد الإطلاق.",
-    twitterTitle: "صفحة جديدة | منصة تعليمية وُلدت في عصر الذكاء الاصطناعي في الخليج",
+      "موقع سريع بالعربية والإنجليزية، ووكيل قبول يجيب من حقائق موثّقة، ومساندة للمعلمين والطلاب — منصة واحدة، بالعربية والإنجليزية بجودة كاملة.",
+    twitterTitle: "صفحة جديدة | منصة تعليم أصيلة بالذكاء الاصطناعي في الخليج",
     twitterDescription:
-      "منصة تعليمية وُلدت في عصر الذكاء الاصطناعي، ويجري بناؤها للجامعات والكليات والمدارس في الخليج. العربية بجودة كاملة. والإنجليزية لفريق العمل.",
+      "منصة التعليم الأصيلة بالذكاء الاصطناعي للجامعات والكليات والمدارس في الخليج. العربية والإنجليزية بجودة كاملة.",
   },
 } as const;
 

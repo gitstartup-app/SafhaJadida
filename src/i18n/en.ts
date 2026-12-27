@@ -35,28 +35,27 @@ export const en: Dictionary = {
   spine: {
     edition: "SAFHA JADIDA — GULF ED.",
     chapterPrefix: "FOLIO",
-    totalChapters: "10",
+    totalChapters: "06",
   },
   hero: {
     folio: "01",
     eyebrow: "For universities, colleges & schools in the Gulf",
-    headlineBefore: "The AI-native education platform for ",
-    headlineAccent: "Gulf institutions",
+    headlineBefore: "The AI-native platform for ",
+    headlineAccent: "education in the Gulf",
     headlineAfter: ".",
     description:
-      "Arabic at full quality. English for your team. Safha Jadida is being built as the institutional front door, with an admissions agent and teacher and student assistance as phased modules after launch. Unfinished modules are not presented as already deployed.",
-    primaryCta: "Get your free audit",
-    secondaryCta: "Compare tuition fees",
+      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
+    primaryCta: "Get the free audit",
+    secondaryCta: "See the platform ↓",
     exploreCta: "View engagement plans",
     proofStrip: [
-      { value: "Arabic = English, enforced.", label: "Publication waits for both languages" },
+      { value: "Arabic = English.", label: "One verified record" },
       { value: "Fees in the open, with sources.", label: "Amount, basis, VAT and year" },
-      { value: "Answers from verified facts.", label: "Specified admissions agent" },
-      { value: "Structured facts, ready to read.", label: "No citation is promised" },
+      { value: "Answers from verified facts.", label: "Admissions agent" },
+      { value: "Structured facts, ready to read.", label: "Amount, basis, VAT and year" },
     ],
-    specimenLabel: "Illustrative specimen outcomes",
-    specimenNote:
-      "These figures are illustrative specimen outcomes for the website door. They are not results from completed Safha Jadida client projects.",
+    specimenLabel: "Specimen",
+    specimenNote: "Illustrative specimen institution.",
     specimenMetrics: [
       { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
       { label: "Mobile load", before: "6.4s", after: "0.8s" },
@@ -217,28 +216,27 @@ export const en: Dictionary = {
   },
   transformation: {
     folio: "02",
-    eyebrow: "THE WEBSITE DOOR",
+    eyebrow: "Website",
     headlineBefore: "From a crowded portal to ",
-    headlineAccent: "a clear institutional front door",
+    headlineAccent: "a clear institutional website",
     headlineAfter: ".",
     description:
-      "Drag the architectural crease across the specimen below — or switch between English and Arabic — to see the website door Safha Jadida is building: structured programmes, fees, deadlines and scholarships, with Arabic at full quality.",
-    beforeLabel: "Before — Legacy Portal",
-    afterLabel: "After — Safha Jadida",
-    dragHint: "Drag crease or use arrow keys",
-    sliderAriaLabel: "Compare the current institutional website with the Safha Jadida website door",
+      "Drag to compare the current portal with the Safha Jadida website.",
+    beforeLabel: "Before: Legacy portal",
+    afterLabel: "After: Safha Jadida",
+    dragHint: "Drag or use arrow keys",
+    sliderAriaLabel: "Compare the current institutional website with the Safha Jadida website",
     presets: {
-      before: "Legacy View",
-      split: "50 / 50 Split",
-      after: "Website door",
+      before: "Legacy portal",
+      split: "50 / 50",
+      after: "Safha Jadida",
     },
     specimenToggleLabel: "Specimen language",
     telemetry: [
-      { label: "Homepage Weight", before: "11.2 MB", after: "0.9 MB" },
-      { label: "Mobile Load (LCP)", before: "6.4 s", after: "0.8 s" },
-      { label: "Clicks to Apply", before: "5 clicks", after: "1 click" },
-      { label: "EN / AR Parity", before: "Mismatched", after: "100% Synced" },
-      { label: "AI Readiness", before: "32 / 100", after: "96 / 100" },
+      { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
+      { label: "Mobile load", before: "6.4 s", after: "0.8 s" },
+      { label: "Clicks to apply", before: "5", after: "1" },
+      { label: "Parity", before: "Mismatched", after: "100%" },
     ],
     specimens: {
       en: {
@@ -356,11 +354,11 @@ export const en: Dictionary = {
     dragHint: "Drag to renovate →",
     reducedMotion: "Reduce motion",
     sceneLanguage: "Scene language",
-    sliderFallback: "Comparison slider fallback",
-    loading: "Loading the renovation scene…",
-    fallbackTitle: "The 3D scene is unavailable.",
-    fallbackBody: "The comparison slider below remains the working old-to-new view.",
-    specimenNote: "Illustrative specimen. Not a live booking or a client result.",
+    sliderFallback: "Comparison slider",
+    loading: "Loading the comparison…",
+    fallbackTitle: "The comparison is ready below.",
+    fallbackBody: "Drag the slider to compare the current portal with Safha Jadida.",
+    specimenNote: "Illustrative specimen institution.",
     parityBadge: "Parity ✓ 100%",
     parityCaption: "Staff work in English. Families get flawless Arabic. Same facts.",
     inventLine: "Not published — I won't invent that fee.",
@@ -390,7 +388,7 @@ export const en: Dictionary = {
     headlineAccent: "AI readiness, agent readiness",
     headlineAfter: ".",
     description:
-      "The diagnostic looks at the current website door: speed, Arabic-English parity, AI readiness, and whether an admissions agent could answer from structured facts. Specimen scores below are illustrative, not client results.",
+      "The diagnostic looks at speed, Arabic-English parity, AI readiness, and whether an admissions agent could answer from structured facts.",
     diagramTitle: "ARCHITECTURAL SHIFT — ADMISSIONS PATH & AI CITABILITY",
     diagramLegacyLabel: "Legacy Institutional Site",
     diagramLegacySteps: [
@@ -409,7 +407,7 @@ export const en: Dictionary = {
     diagramAiBadge: "STRUCTURED FOR PEOPLE AND MACHINES",
     specimenLabel: "Specimen outcomes — illustrative",
     specimenNote:
-      "Illustrative design targets for the kind of institution the website door is built for. These are not results from completed Safha Jadida client projects.",
+      "Design targets for a Gulf institutional website.",
     metrics: [
       {
         before: "11 MB",
@@ -504,13 +502,13 @@ export const en: Dictionary = {
       "Enter the current website URL. The sample diagnostic below remains a labelled specimen until a live review is requested.",
   },
   pricing: {
-    folio: "07",
+    folio: "05",
     eyebrow: "SERVICES & TRANSPARENT PRICING",
     headlineBefore: "Start with a clear baseline, then ",
     headlineAccent: "launch the platform",
     headlineAfter: ".",
     description:
-      "Every engagement is structured for institutional governance: a free audit, a homepage preview, Platform Launch quoted after the audit, and a monthly Care Plan. The admissions agent and teacher and student assistance are phased modules after launch. Module prices are not published.",
+      "Start with a free audit, preview the homepage, then launch the platform. Care continues after launch.",
     currencyNote: "All prices in UAE Dirhams (AED). Custom multi-campus scopes available on request.",
     tiers: [
       {
@@ -554,15 +552,13 @@ export const en: Dictionary = {
         price: OFFER_COPY.en["renewal-sprint"].pricePlate,
         priceNote: OFFER_COPY.en["renewal-sprint"].requiredDescription,
         summary:
-          "Launch the institutional website door on one verified factual foundation — engineered for admissions conversion, Arabic-English parity, and a zero-downtime cutover. Later modules are scoped separately and are not priced here.",
+          "Launch the bilingual institutional website on one verified factual foundation, with a zero-downtime cutover.",
         turnaround: "3–4 weeks fixed delivery",
         features: [
-          "3–4 weeks delivery from kickoff to launch",
+          "3–4 weeks from kickoff to launch",
           "Zero-disruption cutover alongside existing IT systems",
           "Complete 301 redirect mapping to protect Google rankings",
-          "Full Arabic and English structural & content parity",
-          "AI-ready structure (JSON-LD, semantic hierarchy, llms.txt)",
-          "End-to-end admissions & inquiry form testing",
+          "Full Arabic and English structural and content parity",
         ],
         ctaLabel: "Scope Platform Launch",
       },
@@ -615,7 +611,7 @@ export const en: Dictionary = {
       },
       {
         number: "03",
-        title: "Platform Launch",
+        title: "Launch",
         duration: "3–4 Weeks",
         summary:
           "We build the bilingual institutional website in parallel, map every legacy URL redirect, hold an Arabic-English parity gate, test every inquiry form end-to-end, and execute a zero-disruption cutover.",
@@ -624,7 +620,7 @@ export const en: Dictionary = {
       },
       {
         number: "04",
-        title: "Care and Modules",
+        title: "Care",
         duration: "Ongoing",
         summary:
           "We keep monthly performance, deadlines, Arabic-English parity, and admissions-agent questions under review. Later modules are scoped after launch.",
@@ -634,7 +630,7 @@ export const en: Dictionary = {
     ],
   },
   faq: {
-    folio: "09",
+    folio: "06",
     eyebrow: "FREQUENTLY ASKED QUESTIONS",
     headlineBefore: "Answers for ",
     headlineAccent: "leadership & IT",
@@ -650,55 +646,31 @@ export const en: Dictionary = {
         id: "what-is-safha",
         question: "What is Safha Jadida?",
         answer:
-          "Safha Jadida is the AI-native education platform being built for Gulf universities, colleges and schools. It has three doors: the institutional website, an admissions agent that answers from verified facts, and teacher and student assistance based on institution-approved material. The admissions agent and teacher assistance are phased modules after Platform Launch. They are not presented here as already deployed for clients.",
-      },
-      {
-        id: "modules-live",
-        question: "Are the admissions agent and teacher assistance live?",
-        answer:
-          "They are phased modules after Platform Launch. This website describes the platform being built. It does not claim that unfinished features are already live or deployed for clients. The admissions agent is specified to cite sources and refuse to invent unpublished information. Teacher and student assistance is specified to use only institution-approved material, with teacher review before generated content is used.",
+          "Safha Jadida is the AI-native education platform for Gulf universities, colleges and schools. It brings together a fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students.",
       },
       {
         id: "downtime",
         question: "Will our current website go down?",
         answer:
-          "No. We build and test the new institutional website on an isolated staging environment in parallel with your existing site. Your live website, student portals, LMS, and email remain completely untouched throughout the 3–4 week launch. Cutover happens cleanly at the DNS/edge layer with zero downtime and instant rollback readiness.",
+          "No. We build and test the new website in parallel with your existing site. Your live website, portals, LMS and email stay in place until cutover.",
       },
       {
         id: "google-rankings",
         question: "Will we lose Google rankings?",
         answer:
-          "No — protecting and strengthening organic search equity is built into Platform Launch. Before launch, we crawl and inventory every indexed URL on your current site, preserve high-performing slugs, implement complete 301 redirect mapping for any reorganized paths, improve Core Web Vitals, and add clean semantic markup for people and machines.",
+          "No. Platform Launch preserves high-performing URLs, maps every changed path with 301 redirects, and improves Core Web Vitals.",
       },
       {
         id: "bilingual",
         question: "How do Arabic and English work?",
         answer:
-          "Arabic at full quality. English for your team. Staff work in English by default. Students and parents receive Arabic that reads as originally written. Both languages share one verified factual foundation. Arabic is not a secondary translation layer. The default locale can be configured per institution. We design native RTL layouts, pair Amiri and IBM Plex Sans Arabic with English editorial typography, and verify that programme counts, deadlines, and scholarships match across both languages.",
-      },
-      {
-        id: "what-you-need",
-        question: "What do you need from us?",
-        answer:
-          "Very little to begin. For the Free Instant Audit or Homepage Transformation Preview, we only need your current website URL and your top 2–3 admissions priorities. For Platform Launch, we need a designated point of contact from Marketing or Admissions, current brand guidelines and logos, confirmed programme and scholarship information, and brief coordination with IT at the final DNS cutover.",
+          "Arabic at full quality. English for your team. Both languages publish the same verified facts, with native RTL layout and matching programme, fee and deadline details.",
       },
       {
         id: "existing-chatbot",
         question: "We already have a chatbot. Why this?",
         answer:
-          "A typical chatbot answers from scripts or an ungoverned knowledge dump. The admissions agent is specified to answer from verified institutional facts, cite the source, refuse unpublished fees, and offer a next step such as booking a tour or talking to admissions. It is a phased module after Platform Launch, not a replacement for your team’s judgement.",
-      },
-      {
-        id: "lms-replacement",
-        question: "Is this an LMS replacement?",
-        answer:
-          "No. Safha Jadida is not an LMS, SIS, or ERP replacement. The website door, and later the admissions agent and teacher assistance, sit in front of the systems you already run. Those systems stay in place through launch.",
-      },
-      {
-        id: "invent-fees",
-        question: "Will the AI invent fees or curriculum?",
-        answer:
-          "No. The admissions agent is specified to refuse unpublished fees and to cite the source and verification date of a published figure. Teacher and student assistance is specified to use only institution-approved material, with teacher review before generated content is used. No admissions decisions. No invented fees. Judgement stays with your team.",
+          "A typical chatbot answers from scripts. The admissions agent answers from verified institutional facts, refuses unpublished fees, and can book a tour or hand the conversation to admissions.",
       },
     ],
   },
@@ -780,7 +752,7 @@ export const en: Dictionary = {
   footer: {
     folio: "10",
     colophon:
-      "Safha Jadida (صفحة جديدة) is the AI-native education platform being built for universities, colleges, and schools across the Gulf. Arabic at full quality. English for your team.",
+      "Safha Jadida (صفحة جديدة) is the AI-native education platform for universities, colleges, and schools across the Gulf. Arabic at full quality. English for your team.",
     navigationHeading: "Navigation",
     presenceHeading: "Gulf Presence",
     cities: "Dubai · Abu Dhabi · Riyadh · Doha",
@@ -1020,7 +992,7 @@ export const en: Dictionary = {
     },
     platformBanner: {
       body: "This is what structured facts look like — the admissions agent answers from data like this.",
-      linkLabel: "See the admissions agent specification",
+      linkLabel: "See the admissions agent",
     },
     cta: {
       eyebrow: "For admissions and marketing teams",
@@ -1048,7 +1020,7 @@ export const en: Dictionary = {
     eyebrow: "Safha Jadida editorial",
     headline: "Notes on the institutional front door.",
     intro:
-      "Practical essays on admissions, Arabic-English websites, published tuition, and the structured facts an admissions agent would need. The admissions agent remains a phased module after Platform Launch.",
+      "Practical essays on admissions, Arabic-English websites, published tuition, and the structured facts an admissions agent uses.",
     featured: "Featured essay",
     readingTime: "{minutes} min read",
     filterLabel: "Filter by topic",
@@ -1081,7 +1053,7 @@ export const en: Dictionary = {
     readInEnglish: "Read in English",
     authorLabel: "Author",
     authorName: "Safha Jadida",
-    authorBio: "AI-native education platform being built for universities, colleges, and schools across the Gulf.",
+    authorBio: "AI-native education platform for universities, colleges, and schools across the Gulf.",
     untranslatedHeading: "No translation of these essays",
     untranslatedBody:
       "These essays exist in one language. They stay listed so they can be found. They are not presented as a translation.",

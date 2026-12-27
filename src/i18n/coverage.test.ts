@@ -14,6 +14,22 @@ const BANNED_PUBLIC = [
   "١٥٬٠٠٠",
   "١٥,٠٠٠",
   "١٥٠٠٠",
+  "being built",
+  "phased modules",
+  "Unfinished modules",
+  "not presented as already deployed",
+  "Specified to",
+  "specified admissions agent",
+  "not a live",
+  "Not a live client deployment",
+  "does not invent clients",
+  "No founding partners are named",
+  "illustrative specimen outcomes",
+  "website door",
+  "three doors",
+  "fallback",
+  "renovation scene",
+  "No citation is promised",
 ];
 
 function collectStrings(value: unknown, into: string[]): void {

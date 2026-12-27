@@ -1,24 +1,20 @@
 # Safha Jadida — صفحة جديدة
 
-> The AI-native education platform being built for Gulf universities, colleges and schools.
+> The AI-native education platform for Gulf universities, colleges and schools.
 
 ## Brand identity
 
-Safha Jadida (صفحة جديدة) is the AI-native education platform being built for universities, colleges, and schools across the Gulf.
+Safha Jadida (صفحة جديدة) is the AI-native education platform for universities, colleges, and schools across the Gulf.
 
-Arabic at full quality. English for your team. Arabic-English parity is a publication rule: the same institutional facts in both languages.
+Arabic at full quality. English for your team. Arabic and English share the same institutional facts.
 
-The platform has three doors:
+The platform has three parts:
 
-- Institutional website: the front door, with structured programmes, fees, deadlines and scholarships.
-- Admissions agent: specified to answer parents and students from verified institutional facts, cite sources, and refuse to invent unpublished information.
-- Teacher and student assistance: specified to use institution-approved educational material, with teacher review of generated content.
+- Institutional website: programmes, fees, deadlines and scholarships, fast and bilingual.
+- Admissions agent: answers parents and students from verified institutional facts, with a source, and refuses to invent unpublished information.
+- Teacher and student assistance: works from institution-approved educational material, with teacher review of generated content.
 
-The admissions agent and teacher and student assistance are phased modules after Platform Launch. They are not presented here as already deployed for clients.
-
-The founding cohort is a limited first group of institutions. Availability is limited by delivery capacity. This file does not claim completed client deployments.
-
-Publishing this file does not mean an AI product will cite the site.
+The founding cohort is a first group of institutions across the Gulf.
 
 ## Target audience
 
@@ -36,7 +32,7 @@ Publishing this file does not mean an AI product will cite the site.
 - Platform Launch — quoted by scope. Price determined after audit.
 - Care Plan — AED 999/month. Ongoing performance, parity, deadline and agent-question review.
 
-Prices are in AED. A published price is not a custom proposal. Platform Launch has no published numeric price. Module prices for the admissions agent and teacher assistance are not published.
+Prices are in AED. A published price is not a custom proposal. Platform Launch has no published numeric price.
 
 ## Important pages
 

@@ -149,9 +149,6 @@ export function Footer() {
                     onClick={(event) => goToHomeSection(event, item.id, onHome)}
                     className="editorial-link text-[var(--color-paper-on-dark-muted)] hover:text-[var(--color-paper)]"
                   >
-                    <span className="tabular-nums-strict text-[0.72rem] text-[var(--color-mint)]">
-                      {item.folio}
-                    </span>
                     <span>{item.label}</span>
                   </a>
                 </li>

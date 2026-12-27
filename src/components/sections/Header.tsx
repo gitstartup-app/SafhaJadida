@@ -73,9 +73,6 @@ export function Header({ onFocusAudit }: HeaderProps) {
               onClick={(event) => goToHomeSection(event, item.id, onHome)}
               className="editorial-link whitespace-nowrap text-[0.8125rem] font-medium text-[var(--color-ink-secondary)] transition-colors hover:text-[var(--color-ink)] xl:text-[0.875rem]"
             >
-              <span className="tabular-nums-strict hidden text-[0.6875rem] font-semibold text-[var(--color-gold)] 2xl:inline">
-                {item.folio}
-              </span>
               <span>{item.label}</span>
             </a>
           ))}
@@ -204,9 +201,6 @@ export function Header({ onFocusAudit }: HeaderProps) {
                 className="flex items-center justify-between border-b border-[var(--color-rule-light)] py-3.5 text-[1rem] font-medium text-[var(--color-ink)]"
               >
                 <span>{item.label}</span>
-                <span className="tabular-nums-strict text-[0.75rem] font-semibold text-[var(--color-gold)]">
-                  {item.folio}
-                </span>
               </a>
             ))}
             <div className="pt-4">
