@@ -65,6 +65,19 @@ export interface HomepageCopy {
     headlineAccent: string;
     headlineAfter: string;
     description: string;
+    proofPoints: [string, string, string];
+    englishSideLabel: string;
+    arabicSideLabel: string;
+    englishFeeTitle: string;
+    arabicFeeTitle: string;
+    englishAmount: string;
+    arabicAmount: string;
+    englishChips: [string, string, string];
+    arabicChips: [string, string, string];
+    englishSource: string;
+    arabicSource: string;
+    badge: string;
+    footer: string;
     englishLabel: string;
     arabicLabel: string;
     amountLabel: string;
@@ -170,11 +183,28 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
     parity: {
       folio: "04",
       eyebrow: "Arabic and English",
-      headlineBefore: "Arabic at full quality. ",
-      headlineAccent: "English for your team",
+      headlineBefore: "Your team works in English. ",
+      headlineAccent: "Your families read perfect Arabic",
       headlineAfter: ".",
       description:
-        "Staff work in English. Families receive Arabic written as originally authored. Both languages share one verified fact.",
+        "Most Gulf institutions run on English-speaking teams — but parents and students decide in Arabic. Safha Jadida publishes both from one record, so the fee, deadline and scholarship a family reads in Arabic is exactly what your team approved in English. No second-class translation. No mismatched pages.",
+      proofPoints: [
+        "One record, two languages — update once, both publish",
+        "Arabic written natively, RTL by design — never machine-translated leftovers",
+        "Nothing publishes in one language alone",
+      ],
+      englishSideLabel: "English — what your team publishes",
+      arabicSideLabel: "العربية — ما تقرأه العائلة",
+      englishFeeTitle: "MBA fee",
+      arabicFeeTitle: "رسوم الماجستير في إدارة الأعمال",
+      englishAmount: "AED 2,940",
+      arabicAmount: "2,940 درهمًا",
+      englishChips: ["per credit hour", "VAT excluded", "2026/27"],
+      arabicChips: ["للساعة المعتمدة", "غير شاملة ضريبة القيمة المضافة", "2026/27"],
+      englishSource: "Source verified 17 Dec 2026",
+      arabicSource: "مصدر موثّق في 17 ديسمبر 2026",
+      badge: "One record · سجل واحد",
+      footer: "Update the fee once — both languages change together. / حدّث الرسم مرة واحدة، تتحدث اللغتان معًا.",
       englishLabel: "English",
       arabicLabel: "العربية",
       amountLabel: "Fee amount",
@@ -278,11 +308,28 @@ export const HOMEPAGE_COPY: Record<Locale, HomepageCopy> = {
     parity: {
       folio: "04",
       eyebrow: "العربية والإنجليزية",
-      headlineBefore: "العربية بجودة كاملة. ",
-      headlineAccent: "والإنجليزية لفريقك",
+      headlineBefore: "فريقكم يعمل بالإنجليزية. ",
+      headlineAccent: "وعائلات طلابكم تقرأ عربية متقنة",
       headlineAfter: ".",
       description:
-        "يعمل الفريق بالإنجليزية. وتتلقى الأسر عربية مكتوبة أصلًا. وتشترك اللغتان في حقيقة موثّقة واحدة.",
+        "أغلب مؤسسات الخليج تعمل بفرق ناطقة بالإنجليزية، لكن قرار الالتحاق يُتخذ غالبًا بالعربية. صفحة جديدة تنشر اللغتين من سجل واحد، فيكون الرسم والموعد والمنحة التي تقرأها العائلة بالعربية هي نفسها ما اعتمده فريقكم بالإنجليزية. لا ترجمة من الدرجة الثانية، ولا صفحات غير متطابقة.",
+      proofPoints: [
+        "سجل واحد ولغتان — حدّثوا مرة واحدة، وتُنشر الصفحتان معًا",
+        "عربية مكتوبة أصلًا، واتجاهها من اليمين مصمَّم معها — بلا بقايا ترجمة آلية",
+        "لا يُنشر شيء بلغة واحدة دون الأخرى",
+      ],
+      englishSideLabel: "English — what your team publishes",
+      arabicSideLabel: "العربية — ما تقرأه العائلة",
+      englishFeeTitle: "MBA fee",
+      arabicFeeTitle: "رسوم الماجستير في إدارة الأعمال",
+      englishAmount: "AED 2,940",
+      arabicAmount: "2,940 درهمًا",
+      englishChips: ["per credit hour", "VAT excluded", "2026/27"],
+      arabicChips: ["للساعة المعتمدة", "غير شاملة ضريبة القيمة المضافة", "2026/27"],
+      englishSource: "Source verified 17 Dec 2026",
+      arabicSource: "مصدر موثّق في 17 ديسمبر 2026",
+      badge: "One record · سجل واحد",
+      footer: "Update the fee once — both languages change together. / حدّث الرسم مرة واحدة، تتحدث اللغتان معًا.",
       englishLabel: "English",
       arabicLabel: "العربية",
       amountLabel: "مبلغ الرسم",
