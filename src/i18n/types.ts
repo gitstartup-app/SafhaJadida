@@ -465,6 +465,7 @@ export interface Dictionary {
     feesLink: string;
     blogHeading: string;
     blogLinks: Array<{ href: string; label: string }>;
+    auditEyebrow: string;
     auditHeading: string;
     auditBody: string;
   };
@@ -475,7 +476,6 @@ export interface Dictionary {
     headlineAccent: string;
     headlineAfter: string;
     description: string;
-    currencyNote: string;
     tiers: [PricingTier, PricingTier, PricingTier];
     carePlan: PricingTier;
   };

@@ -497,19 +497,19 @@ export const en: Dictionary = {
         label: "AI-ready university websites",
       },
     ],
+    auditEyebrow: "Diagnostic",
     auditHeading: "See where your website loses students.",
     auditBody:
       "Enter your website. We benchmark speed, Arabic–English parity, and how ready your facts are for AI search and agents.",
   },
   pricing: {
-    folio: "05",
+    folio: "06",
     eyebrow: "Pricing",
     headlineBefore: "Start with proof. ",
     headlineAccent: "Then launch the platform",
     headlineAfter: ".",
     description:
       "Free audit, homepage preview, platform launch, then care. All prices in AED.",
-    currencyNote: "All prices in AED.",
     tiers: [
       {
         id: "free-audit",
@@ -552,7 +552,7 @@ export const en: Dictionary = {
         price: OFFER_COPY.en["renewal-sprint"].pricePlate,
         priceNote: OFFER_COPY.en["renewal-sprint"].requiredDescription,
         summary:
-          "Your bilingual website on the platform, launched alongside your current systems with zero downtime.",
+          "Your bilingual website on the platform, built and tested in parallel. Your current site stays live until cutover.",
         turnaround: "3–4 weeks",
         features: [
           "3–4 weeks from kickoff to launch",
@@ -631,7 +631,7 @@ export const en: Dictionary = {
     ],
   },
   faq: {
-    folio: "06",
+    folio: "07",
     eyebrow: "FAQ",
     headlineBefore: "Questions, ",
     headlineAccent: "answered",
@@ -681,7 +681,7 @@ export const en: Dictionary = {
     ],
   },
   contact: {
-    folio: "10",
+    folio: "08",
     eyebrow: "BEGIN YOUR NEW PAGE",
     headlineBefore: "Open your ",
     headlineAccent: "new page",
@@ -756,7 +756,7 @@ export const en: Dictionary = {
   parity: HOMEPAGE_COPY.en.parity,
   founding: HOMEPAGE_COPY.en.founding,
   footer: {
-    folio: "10",
+    folio: "08",
     colophon:
       "The AI-native platform for education in the Gulf.",
     navigationHeading: "Navigation",

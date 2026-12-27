@@ -1,4 +1,5 @@
-const LATIN_RUN = /(?:[A-Za-z][A-Za-z0-9+._:-]*|\d{4}\/\d{2,4}|\/[A-Za-z0-9._/-]+)/g;
+const LATIN_RUN =
+  /(?:[A-Za-z][A-Za-z0-9+._:-]*(?:\s+[A-Za-z][A-Za-z0-9+._:-]*)*|\d{4}\/\d{2,4}|\/[A-Za-z0-9._/-]+)/g;
 
 export function IsolateLatin({ text, enabled }: { text: string; enabled: boolean }) {
   if (!enabled) return text;

@@ -18,7 +18,7 @@ export const ar: Dictionary = {
   brand: {
     nameEn: "Safha Jadida",
     nameAr: "صفحة جديدة",
-    tagline: "المنصة التعليمية الأصلية بالذكاء الاصطناعي في الخليج.",
+    tagline: "منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج.",
   },
   nav: {
     items: [
@@ -40,8 +40,8 @@ export const ar: Dictionary = {
   hero: {
     folio: "01",
     eyebrow: "للجامعات والكليات والمدارس في الخليج",
-    headlineBefore: "المنصة التعليمية الأصلية ",
-    headlineAccent: "بالذكاء الاصطناعي في الخليج",
+    headlineBefore: "منصة تعليمية مصمّمة من\u00A0الأساس ",
+    headlineAccent: "بالذكاء الاصطناعي للخليج",
     headlineAfter: ".",
     description:
       "موقع ثنائي اللغة يحوّل الزوار إلى طلاب، ووكيل قبول يجيب من معلومات موثّقة، ومساعدة للمعلمين والطلاب — منصة واحدة، العربية والإنجليزية فيها متساويتان في كل تفصيلة.",
@@ -404,7 +404,7 @@ export const ar: Dictionary = {
       "تحميل يستهدف أقل من ثانية واحدة على الجوال",
       "صفحة واضحة للبرامج والرسوم الدراسية والمنح الدراسية",
       "تقديم بالعربية والإنجليزية بنقرة واحدة",
-      "بيانات منظمة JSON-LD وملف llms.txt",
+      "بيانات منظمة JSON-LD و ملف llms.txt",
     ],
     diagramAiBadge: "صفحات يمكن لمحركات البحث وأدوات الذكاء الاصطناعي قراءتها",
     specimenLabel: "نتائج توضيحية افتراضية",
@@ -499,19 +499,19 @@ export const ar: Dictionary = {
         label: "موقع الجامعة والذكاء الاصطناعي",
       },
     ],
+    auditEyebrow: "التشخيص",
     auditHeading: "اكتشفوا أين يخسر موقعكم الطلاب.",
     auditBody:
       "أدخلوا موقعكم، وسنقيس السرعة وتطابق العربية والإنجليزية ومدى جاهزية معلوماتكم للبحث بالذكاء الاصطناعي والوكلاء.",
   },
   pricing: {
-    folio: "05",
+    folio: "06",
     eyebrow: "الأسعار",
     headlineBefore: "ابدأوا بالدليل، ",
     headlineAccent: "ثم أطلقوا المنصة",
     headlineAfter: ".",
     description:
       "تشخيص مجاني، ثم معاينة للصفحة الرئيسية، ثم إطلاق المنصة، ثم رعاية مستمرة. جميع الأسعار بالدرهم.",
-    currencyNote: "جميع الأسعار بالدرهم.",
     tiers: [
       {
         id: "free-audit",
@@ -554,7 +554,7 @@ export const ar: Dictionary = {
         price: OFFER_COPY.ar["renewal-sprint"].pricePlate,
         priceNote: OFFER_COPY.ar["renewal-sprint"].requiredDescription,
         summary:
-          "موقعكم ثنائي اللغة على المنصة، يُطلق بجانب أنظمتكم الحالية دون أي توقف.",
+          "موقعكم ثنائي اللغة على المنصة، يُبنى ويُختبر بالتوازي. يبقى موقعكم الحالي يعمل حتى لحظة الانتقال.",
         turnaround: "3–4 أسابيع",
         features: [
           "من 3 إلى 4 أسابيع حتى الإطلاق",
@@ -633,7 +633,7 @@ export const ar: Dictionary = {
     ],
   },
   faq: {
-    folio: "06",
+    folio: "07",
     eyebrow: "الأسئلة الشائعة",
     headlineBefore: "إجابات ",
     headlineAccent: "عن أسئلتكم",
@@ -648,7 +648,7 @@ export const ar: Dictionary = {
         id: "what-is-safha",
         question: "ما هي صفحة جديدة؟",
         answer:
-          "المنصة التعليمية الأصلية بالذكاء الاصطناعي لجامعات الخليج وكلياته ومدارسه: موقع ثنائي اللغة يزيد الالتحاق، ووكيل قبول يجيب من معلومات موثّقة، ومساعدة للمعلمين والطلاب.",
+          "منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج: موقع ثنائي اللغة يزيد الالتحاق، ووكيل قبول يجيب من معلومات موثّقة، ومساعدة للمعلمين والطلاب.",
       },
       {
         id: "downtime",
@@ -683,7 +683,7 @@ export const ar: Dictionary = {
     ],
   },
   contact: {
-    folio: "10",
+    folio: "08",
     eyebrow: "تواصلوا معنا",
     headlineBefore: "افتحوا ",
     headlineAccent: "صفحتكم الجديدة",
@@ -759,9 +759,9 @@ export const ar: Dictionary = {
   parity: HOMEPAGE_COPY.ar.parity,
   founding: HOMEPAGE_COPY.ar.founding,
   footer: {
-    folio: "10",
+    folio: "08",
     colophon:
-      "المنصة التعليمية الأصلية بالذكاء الاصطناعي في الخليج.",
+      "منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج.",
     navigationHeading: "التنقل",
     presenceHeading: "الحضور في الخليج",
     cities: "دبي · أبوظبي · الرياض · الدوحة",
@@ -769,8 +769,8 @@ export const ar: Dictionary = {
     standards: [
       "انتقال من غير توقف تشغيلي",
       "تطابق المحتوى العربي والإنجليزي",
-      "معايير WCAG AA وCore Web Vitals",
-      "بيانات منظمة JSON-LD وملف llms.txt",
+      "معايير WCAG AA و Core Web Vitals",
+      "بيانات منظمة JSON-LD و ملف llms.txt",
     ],
     contactHeading: "التواصل",
     emailLabel: "راسلوا صفحة جديدة",

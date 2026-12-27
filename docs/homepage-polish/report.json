@@ -1,0 +1,556 @@
+[
+  {
+    "locale": "en",
+    "width": 1440,
+    "height": 900,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
+    "h1": "The AI-native platform for\neducation in the Gulf.",
+    "kickers": [
+      {
+        "id": "top",
+        "dataFolio": "01",
+        "kickerText": "01For universities, colleges & schools in the Gulf",
+        "visible": true
+      },
+      {
+        "id": "platform",
+        "dataFolio": "02",
+        "kickerText": "02",
+        "visible": true
+      },
+      {
+        "id": "agent",
+        "dataFolio": "03",
+        "kickerText": "03",
+        "visible": true
+      },
+      {
+        "id": "parity",
+        "dataFolio": "04",
+        "kickerText": "04",
+        "visible": true
+      },
+      {
+        "id": "audit",
+        "dataFolio": "05",
+        "kickerText": "05",
+        "visible": true
+      },
+      {
+        "id": "pricing",
+        "dataFolio": "06",
+        "kickerText": "06",
+        "visible": true
+      },
+      {
+        "id": "faq",
+        "dataFolio": "07",
+        "kickerText": "07",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "dataFolio": null,
+        "kickerText": "08",
+        "visible": true
+      }
+    ],
+    "gaps": [
+      {
+        "from": "top",
+        "to": "platform",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "platform",
+        "to": "agent",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "agent",
+        "to": "parity",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "parity",
+        "to": "pricing",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "pricing",
+        "to": "faq",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      }
+    ],
+    "latinBoxes": [
+      {
+        "text": "hello@safhajadida.com",
+        "x": 126,
+        "w": 160
+      }
+    ],
+    "counts": {
+      "pricesEn": 1,
+      "pricesAr": 0,
+      "careEn": 1,
+      "careAr": 0,
+      "diagEn": 1,
+      "diagAr": 0,
+      "oldHeading": 0,
+      "launchedBesideEn": 0,
+      "launchedBesideAr": 0,
+      "parallelEn": 2,
+      "parallelAr": 0,
+      "carePriceSpaced": false,
+      "footerWcag": false,
+      "footerJson": false,
+      "newHeading": false,
+      "folio10": false
+    }
+  },
+  {
+    "locale": "ar",
+    "width": 1440,
+    "height": 900,
+    "lang": "ar",
+    "dir": "rtl",
+    "title": "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج",
+    "h1": "منصة تعليمية مصمّمة من الأساس\nبالذكاء الاصطناعي للخليج.",
+    "kickers": [
+      {
+        "id": "top",
+        "dataFolio": "01",
+        "kickerText": "01للجامعات والكليات والمدارس في الخليج",
+        "visible": true
+      },
+      {
+        "id": "platform",
+        "dataFolio": "02",
+        "kickerText": "02",
+        "visible": true
+      },
+      {
+        "id": "agent",
+        "dataFolio": "03",
+        "kickerText": "03",
+        "visible": true
+      },
+      {
+        "id": "parity",
+        "dataFolio": "04",
+        "kickerText": "04",
+        "visible": true
+      },
+      {
+        "id": "audit",
+        "dataFolio": "05",
+        "kickerText": "05",
+        "visible": true
+      },
+      {
+        "id": "pricing",
+        "dataFolio": "06",
+        "kickerText": "06",
+        "visible": true
+      },
+      {
+        "id": "faq",
+        "dataFolio": "07",
+        "kickerText": "07",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "dataFolio": null,
+        "kickerText": "08",
+        "visible": true
+      }
+    ],
+    "gaps": [
+      {
+        "from": "top",
+        "to": "platform",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "platform",
+        "to": "agent",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "agent",
+        "to": "parity",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "parity",
+        "to": "pricing",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      },
+      {
+        "from": "pricing",
+        "to": "faq",
+        "padBottom": 64,
+        "padTop": 64,
+        "combined": 128,
+        "headerH": 72
+      }
+    ],
+    "latinBoxes": [
+      {
+        "text": "hello@safhajadida.com",
+        "x": 1157,
+        "w": 157
+      },
+      {
+        "text": "WCAG AA",
+        "x": 356,
+        "w": 59
+      },
+      {
+        "text": "Core Web Vitals",
+        "x": 249,
+        "w": 95
+      },
+      {
+        "text": "JSON-LD",
+        "x": 322,
+        "w": 55
+      },
+      {
+        "text": "llms.txt",
+        "x": 237,
+        "w": 45
+      },
+      {
+        "text": "Safha Jadida",
+        "x": 1119,
+        "w": 75
+      }
+    ],
+    "counts": {
+      "pricesEn": 0,
+      "pricesAr": 1,
+      "careEn": 0,
+      "careAr": 1,
+      "diagEn": 0,
+      "diagAr": 1,
+      "oldHeading": 0,
+      "launchedBesideEn": 0,
+      "launchedBesideAr": 0,
+      "parallelEn": 0,
+      "parallelAr": 1,
+      "carePriceSpaced": true,
+      "footerWcag": true,
+      "footerJson": true,
+      "newHeading": true,
+      "folio10": false
+    }
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "height": 844,
+    "lang": "en",
+    "dir": "ltr",
+    "title": "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
+    "h1": "The AI-native platform for\neducation in the Gulf.",
+    "kickers": [
+      {
+        "id": "top",
+        "dataFolio": "01",
+        "kickerText": "01For universities, colleges & schools in the Gulf",
+        "visible": true
+      },
+      {
+        "id": "platform",
+        "dataFolio": "02",
+        "kickerText": "02",
+        "visible": true
+      },
+      {
+        "id": "agent",
+        "dataFolio": "03",
+        "kickerText": "03",
+        "visible": true
+      },
+      {
+        "id": "parity",
+        "dataFolio": "04",
+        "kickerText": "04",
+        "visible": true
+      },
+      {
+        "id": "audit",
+        "dataFolio": "05",
+        "kickerText": "05",
+        "visible": true
+      },
+      {
+        "id": "pricing",
+        "dataFolio": "06",
+        "kickerText": "06",
+        "visible": true
+      },
+      {
+        "id": "faq",
+        "dataFolio": "07",
+        "kickerText": "07",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "dataFolio": null,
+        "kickerText": "08",
+        "visible": true
+      }
+    ],
+    "gaps": [
+      {
+        "from": "top",
+        "to": "platform",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "platform",
+        "to": "agent",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "agent",
+        "to": "parity",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "parity",
+        "to": "pricing",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "pricing",
+        "to": "faq",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      }
+    ],
+    "latinBoxes": [
+      {
+        "text": "hello@safhajadida.com",
+        "x": 20,
+        "w": 160
+      }
+    ],
+    "counts": {
+      "pricesEn": 1,
+      "pricesAr": 0,
+      "careEn": 1,
+      "careAr": 0,
+      "diagEn": 1,
+      "diagAr": 0,
+      "oldHeading": 0,
+      "launchedBesideEn": 0,
+      "launchedBesideAr": 0,
+      "parallelEn": 2,
+      "parallelAr": 0,
+      "carePriceSpaced": false,
+      "footerWcag": false,
+      "footerJson": false,
+      "newHeading": false,
+      "folio10": false
+    }
+  },
+  {
+    "locale": "ar",
+    "width": 390,
+    "height": 844,
+    "lang": "ar",
+    "dir": "rtl",
+    "title": "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج",
+    "h1": "منصة تعليمية مصمّمة من الأساس\nبالذكاء الاصطناعي للخليج.",
+    "kickers": [
+      {
+        "id": "top",
+        "dataFolio": "01",
+        "kickerText": "01للجامعات والكليات والمدارس في الخليج",
+        "visible": true
+      },
+      {
+        "id": "platform",
+        "dataFolio": "02",
+        "kickerText": "02",
+        "visible": true
+      },
+      {
+        "id": "agent",
+        "dataFolio": "03",
+        "kickerText": "03",
+        "visible": true
+      },
+      {
+        "id": "parity",
+        "dataFolio": "04",
+        "kickerText": "04",
+        "visible": true
+      },
+      {
+        "id": "audit",
+        "dataFolio": "05",
+        "kickerText": "05",
+        "visible": true
+      },
+      {
+        "id": "pricing",
+        "dataFolio": "06",
+        "kickerText": "06",
+        "visible": true
+      },
+      {
+        "id": "faq",
+        "dataFolio": "07",
+        "kickerText": "07",
+        "visible": true
+      },
+      {
+        "id": "contact",
+        "dataFolio": null,
+        "kickerText": "08",
+        "visible": true
+      }
+    ],
+    "gaps": [
+      {
+        "from": "top",
+        "to": "platform",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "platform",
+        "to": "agent",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "agent",
+        "to": "parity",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "parity",
+        "to": "pricing",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      },
+      {
+        "from": "pricing",
+        "to": "faq",
+        "padBottom": 40,
+        "padTop": 40,
+        "combined": 80,
+        "headerH": 64
+      }
+    ],
+    "latinBoxes": [
+      {
+        "text": "hello@safhajadida.com",
+        "x": 213,
+        "w": 157
+      },
+      {
+        "text": "WCAG AA",
+        "x": 268,
+        "w": 59
+      },
+      {
+        "text": "Core Web Vitals",
+        "x": 161,
+        "w": 95
+      },
+      {
+        "text": "JSON-LD",
+        "x": 234,
+        "w": 55
+      },
+      {
+        "text": "llms.txt",
+        "x": 150,
+        "w": 45
+      },
+      {
+        "text": "Safha Jadida",
+        "x": 174,
+        "w": 75
+      }
+    ],
+    "counts": {
+      "pricesEn": 0,
+      "pricesAr": 1,
+      "careEn": 0,
+      "careAr": 1,
+      "diagEn": 0,
+      "diagAr": 1,
+      "oldHeading": 0,
+      "launchedBesideEn": 0,
+      "launchedBesideAr": 0,
+      "parallelEn": 0,
+      "parallelAr": 1,
+      "carePriceSpaced": true,
+      "footerWcag": true,
+      "footerJson": true,
+      "newHeading": true,
+      "folio10": false
+    }
+  }
+]

@@ -101,10 +101,10 @@ export function ParitySection({
     <FolioSection id="parity" folio={copy.folio} surface="recessed">
       <header>
         <div className="mb-4 flex items-center gap-3">
+          <span className="type-micro tabular-nums-strict text-[var(--color-teal)]">{copy.folio}</span>
           <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
           <span className="type-micro text-[var(--color-teal)]">{isolated(copy.eyebrow)}</span>
         </div>
-        <span className="sr-only">{copy.folio}</span>
         <h2 className="type-display-lg max-w-[18em] text-pretty">
           {isolated(copy.headlineBefore)}
           <span className="editorial-emphasis text-[var(--color-teal)]">
@@ -151,7 +151,12 @@ export function ParitySection({
         </p>
       </div>
 
-      <div id="audit" className="mt-12 max-w-[42rem]">
+      <div id="audit" data-folio={dict.proof.folio} className="mt-10 max-w-[42rem]">
+        <div className="mb-4 flex items-center gap-3">
+          <span className="type-micro tabular-nums-strict text-[var(--color-teal)]">{dict.proof.folio}</span>
+          <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
+          <span className="type-micro text-[var(--color-teal)]">{isolated(dict.proof.auditEyebrow)}</span>
+        </div>
         <p className="text-[1.05rem] font-medium text-[var(--color-ink)]">
           {isolated(dict.proof.auditHeading)}
         </p>

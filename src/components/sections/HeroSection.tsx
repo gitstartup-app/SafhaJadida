@@ -22,10 +22,14 @@ export function HeroSection({ onFocusAudit }: HeroSectionProps) {
       id="top"
       data-folio="01"
       data-surface="light"
-      className="paper-grain relative bg-[var(--color-paper)] pt-10 pb-14 text-[var(--color-ink)] sm:pt-14 lg:pt-16 lg:pb-24"
+      className="paper-grain relative bg-[var(--color-paper)] pt-10 pb-10 text-[var(--color-ink)] sm:pt-12 lg:pt-14 lg:pb-16"
     >
       <div className="folio-container">
-        <p className="type-micro text-[var(--color-teal)]">{isolated(dict.hero.eyebrow)}</p>
+        <p className="type-micro flex items-center gap-3 text-[var(--color-teal)]">
+          <span className="tabular-nums-strict">{dict.hero.folio}</span>
+          <span aria-hidden="true" className="h-[1px] w-7 bg-[var(--color-gold)]" />
+          <span>{isolated(dict.hero.eyebrow)}</span>
+        </p>
 
         <h1 className="type-display-xl mt-4 max-w-[16em] overflow-visible text-[var(--color-ink)]">
           <span className="block">{isolated(dict.hero.headlineBefore.trim())}</span>

@@ -40,9 +40,6 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
           headlineAfter={dict.pricing.headlineAfter}
           description={dict.pricing.description}
         />
-        <p className="max-w-[34ch] text-[0.8125rem] text-[var(--color-ink-muted)] lg:text-end">
-          {dict.pricing.currencyNote}
-        </p>
       </div>
       <ol className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {dict.process.steps.map((step, index) => (
@@ -230,13 +227,11 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
                 {isolated(carePlan.name)}
               </h3>
               <span className="tabular-nums-strict text-[1.65rem] font-light text-[var(--color-mint)]">
-                {carePlan.price}
-                {carePlan.cadence ? (
-                  <span className="text-[0.875rem] text-[var(--color-paper-on-dark-muted)]">
-                    {" "}
-                    {carePlan.cadence}
-                  </span>
-                ) : null}
+                {isolated(
+                  carePlan.cadence
+                    ? `${carePlan.price} ${carePlan.cadence}`
+                    : carePlan.price,
+                )}
               </span>
             </div>
 
@@ -267,9 +262,6 @@ export function PricingSection({ onSelectPlan }: PricingSectionProps) {
             >
               {carePlan.ctaLabel}
             </Button>
-            <span className="text-[0.75rem] text-[var(--color-paper-on-dark-subtle)]">
-              {isolated(carePlan.turnaround)}
-            </span>
           </div>
         </div>
       </article>

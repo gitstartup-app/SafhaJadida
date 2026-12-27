@@ -99,7 +99,7 @@ const localeInitScript = `
     var saved = window.localStorage.getItem("safha-jadida-locale");
     var titles = {
       en: "Safha Jadida (صفحة جديدة) — The AI-native education platform for Gulf universities, colleges and schools",
-      ar: "صفحة جديدة | منصة تعليمية وُلدت في عصر الذكاء الاصطناعي للجامعات والكليات والمدارس في الخليج"
+      ar: "صفحة جديدة | منصة تعليمية مصمّمة من الأساس بالذكاء الاصطناعي للخليج"
     };
     var path = window.location.pathname;
     if (path.length > 1 && path.charAt(path.length - 1) === "/") path = path.slice(0, -1);

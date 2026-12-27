@@ -95,7 +95,7 @@ export function HeroAuditSection({
         : dict.hero.auditSlip.statusReady;
 
   return (
-    <div id="audit" className="relative">
+    <div className="relative">
             {/* Peeking Dark Teal Architectural Underside Sheet (Visual Metaphor: A Fresh Page Lifting Over Engineered Foundation) */}
             <div
               aria-hidden="true"
@@ -149,17 +149,10 @@ export function HeroAuditSection({
 
               {/* Slip Body */}
               <div className="p-5 sm:p-6">
-                <h2 className="type-heading-md text-[var(--color-ink)]">
-                  {dict.hero.auditSlip.title}
-                </h2>
-                <p className="mt-2 text-[0.9rem] leading-relaxed text-[var(--color-ink-secondary)]">
-                  {dict.hero.auditSlip.subtitle}
-                </p>
-
                 <form
                   onSubmit={handleSubmit}
                   noValidate
-                  className="mt-5 flex flex-col gap-3.5"
+                  className="flex flex-col gap-3.5"
                 >
                   <div className="flex flex-col gap-1.5">
                     <label

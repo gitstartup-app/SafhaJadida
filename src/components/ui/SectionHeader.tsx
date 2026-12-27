@@ -38,13 +38,13 @@ export function SectionHeader({
   return (
     <header className={className}>
       <div className="mb-4 flex items-center gap-3">
+        <span className={`type-micro tabular-nums-strict ${kickerColor}`}>{folio}</span>
         <span
           aria-hidden="true"
           className="h-[1px] w-7 bg-[var(--color-gold)]"
         />
         <span className={`type-micro ${kickerColor}`}>{isolated(eyebrow)}</span>
       </div>
-      <span className="sr-only">{folio}</span>
 
       <h2 className="type-display-lg max-w-[16em] text-pretty">
         {isolated(headlineBefore)}
