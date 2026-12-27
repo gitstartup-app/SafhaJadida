@@ -20,8 +20,9 @@ function walk(
       issues.push({ path, problem: "type-mismatch" });
       return;
     }
-    if (enValue.trim().length === 0) issues.push({ path: `${path}#en`, problem: "empty" });
-    if (arValue.trim().length === 0) issues.push({ path: `${path}#ar`, problem: "empty" });
+    const allowEmpty = path === "faq.description";
+    if (!allowEmpty && enValue.trim().length === 0) issues.push({ path: `${path}#en`, problem: "empty" });
+    if (!allowEmpty && arValue.trim().length === 0) issues.push({ path: `${path}#ar`, problem: "empty" });
     return;
   }
 

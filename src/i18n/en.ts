@@ -18,7 +18,7 @@ export const en: Dictionary = {
   brand: {
     nameEn: "Safha Jadida",
     nameAr: "صفحة جديدة",
-    tagline: "Arabic at full quality. English for your team.",
+    tagline: "The AI-native platform for education in the Gulf.",
   },
   nav: {
     items: [
@@ -44,7 +44,7 @@ export const en: Dictionary = {
     headlineAccent: "education in the Gulf",
     headlineAfter: ".",
     description:
-      "A fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English at full quality.",
+      "A bilingual website that enrols, an admissions agent that answers from verified facts, and assistance for teachers and students — one platform, Arabic and English equal in every detail.",
     primaryCta: "Get the free audit",
     secondaryCta: "See the platform ↓",
     exploreCta: "View engagement plans",
@@ -60,7 +60,7 @@ export const en: Dictionary = {
       { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
       { label: "Mobile load", before: "6.4s", after: "0.8s" },
       { label: "Clicks to apply", before: "5 clicks", after: "1 click" },
-      { label: "Parity", before: "mismatched", after: "100%" },
+      { label: "Arabic–English parity", before: "mismatched", after: "100%" },
       { label: "AI readiness", before: "32", after: "96" },
     ],
     benchmarkStrip: [
@@ -71,20 +71,20 @@ export const en: Dictionary = {
     ],
     auditSlip: {
       formCode: "DIAGNOSTIC // SJ-01",
-      statusReady: "INSTANT SAMPLE DIAGNOSTIC",
+      statusReady: "Instant sample diagnostic",
       statusScanning: "CALIBRATING DIAGNOSTIC",
       statusComplete: "SAMPLE DOSSIER READY",
-      title: "Evaluate your digital first impression.",
+      title: "See where your website loses students.",
       subtitle:
-        "Enter your institution's website to preview how we benchmark speed, Arabic-English parity, AI readiness, and agent readiness.",
+        "Enter your website. We benchmark speed, Arabic–English parity, and how ready your facts are for AI search and agents.",
       inputLabel: "Institution website URL",
       inputPlaceholder: "e.g. university.edu.ae",
-      ctaLabel: "Run Free Instant Audit",
+      ctaLabel: "Run the free instant audit",
       ctaScanning: "Scanning institution...",
       sampleTriggerLabel: "Or preview with sample domain:",
       sampleDomain: "al-noor-university.edu.ae",
       checksNote:
-        "Checks: Speed · Arabic-English parity · AI readiness · Agent readiness",
+        "Speed · Arabic–English parity · AI readiness · Agent readiness",
       errorEmpty: "Please enter your institution's website URL to run the audit.",
       errorInvalid:
         "Enter a valid website domain (for example, university.edu.ae or https://school.edu.sa).",
@@ -99,16 +99,16 @@ export const en: Dictionary = {
   auditReport: {
     folio: "01B",
     sampleTag: "SAMPLE REPORT",
-    sampleBannerTitle: "Illustrative sample report — not a client result",
+    sampleBannerTitle: "Sample diagnostic",
     sampleBannerBody:
-      "In this version, the entered URL is not live-analysed automatically. The scores below are an illustrative specimen showing the diagnostic structure for speed, Arabic-English parity, AI readiness and agent readiness. They are not results from a completed Safha Jadida client project.",
+      "Scores below cover speed, Arabic–English parity, AI readiness and agent readiness.",
     auditedReferenceLabel: "Target institution reference",
     defaultReferenceUrl: "al-noor-university.edu.ae",
     overallLabel: "Overall Readiness Score",
     overallOutOf: "/ 100",
     overallGradeNote:
-      "Illustrative specimen: friction across speed, Arabic-English parity, AI readiness and agent readiness.",
-    metricsHeading: "Diagnostic pillars — illustrative sample",
+      "Friction across speed, Arabic–English parity, AI readiness and agent readiness.",
+    metricsHeading: "Diagnostic pillars",
     metrics: [
       {
         id: "speed",
@@ -207,7 +207,7 @@ export const en: Dictionary = {
         "Too many requests were sent from this connection. Please wait a few minutes and try again.",
       successTitle: "Full report request recorded.",
       successBody:
-        "A senior partner will prepare the annotated sample dossier and follow up with a live evaluation for your institution within 48 hours.",
+        "We will prepare the annotated sample report and follow up with a live evaluation for your institution within 48 hours.",
       referencePrefix: "Reference",
       bookCustomAuditCta: "Continue to engagement inquiry",
     },
@@ -236,7 +236,7 @@ export const en: Dictionary = {
       { label: "Homepage weight", before: "11.2 MB", after: "0.9 MB" },
       { label: "Mobile load", before: "6.4 s", after: "0.8 s" },
       { label: "Clicks to apply", before: "5", after: "1" },
-      { label: "Parity", before: "Mismatched", after: "100%" },
+      { label: "Arabic–English parity", before: "Mismatched", after: "100%" },
     ],
     specimens: {
       en: {
@@ -354,13 +354,13 @@ export const en: Dictionary = {
     dragHint: "Drag to renovate →",
     reducedMotion: "Reduce motion",
     sceneLanguage: "Scene language",
-    sliderFallback: "Comparison slider",
+    sliderFallback: "Comparison",
     loading: "Loading the comparison…",
     fallbackTitle: "The comparison is ready below.",
     fallbackBody: "Drag the slider to compare the current portal with Safha Jadida.",
-    specimenNote: "Illustrative specimen institution.",
+    specimenNote: "Sample institution.",
     parityBadge: "Parity ✓ 100%",
-    parityCaption: "Staff work in English. Families get flawless Arabic. Same facts.",
+    parityCaption: "Arabic and English, equal in every detail.",
     inventLine: "Not published — I won't invent that fee.",
     factsCaption: "Numbers copied from structured facts. Never invented.",
     tourCta: "Book a campus tour",
@@ -497,19 +497,19 @@ export const en: Dictionary = {
         label: "AI-ready university websites",
       },
     ],
-    auditHeading: "Run the free instant audit",
+    auditHeading: "See where your website loses students.",
     auditBody:
-      "Enter the current website URL. The sample diagnostic below remains a labelled specimen until a live review is requested.",
+      "Enter your website. We benchmark speed, Arabic–English parity, and how ready your facts are for AI search and agents.",
   },
   pricing: {
     folio: "05",
-    eyebrow: "SERVICES & TRANSPARENT PRICING",
-    headlineBefore: "Start with a clear baseline, then ",
-    headlineAccent: "launch the platform",
+    eyebrow: "Pricing",
+    headlineBefore: "Start with proof. ",
+    headlineAccent: "Then launch the platform",
     headlineAfter: ".",
     description:
-      "Start with a free audit, preview the homepage, then launch the platform. Care continues after launch.",
-    currencyNote: "All prices in UAE Dirhams (AED). Custom multi-campus scopes available on request.",
+      "Free audit, homepage preview, platform launch, then care. All prices in AED.",
+    currencyNote: "All prices in AED.",
     tiers: [
       {
         id: "free-audit",
@@ -517,13 +517,13 @@ export const en: Dictionary = {
         name: OFFER_COPY.en["free-audit"].name,
         price: OFFER_COPY.en["free-audit"].pricePlate,
         summary:
-          "A clear executive baseline showing where your current website loses prospective students across speed, admissions UX, bilingual parity, and AI readiness.",
+          "Where your website loses students: speed, admissions clarity, Arabic–English parity, AI readiness.",
         turnaround: OFFER_COPY.en["free-audit"].requiredDescription,
         features: [
-          "Mobile Core Web Vitals & page weight benchmark",
-          "Admissions funnel & deadline visibility check",
-          "Arabic / English programme parity inspection",
-          "AI-search structured data & citability score",
+          "Mobile speed and page weight",
+          "Deadlines and scholarships visibility",
+          "Arabic–English parity check",
+          "AI-search readiness",
         ],
         ctaLabel: "Request Free Instant Audit",
       },
@@ -535,13 +535,13 @@ export const en: Dictionary = {
         recommended: true,
         recommendedBadge: "Recommended First Step",
         summary:
-          "See your own institution's homepage reimagined before committing to Platform Launch. Built to share directly with your President, Provost, or Admissions Board.",
+          "Your homepage, rebuilt as the platform front page — in English and Arabic — before you commit.",
         turnaround: OFFER_COPY.en["homepage-preview"].requiredDescription,
         features: [
-          "Bespoke interactive preview of your actual homepage",
-          "Both English & Arabic RTL art direction demonstrated",
-          "Admissions deadlines, scholarships & programme hierarchy restructured",
-          "100% credited toward Platform Launch",
+          "Your real homepage, reimagined",
+          "English and Arabic RTL shown",
+          "Programmes, deadlines and scholarships restructured",
+          "Fully credited toward launch",
         ],
         ctaLabel: "Order Homepage Preview",
       },
@@ -552,30 +552,31 @@ export const en: Dictionary = {
         price: OFFER_COPY.en["renewal-sprint"].pricePlate,
         priceNote: OFFER_COPY.en["renewal-sprint"].requiredDescription,
         summary:
-          "Launch the bilingual institutional website on one verified factual foundation, with a zero-downtime cutover.",
-        turnaround: "3–4 weeks fixed delivery",
+          "Your bilingual website on the platform, launched alongside your current systems with zero downtime.",
+        turnaround: "3–4 weeks",
         features: [
           "3–4 weeks from kickoff to launch",
-          "Zero-disruption cutover alongside existing IT systems",
-          "Complete 301 redirect mapping to protect Google rankings",
-          "Full Arabic and English structural and content parity",
+          "Zero-downtime cutover",
+          "Redirect map protecting Google rankings",
+          "Full Arabic–English parity",
+          "AI-ready structure for search and agents",
         ],
         ctaLabel: "Scope Platform Launch",
       },
     ],
     carePlan: {
       id: "care-plan",
-      folio: "STEWARDSHIP",
+      folio: "CARE",
       name: OFFER_COPY.en["care-plan"].name,
       price: OFFER_COPY.en["care-plan"].pricePlate,
       cadence: OFFER_COPY.en["care-plan"].cadence,
       summary: OFFER_COPY.en["care-plan"].requiredDescription,
-      turnaround: "Cancel or adjust anytime",
+      turnaround: "Deadlines, fees and parity kept current, every month.",
       features: [
-        "Seasonal intake deadline, tuition & scholarship updates",
-        "Monthly mobile speed, uptime & Core Web Vitals audits",
-        "Continuous EN / AR parity & broken-link verification",
-        "Review of admissions-agent questions against verified facts",
+        "Intake deadlines, fees and scholarships updated",
+        "Monthly speed and uptime checks",
+        "Arabic–English parity verified",
+        "Admissions-agent questions reviewed",
       ],
       ctaLabel: "Add Care Plan",
     },
@@ -593,7 +594,7 @@ export const en: Dictionary = {
     steps: [
       {
         number: "01",
-        title: "Audit",
+        title: "1 Audit",
         duration: "48 Hours",
         summary:
           "We benchmark your live website across mobile speed, admissions friction, bilingual consistency, SEO equity, and AI-search visibility.",
@@ -602,16 +603,16 @@ export const en: Dictionary = {
       },
       {
         number: "02",
-        title: "Preview",
+        title: "2 Preview",
         duration: "5 Business Days",
         summary:
-          "We craft a working bilingual Homepage Transformation Preview for your leadership team to review, refine, and approve with complete certainty.",
+          "We craft a working bilingual Homepage Preview for your leadership team to review, refine, and approve with complete certainty.",
         deliverable: "Interactive Homepage Preview",
         itLoad: "Brand assets & admissions priorities",
       },
       {
         number: "03",
-        title: "Launch",
+        title: "3 Launch",
         duration: "3–4 Weeks",
         summary:
           "We build the bilingual institutional website in parallel, map every legacy URL redirect, hold an Arabic-English parity gate, test every inquiry form end-to-end, and execute a zero-disruption cutover.",
@@ -620,7 +621,7 @@ export const en: Dictionary = {
       },
       {
         number: "04",
-        title: "Care",
+        title: "4 Care",
         duration: "Ongoing",
         summary:
           "We keep monthly performance, deadlines, Arabic-English parity, and admissions-agent questions under review. Later modules are scoped after launch.",
@@ -631,12 +632,11 @@ export const en: Dictionary = {
   },
   faq: {
     folio: "06",
-    eyebrow: "FREQUENTLY ASKED QUESTIONS",
-    headlineBefore: "Answers for ",
-    headlineAccent: "leadership & IT",
+    eyebrow: "FAQ",
+    headlineBefore: "Questions, ",
+    headlineAccent: "answered",
     headlineAfter: ".",
-    description:
-      "Clear, candid answers to the questions university provosts, marketing directors, and CIOs ask before launching the platform.",
+    description: "",
     reassuranceTitle: "Need a technical briefing for your IT or Procurement committee?",
     reassuranceBody:
       "We gladly join a 20-minute architecture call with your internal IT and admissions stakeholders before any commitment.",
@@ -646,51 +646,57 @@ export const en: Dictionary = {
         id: "what-is-safha",
         question: "What is Safha Jadida?",
         answer:
-          "Safha Jadida is the AI-native education platform for Gulf universities, colleges and schools. It brings together a fast bilingual website, an admissions agent that answers from verified facts, and assistance for teachers and students.",
+          "The AI-native education platform for Gulf universities, colleges and schools: a bilingual website that enrols, an admissions agent that answers from verified facts, and assistance for teachers and students.",
       },
       {
         id: "downtime",
         question: "Will our current website go down?",
         answer:
-          "No. We build and test the new website in parallel with your existing site. Your live website, portals, LMS and email stay in place until cutover.",
+          "No. The new website is built and tested in parallel. Your site, portals, LMS and email stay live until cutover.",
       },
       {
         id: "google-rankings",
-        question: "Will we lose Google rankings?",
+        question: "Will we lose our Google rankings?",
         answer:
-          "No. Platform Launch preserves high-performing URLs, maps every changed path with 301 redirects, and improves Core Web Vitals.",
+          "No. High-performing URLs are preserved, every changed path gets a 301 redirect, and page speed improves.",
       },
       {
         id: "bilingual",
         question: "How do Arabic and English work?",
         answer:
-          "Arabic at full quality. English for your team. Both languages publish the same verified facts, with native RTL layout and matching programme, fee and deadline details.",
+          "One record publishes both languages, complete and identical — programmes, fees, deadlines and scholarships, with native Arabic RTL design.",
       },
       {
         id: "existing-chatbot",
         question: "We already have a chatbot. Why this?",
         answer:
-          "A typical chatbot answers from scripts. The admissions agent answers from verified institutional facts, refuses unpublished fees, and can book a tour or hand the conversation to admissions.",
+          "A chatbot answers from scripts. The admissions agent answers from your verified facts — amount, basis, VAT, year, source — refuses unpublished figures, and books a tour or hands off to admissions.",
+      },
+      {
+        id: "ai-invent",
+        question: "Does the AI invent curriculum or answers?",
+        answer:
+          "No. Teacher and student assistance works only from your approved material, with teacher review. The admissions agent refuses facts that are not published.",
       },
     ],
   },
   contact: {
     folio: "10",
     eyebrow: "BEGIN YOUR NEW PAGE",
-    headlineBefore: "Ready to open a clearer ",
-    headlineAccent: "institutional front door",
-    headlineAfter: "?",
+    headlineBefore: "Open your ",
+    headlineAccent: "new page",
+    headlineAfter: ".",
     description:
-      "Share your website and priorities below. A senior partner will respond within one business day with a clear, zero-pressure path forward.",
+      "Share your website and priorities. We reply within one business day with a clear next step.",
     regionsLabel: "SERVING INSTITUTIONS ACROSS",
     regions: "UAE · Saudi Arabia · Qatar · Kuwait · Bahrain · Oman",
     slaLabel: "RESPONSE STANDARD",
-    slaValue: "Direct partner response within 1 business day",
+    slaValue: "Response within one business day",
     governanceLabel: "OPERATIONAL PROMISE",
-    governanceValue: "Zero disruption to LMS, ERP, SIS, or campus email",
+    governanceValue: "Works alongside your LMS, ERP and email",
     form: {
       headerCode: "INQUIRY // SJ-02",
-      headerTitle: "Institutional Engagement Request",
+      headerTitle: "Institutional inquiry",
       nameLabel: "Full name",
       namePlaceholder: "Dr. Sara Al-Mansoori",
       institutionLabel: "University, college, or school",
@@ -738,7 +744,7 @@ export const en: Dictionary = {
       },
       success: {
         title: "Your inquiry has been received.",
-        body: "Thank you for contacting Safha Jadida. A senior partner will review your current website and reply within one business day.",
+        body: "Thank you for contacting Safha Jadida. We will review your current website and reply within one business day.",
         referenceLabel: "Dossier Reference",
         planLabel: "Selected Engagement",
         resetCta: "Send another inquiry",
@@ -752,7 +758,7 @@ export const en: Dictionary = {
   footer: {
     folio: "10",
     colophon:
-      "Safha Jadida (صفحة جديدة) is the AI-native education platform for universities, colleges, and schools across the Gulf. Arabic at full quality. English for your team.",
+      "The AI-native platform for education in the Gulf.",
     navigationHeading: "Navigation",
     presenceHeading: "Gulf Presence",
     cities: "Dubai · Abu Dhabi · Riyadh · Doha",

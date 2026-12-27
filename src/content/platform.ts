@@ -71,11 +71,11 @@ export const OFFER_COPY: Record<Locale, Record<OfferId, OfferCopy>> = {
       planOption: "Free Instant Audit — AED 0",
     },
     "homepage-preview": {
-      name: "Homepage Transformation Preview",
+      name: "Homepage Preview",
       pricePlate: "AED 499",
       requiredDescription:
-        "Delivered in 5 business days; 100% credited toward Platform Launch",
-      planOption: "Homepage Transformation Preview — AED 499 (Recommended)",
+        "Delivered in 5 business days · 100% credited toward Platform Launch",
+      planOption: "Homepage Preview — AED 499 (Recommended)",
     },
     "renewal-sprint": {
       name: "Platform Launch",
@@ -88,36 +88,36 @@ export const OFFER_COPY: Record<Locale, Record<OfferId, OfferCopy>> = {
       pricePlate: "AED 999",
       cadence: "/ month",
       requiredDescription:
-        "Ongoing performance, parity, deadline and agent-question review",
+        "Deadlines, fees and parity kept current, every month.",
       planOption: "Care Plan — AED 999 / month",
     },
   },
   ar: {
     "free-audit": {
-      name: "التدقيق المجاني الفوري",
+      name: "التشخيص الفوري المجاني",
       pricePlate: "0 درهم",
       requiredDescription: "عيّنة فورية ومراجعة يدوية مباشرة خلال 48 ساعة",
-      planOption: "التدقيق المجاني الفوري — 0 درهم",
+      planOption: "التشخيص الفوري المجاني — 0 درهم",
     },
     "homepage-preview": {
-      name: "معاينة تحوّل الصفحة الرئيسية",
+      name: "معاينة الصفحة الرئيسية",
       pricePlate: "499 درهم",
       requiredDescription:
-        "التسليم خلال 5 أيام عمل، وتُخصم القيمة كاملة عند إطلاق المنصة",
-      planOption: "معاينة تحوّل الصفحة الرئيسية — 499 درهم (موصى بها)",
+        "التسليم خلال 5 أيام عمل · يُخصم كاملًا من إطلاق المنصة",
+      planOption: "معاينة الصفحة الرئيسية — 499 درهم (موصى بها)",
     },
     "renewal-sprint": {
       name: "إطلاق المنصة",
-      pricePlate: "يُسعَّر حسب النطاق",
+      pricePlate: "السعر حسب النطاق",
       requiredDescription: "يُحدَّد السعر بعد التدقيق",
-      planOption: "إطلاق المنصة — يُسعَّر حسب النطاق",
+      planOption: "إطلاق المنصة — السعر حسب النطاق",
     },
     "care-plan": {
       name: "خطة الرعاية",
       pricePlate: "999 درهم",
       cadence: "شهريًا",
       requiredDescription:
-        "مراجعة مستمرة للأداء، وتطابق المحتوى، والمواعيد النهائية، وأسئلة الوكيل",
+        "المواعيد والرسوم والتطابق بين اللغتين، محدّثة كل شهر.",
       planOption: "خطة الرعاية — 999 درهم شهريًا",
     },
   },
@@ -160,7 +160,7 @@ export const TERMINOLOGY = {
   en: {
     platformLaunch: "Platform Launch",
     freeInstantAudit: "Free Instant Audit",
-    homepagePreview: "Homepage Transformation Preview",
+    homepagePreview: "Homepage Preview",
     carePlan: "Care Plan",
     admissionsAgent: "Admissions Agent",
     teacherStudentAssistance: "Teacher and Student Assistance",
@@ -174,8 +174,8 @@ export const TERMINOLOGY = {
   },
   ar: {
     platformLaunch: "إطلاق المنصة",
-    freeInstantAudit: "التدقيق المجاني الفوري",
-    homepagePreview: "معاينة تحوّل الصفحة الرئيسية",
+    freeInstantAudit: "التشخيص الفوري المجاني",
+    homepagePreview: "معاينة الصفحة الرئيسية",
     carePlan: "خطة الرعاية",
     admissionsAgent: "وكيل القبول",
     teacherStudentAssistance: "مساعدة المعلم والطالب",

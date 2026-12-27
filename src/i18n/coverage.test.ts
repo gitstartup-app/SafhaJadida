@@ -70,7 +70,7 @@ describe("bilingual dictionary coverage", () => {
   it("keeps required offer descriptions on the pricing plates", () => {
     expect(en.pricing.tiers[0]?.turnaround).toBe(OFFER_COPY.en["free-audit"].requiredDescription);
     expect(en.pricing.tiers[1]?.turnaround).toBe(OFFER_COPY.en["homepage-preview"].requiredDescription);
-    expect(en.pricing.tiers[1]?.features.join(" ")).toContain("Platform Launch");
+    expect(en.pricing.tiers[1]?.turnaround).toContain("Platform Launch");
     expect(en.pricing.tiers[2]?.priceNote).toBe(OFFER_COPY.en["renewal-sprint"].requiredDescription);
     expect(en.pricing.carePlan.summary).toBe(OFFER_COPY.en["care-plan"].requiredDescription);
     expect(ar.pricing.tiers[0]?.turnaround).toBe(OFFER_COPY.ar["free-audit"].requiredDescription);
