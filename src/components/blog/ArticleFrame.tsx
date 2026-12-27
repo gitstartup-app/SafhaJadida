@@ -30,24 +30,24 @@ export function ArticleFrame({
   pair: ArticleSummary | null;
   children: ReactNode;
 }) {
-  const { locale, dict, setLocale, registerLocaleRedirect } = useLocale();
-  const copy = dict.blog;
+  const { locale, setLocale, registerLocaleRedirect } = useLocale();
   const essay = getDictionary(article.lang).blog;
+  const dir = article.lang === "ar" ? "rtl" : "ltr";
   const site = locale === "ar" ? SITE_NAME_AR : SITE_NAME;
   usePageMeta(`${article.title} | ${site}`, article.description);
 
   const shares = buildShareLinks(canonicalUrl, article.title);
   const shareItems = [
-    { href: shares.linkedin, label: copy.shareLinkedIn },
-    { href: shares.x, label: copy.shareX },
-    { href: shares.whatsapp, label: copy.shareWhatsApp },
+    { href: shares.linkedin, label: essay.shareLinkedIn },
+    { href: shares.x, label: essay.shareX },
+    { href: shares.whatsapp, label: essay.shareWhatsApp },
   ];
   const notice =
     locale === article.lang || pair
       ? null
       : article.lang === "en"
-        ? copy.englishEssayNotice
-        : copy.arabicEssayNotice;
+        ? essay.englishEssayNotice
+        : essay.arabicEssayNotice;
   const switchLabel = article.lang === "en" ? essay.readInArabic : essay.readInEnglish;
 
   useLayoutEffect(() => {
@@ -60,14 +60,16 @@ export function ArticleFrame({
   return (
     <>
       <div id="top" className="folio-container py-10 sm:py-14">
-        <Breadcrumbs
-          label={copy.crumbsLabel}
-          items={[
-            { name: copy.crumbHome, href: "/" },
-            { name: copy.crumbBlog, href: "/blog" },
-            { name: article.title },
-          ]}
-        />
+        <div lang={article.lang} dir={dir}>
+          <Breadcrumbs
+            label={essay.crumbsLabel}
+            items={[
+              { name: essay.crumbHome, href: "/" },
+              { name: essay.crumbBlog, href: "/blog" },
+              { name: article.title },
+            ]}
+          />
+        </div>
 
         <header lang={article.lang} dir={article.lang === "ar" ? "rtl" : "ltr"} className="mt-8 max-w-[44rem]">
           <p className="type-micro text-[var(--color-teal)]">{essay.language[article.lang]}</p>
@@ -137,8 +139,8 @@ export function ArticleFrame({
           ) : null}
         </header>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem]" role="group" aria-label={copy.share}>
-          <p className="type-micro text-[var(--color-gold)]">{copy.share}</p>
+        <div lang={article.lang} dir={dir} className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.875rem]" role="group" aria-label={essay.share}>
+          <p className="type-micro text-[var(--color-gold)]">{essay.share}</p>
           {shareItems.map((item) => (
             <a
               key={item.href}
@@ -148,7 +150,7 @@ export function ArticleFrame({
               className="font-medium text-[var(--color-teal)] underline decoration-[var(--color-rule-strong)] underline-offset-4"
             >
               {item.label}
-              <span className="sr-only"> ({copy.newTab})</span>
+              <span className="sr-only"> ({essay.newTab})</span>
             </a>
           ))}
         </div>
@@ -162,21 +164,21 @@ export function ArticleFrame({
         <div className={`mt-10 grid gap-10 ${toc.length > 0 ? "lg:grid-cols-12" : ""}`}>
           {toc.length > 0 ? (
             <div className="lg:col-span-3">
-              <TableOfContents items={toc} label={copy.toc} lang={article.lang} />
+              <TableOfContents items={toc} label={essay.toc} lang={article.lang} />
             </div>
           ) : null}
           <div className={toc.length > 0 ? "min-w-0 lg:col-span-8 lg:col-start-5" : "min-w-0 max-w-[44rem]"}>{children}</div>
         </div>
 
         {related.length > 0 ? (
-          <section aria-labelledby="related-essays" className="mt-16 border-t border-[var(--color-rule-strong)] pt-8">
+          <section aria-labelledby="related-essays" lang={article.lang} dir={dir} className="mt-16 border-t border-[var(--color-rule-strong)] pt-8">
             <h2 id="related-essays" className="type-micro text-[var(--color-gold)]">
-              {copy.related}
+              {essay.related}
             </h2>
             <ul className="mt-4">
               {related.map((item) => (
                 <li key={item.slug} className="border-b border-[var(--color-rule-light)] py-5">
-                  <p className="text-[0.75rem] font-semibold text-[var(--color-teal)]">{copy.language[item.lang]}</p>
+                  <p className="text-[0.75rem] font-semibold text-[var(--color-teal)]">{essay.language[item.lang]}</p>
                   <h3 className="mt-1 max-w-[32em] text-[1.25rem] font-medium leading-snug">
                     <Link
                       href={`/blog/${item.slug}`}
@@ -195,16 +197,16 @@ export function ArticleFrame({
         ) : null}
       </div>
 
-      <section aria-labelledby="audit-cta" className="bg-[var(--color-teal-dark)] text-[var(--color-paper)]">
+      <section aria-labelledby="audit-cta" lang={article.lang} dir={dir} className="bg-[var(--color-teal-dark)] text-[var(--color-paper)]">
         <div className="folio-container py-14 sm:py-16">
           <div className="max-w-[36rem] border-s-2 border-[var(--color-gold)] ps-5">
             <h2 id="audit-cta" className="text-[1.7rem] font-medium leading-snug text-balance">
-              {copy.ctaHeading}
+              {essay.ctaHeading}
             </h2>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">{copy.ctaBody}</p>
+            <p className="mt-4 text-[1.02rem] leading-relaxed text-[var(--color-paper-on-dark-muted)]">{essay.ctaBody}</p>
             <div className="mt-6">
               <Button href="/#top" variant="onDarkPrimary" withArrow>
-                {copy.ctaLabel}
+                {essay.ctaLabel}
               </Button>
             </div>
           </div>

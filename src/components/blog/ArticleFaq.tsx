@@ -22,7 +22,7 @@ export function ArticleFaq({ article }: { article: Article }) {
             <h3 className="text-[1.125rem] font-semibold leading-snug">
               {article.lang === "ar" ? (
                 <>
-                  <span className="text-[var(--color-teal)]">{copy.faqQuestionLabel}</span>{" "}
+                  <span className="text-[var(--color-teal)]" dir={dir}>{copy.faqQuestionLabel}</span>{" "}
                 </>
               ) : null}
               <IsolateLatin text={faq.question} enabled={article.lang === "ar"} />
@@ -30,7 +30,7 @@ export function ArticleFaq({ article }: { article: Article }) {
             <p className="mt-2 max-w-[66ch] text-[1.02rem] leading-relaxed text-[var(--color-ink-secondary)]">
               {article.lang === "ar" ? (
                 <>
-                  <span className="font-semibold text-[var(--color-teal)]">{copy.faqAnswerLabel}</span>{" "}
+                  <span className="font-semibold text-[var(--color-teal)]" dir={dir}>{copy.faqAnswerLabel}</span>{" "}
                 </>
               ) : null}
               <IsolateLatin text={faq.answer} enabled={article.lang === "ar"} />
