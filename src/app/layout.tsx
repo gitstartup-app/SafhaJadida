@@ -7,8 +7,7 @@ import {
 } from "next/font/google";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { LocaleProvider } from "@/context/LocaleContext";
 import { siteJsonLd } from "@/lib/seo/site";
@@ -161,8 +160,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       </head>
       <body>
         <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
-        <Analytics />
-        <SpeedInsights />
+        <SiteAnalytics />
       </body>
     </html>
   );
